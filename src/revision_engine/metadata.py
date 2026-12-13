@@ -6,10 +6,21 @@ from pathlib import Path
 from .slides import make_thumbnail
 
 
+TOPIC_LABELS = {
+    "soil_pollution": "Soil Pollution", "honey": "Honey Processing", "laundry": "Laundry",
+    "cooking": "Cooking Methods", "trees": "Trees & Conservation", "terrace": "Erosion Control",
+    "water": "Water Management", "tools": "Farm Tools", "pets": "Animal Hygiene",
+    "vegetables": "Food Nutrients", "weeds": "Organic Farming", "concept": "Revision",
+}
+
+
 def write_metadata(question_id: str, answer: dict, crop_path: Path, out_dir: Path) -> dict:
-    title = "Grade 7 Agriculture Revision | Soil Pollution – Past Paper Question 1"
+    from .scriptwriter import visual_kind
+    number = answer.get("question_number", 1)
+    topic_label = TOPIC_LABELS.get(visual_kind(answer), "Revision")
+    title = f"Grade 7 Agriculture Revision | {topic_label} – Question {number}"
     description = (
-        "Learn how to answer a Grade 7 Agriculture soil pollution question step by step. "
+        f"Learn how to answer a Grade 7 Agriculture question on {topic_label.lower()} step by step. "
         "This Kenyan revision video shows the complete question, explains the correct answer, "
         "and demonstrates how to eliminate wrong options in the exam.\n\n"
         f"Question: {answer['question']}\n"
@@ -22,7 +33,7 @@ def write_metadata(question_id: str, answer: dict, crop_path: Path, out_dir: Pat
         "title": title,
         "description": description,
         "tags": [
-            "Grade 7 Agriculture", "Kenya revision", "KJSEA revision", "soil pollution",
+            "Grade 7 Agriculture", "Kenya revision", "KJSEA revision", topic_label.lower(),
             "past paper revision", "agriculture questions", "Kenyan education"
         ],
         "playlist": "Grade 7 Agriculture Revision",
