@@ -37,6 +37,23 @@ def explanation_moments(answer: dict) -> list[dict]:
     ]
 
 
+def restate_option_lead(text: str, letter: str, options: dict) -> str:
+    """Ensure narration never uses a bare option letter without restating its content.
+
+    Learners cannot remember what each letter was, so leading references like
+    'C is different because...' become 'Option C, use of excessive chemical
+    fertilizers, is different because...'.
+    """
+    option_text = options.get(letter, "")
+    if not letter or not option_text or text.lower().startswith("option "):
+        return text
+    if re.match(rf"^{re.escape(letter)}\b", text):
+        rest = text[len(letter):].lstrip()
+        embedded = option_text[0].lower() + option_text[1:]
+        return f"Option {letter}, {embedded}, {rest}"
+    return text
+
+
 def build_script(question_id: str, answer: dict) -> list[dict]:
     options_text = "\n".join(f"{letter}. {text}" for letter, text in answer["options"].items())
     correct_letter = answer["correct_answer"]
@@ -119,7 +136,7 @@ def build_script(question_id: str, answer: dict) -> list[dict]:
                 "id": f"eliminate-{letter.lower() or idx}",
                 "kind": "eliminate",
                 "title": f"Eliminate option {letter}" if letter else f"Eliminate option {idx}",
-                "text": item.get("text", ""),
+                "text": restate_option_lead(item.get("text", ""), letter, answer["options"]),
                 "display_text": item.get("display", item.get("text", "")),
                 "elimination_letter": letter,
                 "elimination_index": idx,

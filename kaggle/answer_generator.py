@@ -37,6 +37,7 @@ Avoid forced slang, exaggerated enthusiasm and repetitive motivational phrases.
 Explain the mechanism: what happens, why it happens, and why the correct option is best.
 Break the explanation into two or three short progressive teaching moments when possible, each with a concise visual display phrase.
 For multiple-choice questions, make wrong-option elimination nuanced: explain when each wrong option could be useful, then why it is not the intended answer.
+Never refer to an option by its bare letter alone in narration (steps, elimination, recap): learners will not remember what each letter was. Always restate the option content first, e.g. 'Option C, use of excessive chemical fertilizers, is different because...'. For grouped references, restate the contents, e.g. 'Organic manure, compost pits and kitchen leftovers, options A, B and D, can be useful when managed properly.'
 Return only valid JSON with these keys:
 question_understood, proposed_answer, explanation, explanation_moments, step_by_step_reasoning,
 step_display, elimination_steps, elimination_key, why_answer_is_correct, exam_tip, tip_keywords,
@@ -109,7 +110,7 @@ def main() -> None:
     output = {
         "paper_id": payload.get("paper_id"),
         "model": args.model,
-        "prompt_version": "kenyan-teacher-json-v3",
+        "prompt_version": "kenyan-teacher-json-v4",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "requires_independent_verification": True,
         "results": results,
