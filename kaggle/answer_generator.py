@@ -37,6 +37,7 @@ Avoid forced slang, exaggerated enthusiasm and repetitive motivational phrases.
 Explain the mechanism: what happens, why it happens, and why the correct option is best.
 Break the explanation into two or three short progressive teaching moments when possible, each with a concise visual display phrase.
 For multiple-choice questions, make wrong-option elimination nuanced: explain when each wrong option could be useful, then why it is not the intended answer.
+When all wrong options fail for the same underlying reason, write ONE combined elimination beat covering all of them (field elimination_combined) instead of separate per-letter steps - stretched elimination is a boredom risk. Keep it under 30 words.
 Never refer to an option by its bare letter alone in narration (steps, elimination, recap): learners will not remember what each letter was. Always restate the option content first, e.g. 'Option C, use of excessive chemical fertilizers, is different because...'. For grouped references, restate the contents, e.g. 'Organic manure, compost pits and kitchen leftovers, options A, B and D, can be useful when managed properly.'
 Return only valid JSON with these keys:
 question_understood, proposed_answer, explanation, explanation_moments, step_by_step_reasoning,

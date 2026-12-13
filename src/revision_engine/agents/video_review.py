@@ -35,7 +35,7 @@ def review_video(sections: list[dict], audio_paths: list[Path], final_video: Pat
     for section, dur in zip(sections, timeline):
         phase_seconds[section.get("kind", "other")] = phase_seconds.get(section.get("kind", "other"), 0) + dur
     total = sum(timeline)
-    setup = sum(dur for s, dur in zip(sections, timeline) if s.get("kind") in {"hook", "question", "options", "attempt"})
+    setup = sum(dur for s, dur in zip(sections, timeline) if s.get("kind") in {"hook", "question", "options"})
     elimination = sum(dur for s, dur in zip(sections, timeline) if s.get("kind") == "eliminate")
     metrics.update({
         "total_seconds": round(total, 1),
@@ -52,9 +52,9 @@ def review_video(sections: list[dict], audio_paths: list[Path], final_video: Pat
         issues.append(Issue("runtime_under_budget", "P2",
                             f"Video runs {total:.0f}s - shorter than the {target_band[0]:.0f}s teaching floor; check nothing essential was cut",
                             detail={"total": round(total, 1)}))
-    if setup > 26:
+    if setup > 18:
         issues.append(Issue("setup_overrun", "P1",
-                            f"Setup before teaching takes {setup:.0f}s of a {total:.0f}s video; Gemini flagged exactly this drop-off risk",
+                            f"Passive setup (hook + question + options) takes {setup:.0f}s before the learner attempt; tighten read-aloud or trim filler",
                             fixable=False, detail={"route": "script_stage"}))
     if elimination > 24:
         issues.append(Issue("elimination_overrun", "P1",

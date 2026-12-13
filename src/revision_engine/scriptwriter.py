@@ -125,7 +125,24 @@ def build_script(question_id: str, answer: dict) -> list[dict]:
 
     elimination_sections = []
     elimination_steps = answer.get("elimination_steps", [])
-    if elimination_steps:
+    if answer.get("elimination_combined"):
+        # Shared-rationale elimination: when all wrong options fail for the same
+        # reason, one combined beat replaces separate per-letter slides and the
+        # summary slide (Gemini review: stretched elimination is a boredom risk).
+        items = [
+            {"letter": item.get("letter", ""), "display": item.get("display", item.get("text", ""))}
+            for item in elimination_steps
+        ]
+        elimination_sections.append({
+            "id": "eliminate",
+            "kind": "eliminate",
+            "title": "Eliminate the wrong options",
+            "text": answer["elimination_combined"],
+            "display_text": answer.get("elimination_combined_display", answer["elimination_combined"]),
+            "elimination_key": True,
+            "elimination_items": items,
+        })
+    elif elimination_steps:
         total_eliminations = len(elimination_steps)
         elimination_items = []
         elimination_letters = [item.get("letter", "") for item in elimination_steps]

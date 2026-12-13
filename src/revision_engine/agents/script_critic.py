@@ -19,7 +19,7 @@ SLOP_PHRASES = [
     "let that sink in", "pro tip", "hack", "secrets",
 ]
 
-SETUP_KINDS = {"hook", "question", "options", "attempt"}
+SETUP_KINDS = {"hook", "question", "options"}  # attempt countdown is active learner time, not passive setup
 ELIMINATION_KIND_PREFIX = "eliminate"
 
 
@@ -133,14 +133,25 @@ def check_pacing(sections: list[dict]) -> tuple[list[Issue], dict]:
     total = sum(d["seconds"] for d in durations)
     setup = sum(d["seconds"] for d in durations if d["kind"] in SETUP_KINDS)
     elimination = sum(d["seconds"] for d in durations if str(d["kind"]).startswith(ELIMINATION_KIND_PREFIX))
-    if setup > 22:
+    if setup > 18:
         issues.append(Issue(
             check="setup_too_long",
             severity="P1",
-            message=f"Hook + question + options + countdown take ~{setup:.0f}s before teaching starts (target <= 22s)",
+            message=f"Passive setup (hook + question + options) takes ~{setup:.0f}s before the learner attempt (target <= 18s)",
             fixable=False,
             detail={"setup_seconds": round(setup, 1)},
         ))
+    for section in sections:
+        if section.get("kind") == "attempt":
+            seconds = float(section.get("min_duration", 10))
+            if not 8 <= seconds <= 12:
+                issues.append(Issue(
+                    check="countdown_out_of_band",
+                    severity="P1",
+                    message=f"Attempt countdown is {seconds:.0f}s - outside the 8-12s band reviewers approved",
+                    section_id=section.get("id"),
+                    fixable=False,
+                ))
     if total > 100:
         issues.append(Issue(
             check="total_too_long",
