@@ -182,6 +182,191 @@ def draw_soil_illustration(draw: ImageDraw.ImageDraw, box: tuple[int, int, int, 
     draw.text((x0 + 38, y1 - 72), "excess nutrients + runoff", font=font(24, True), fill=WHITE)
 
 
+def draw_tree(draw, box):
+    x0, y0, x1, y1 = box
+    ground = y0 + int((y1 - y0) * 0.78)
+    cx = x0 + (x1 - x0) // 2
+    draw.rectangle((x0 + 20, ground, x1 - 20, y1 - 24), fill=SOIL)
+    draw.rectangle((cx - 18, ground - 150, cx + 18, ground), fill="#7A4A21")
+    for dx, dy, r in ((-90, -230, 95), (90, -230, 95), (0, -310, 110)):
+        draw.ellipse((cx + dx - r, ground + dy - r, cx + dx + r, ground + dy + r), fill=LEAF)
+    sun_x, sun_y = x1 - 120, y0 + 90
+    draw.ellipse((sun_x - 45, sun_y - 45, sun_x + 45, sun_y + 45), fill=AMBER)
+    for angle in range(0, 360, 45):
+        import math
+        x_a = sun_x + int(62 * math.cos(math.radians(angle)))
+        y_a = sun_y + int(62 * math.sin(math.radians(angle)))
+        x_b = sun_x + int(82 * math.cos(math.radians(angle)))
+        y_b = sun_y + int(82 * math.sin(math.radians(angle)))
+        draw.line((x_a, y_a, x_b, y_b), fill=AMBER, width=6)
+
+
+def draw_honey_jar(draw, box):
+    x0, y0, x1, y1 = box
+    cx = x0 + (x1 - x0) // 2
+    top = y0 + int((y1 - y0) * 0.22)
+    bottom = y1 - 90
+    jw = int((x1 - x0) * 0.42)
+    draw.rounded_rectangle((cx - jw // 2, top, cx + jw // 2, bottom), radius=34, fill="#E8A919", outline=WHITE, width=6)
+    draw.rectangle((cx - jw // 2 - 14, top - 44, cx + jw // 2 + 14, top), fill="#B46E0F")
+    draw.rounded_rectangle((cx - jw // 2 - 22, top - 58, cx + jw // 2 + 22, top - 30), radius=10, fill="#8A5A12")
+    for i, yy in enumerate(range(top + 70, bottom - 60, 70)):
+        offset = 30 if i % 2 else 0
+        draw.ellipse((cx - jw // 2 + 24 + offset, yy, cx - jw // 2 + 52 + offset, yy + 28), fill="#C98412")
+    dip_x = cx + jw // 2 + 60
+    draw.line((dip_x, top - 90, dip_x - 44, bottom - 120), fill="#8A5A12", width=14)
+    for k in range(3):
+        draw.ellipse((dip_x - 62 - k * 8, bottom - 132 - k * 16, dip_x - 16 + k * 8, bottom - 108 - k * 16), outline="#B46E0F", width=6)
+    draw.text((x0 + 36, y1 - 72), "settling honey", font=font(24, True), fill=WHITE)
+
+
+def draw_laundry(draw, box):
+    x0, y0, x1, y1 = box
+    cx = x0 + (x1 - x0) // 2
+    top = y0 + 100
+    draw.polygon([(cx - 130, top + 60), (cx - 200, top + 140), (cx - 150, top + 200), (cx - 110, top + 160),
+                  (cx - 110, top + 330), (cx + 110, top + 330), (cx + 110, top + 160), (cx + 150, top + 200),
+                  (cx + 200, top + 140), (cx + 130, top + 60), (cx + 60, top), (cx - 60, top)], fill="#3E7CB1")
+    draw.arc((cx - 60, top - 10, cx + 60, top + 70), 10, 170, fill=WHITE, width=8)
+    for bx, by, br in ((cx - 200, top + 290, 34), (cx + 190, top + 250, 26), (cx + 150, top + 340, 20), (cx - 160, top + 120, 22)):
+        draw.ellipse((bx - br, by - br, bx + br, by + br), outline="#BFE3F7", width=6)
+    draw.text((x0 + 36, y1 - 72), "gentle wash", font=font(24, True), fill=WHITE)
+
+
+def draw_cooking(draw, box):
+    x0, y0, x1, y1 = box
+    cx = x0 + (x1 - x0) // 2
+    top = y0 + 120
+    draw.rounded_rectangle((cx - 190, top, cx + 190, top + 330), radius=24, fill="#46525E", outline=WHITE, width=6)
+    draw.rounded_rectangle((cx - 155, top + 90, cx + 155, top + 285), radius=14, fill="#1B2530")
+    draw.ellipse((cx - 70, top + 150, cx + 70, top + 250), fill="#C98038")
+    draw.arc((cx - 90, top + 130, cx + 90, top + 270), 200, 340, fill="#E8A919", width=8)
+    for k in range(4):
+        kx = cx - 135 + k * 90
+        draw.ellipse((kx - 16, top + 30, kx + 16, top + 62), fill=GREEN if k == 0 else "#232F3B", outline=WHITE, width=4)
+    for sx in (cx - 60, cx + 40):
+        draw.line((sx, top - 40, sx + 16, top - 4), fill="#BFE3F7", width=5)
+    draw.text((x0 + 36, y1 - 72), "oven roasting", font=font(24, True), fill=WHITE)
+
+
+def draw_terrace(draw, box):
+    x0, y0, x1, y1 = box
+    base = y1 - 60
+    steps = 4
+    step_w = (x1 - x0 - 80) // steps
+    for i in range(steps):
+        sx = x0 + 40 + i * step_w
+        sy = base - i * 66
+        draw.rectangle((sx, sy - 56, sx + step_w, sy), fill=SOIL, outline=GREEN, width=4)
+        draw.rectangle((sx, sy - 66, sx + step_w, sy - 52), fill=LEAF)
+    draw.line((x0 + 60, y0 + 90, x0 + 60 + step_w, y0 + 90), fill="#8FD3FF", width=8)
+    draw.polygon([(x0 + 60 + step_w + 24, y0 + 90), (x0 + 60 + step_w - 8, y0 + 76), (x0 + 60 + step_w - 8, y0 + 104)], fill="#8FD3FF")
+    draw.text((x0 + 36, y1 - 40), "steps slow the water", font=font(24, True), fill=WHITE)
+
+
+def draw_water(draw, box):
+    x0, y0, x1, y1 = box
+    cx = x0 + (x1 - x0) // 2
+    py = y0 + int((y1 - y0) * 0.42)
+    draw.ellipse((cx - 200, py, cx + 200, py + 190), fill="#2F80C1", outline="#8FD3FF", width=8)
+    draw.ellipse((cx - 160, py + 30, cx + 160, py + 150), fill="#5FA8D3")
+    for i in range(3):
+        ax = x0 + 90 + i * 110
+        ay = y0 + 90 + i * 30
+        draw.line((ax, ay, ax + 120, ay + 44), fill="#8FD3FF", width=10)
+        draw.polygon([(ax + 132, ay + 48), (ax + 102, ay + 22), (ax + 102, ay + 62)], fill="#8FD3FF")
+    draw.text((x0 + 36, y1 - 60), "run-off collected", font=font(24, True), fill=WHITE)
+
+
+def draw_tool_rake(draw, box):
+    x0, y0, x1, y1 = box
+    cx = x0 + (x1 - x0) // 2
+    top = y0 + 110
+    draw.line((cx - 130, top, cx + 90, top + 300), fill="#A9743B", width=20)
+    hx, hy = cx + 90, top + 300
+    draw.line((hx - 120, hy - 30, hx + 120, hy + 30), fill="#46525E", width=16)
+    for k in range(7):
+        tx = hx - 120 + k * 40
+        ty = hy - 30 + k * 10
+        draw.line((tx, ty, tx - 12, ty + 78), fill="#46525E", width=10)
+    draw.rectangle((x0 + 30, y1 - 130, x1 - 30, y1 - 30), fill=SOIL)
+    draw.text((x0 + 36, y1 - 76), "rake - leveling", font=font(24, True), fill=WHITE)
+
+
+def draw_paw(draw, box):
+    x0, y0, x1, y1 = box
+    cx = x0 + (x1 - x0) // 2
+    cy = y0 + int((y1 - y0) * 0.55)
+    draw.ellipse((cx - 90, cy - 30, cx + 90, cy + 150), fill="#C98038")
+    for dx, dy in ((-120, -90), (-40, -130), (40, -130), (120, -90)):
+        draw.ellipse((cx + dx - 34, cy + dy - 34, cx + dx + 34, cy + dy + 34), fill="#C98038")
+    draw.ellipse((cx - 16, cy - 220, cx + 16, cy - 160), fill="#BFE3F7")
+    draw.ellipse((cx + 120, cy - 200, cx + 152, cy - 140), outline="#BFE3F7", width=6)
+    draw.text((x0 + 36, y1 - 60), "clean and healthy", font=font(24, True), fill=WHITE)
+
+
+def draw_vegetable(draw, box):
+    x0, y0, x1, y1 = box
+    cx = x0 + (x1 - x0) // 2
+    base = y1 - 90
+    for dx, angle in ((-70, -30), (0, 0), (70, 30)):
+        leaf_w = 74
+        lx = cx + dx
+        draw.ellipse((lx - leaf_w, base - 260, lx + leaf_w, base - 20), fill=LEAF)
+        draw.line((lx, base - 240, lx, base - 30), fill="#1E7A46", width=8)
+    draw.rectangle((cx - 150, base - 40, cx + 150, base + 40), fill="#7A4A21")
+    for k in range(5):
+        bx = cx - 120 + k * 60
+        draw.ellipse((bx, base - 20, bx + 30, base + 14), fill="#9C5E2E")
+    for bx, by, br in ((x0 + 120, y0 + 130, 26), (x1 - 150, y0 + 170, 20)):
+        draw.ellipse((bx - br, by - br, bx + br, by + br), outline="#BFE3F7", width=6)
+    draw.text((x0 + 36, y1 - 60), "rinse fast, keep vitamins", font=font(24, True), fill=WHITE)
+
+
+def draw_weeds(draw, box):
+    x0, y0, x1, y1 = box
+    cx = x0 + (x1 - x0) // 2
+    ground = y1 - 110
+    draw.rectangle((x0 + 30, ground, x1 - 30, y1 - 30), fill=SOIL)
+    for k in range(3):
+        wx = cx - 160 + k * 160
+        draw.line((wx, ground, wx, ground - 120), fill=LEAF, width=8)
+        draw.ellipse((wx - 34, ground - 130, wx - 4, ground - 84), fill=LEAF)
+        draw.ellipse((wx + 4, ground - 140, wx + 34, ground - 94), fill=LEAF)
+        draw.line((wx - 46, ground - 170, wx + 46, ground - 60), fill=RED, width=10)
+        draw.line((wx - 46, ground - 60, wx + 46, ground - 170), fill=RED, width=10)
+    hx, hy = cx + 40, ground - 260
+    draw.rounded_rectangle((hx - 30, hy, hx + 120, hy + 56), radius=20, fill="#C98038")
+    draw.text((x0 + 36, y1 - 60), "weed by hand, no chemicals", font=font(24, True), fill=WHITE)
+
+
+TOPIC_DRAWERS = {
+    "trees": draw_tree,
+    "honey": draw_honey_jar,
+    "laundry": draw_laundry,
+    "cooking": draw_cooking,
+    "terrace": draw_terrace,
+    "water": draw_water,
+    "tools": draw_tool_rake,
+    "pets": draw_paw,
+    "vegetables": draw_vegetable,
+    "weeds": draw_weeds,
+}
+
+
+def draw_topic_illustration(draw: ImageDraw.ImageDraw, box: tuple[int, int, int, int], topic: str, emphasis: str = "concept") -> None:
+    if topic == "soil_pollution":
+        draw_soil_illustration(draw, box, emphasis)
+        return
+    x0, y0, x1, y1 = box
+    draw.rounded_rectangle(box, radius=30, fill=SKY)
+    drawer = TOPIC_DRAWERS.get(topic)
+    if drawer:
+        drawer(draw, box)
+    else:
+        draw_centered(draw, box, "CONCEPT", font(76, True), GREEN)
+
+
 def draw_step_slide(img: Image.Image, draw: ImageDraw.ImageDraw, section: dict, crop_path: Path | None) -> None:
     header(draw, section["title"], "SOLVE IT STEP BY STEP")
     idx = section.get("step_index", 1)
@@ -214,7 +399,7 @@ def draw_step_slide(img: Image.Image, draw: ImageDraw.ImageDraw, section: dict, 
             y += 175
         draw_centered(draw, (1140, 800, 1830, 865), "Useful — but not the intended cause", font(25, True), AMBER)
     elif idx == 3:
-        draw_soil_illustration(draw, (1140, 245, 1830, 870), "runoff")
+        draw_topic_illustration(draw, (1140, 245, 1830, 870), section.get("visual", "concept"), "runoff")
     else:
         draw.rounded_rectangle((1140, 245, 1830, 870), radius=30, fill=SKY)
         draw_centered(draw, (1140, 245, 1830, 870), "PROVE IT", font(66, True), GREEN)
@@ -283,11 +468,7 @@ def make_slide(section: dict, crop_path: Path | None, out_path: Path) -> Path:
         for n in range(total):
             color = GREEN if n + 1 == idx else NAVY_2
             draw.ellipse((dots_x + n * 55, 800, dots_x + n * 55 + 28, 828), fill=color)
-        if section.get("visual") == "soil_pollution":
-            draw_soil_illustration(draw, (1160, 245, 1830, 870), section.get("emphasis", "concept"))
-        else:
-            draw.rounded_rectangle((1160, 245, 1830, 870), radius=30, fill=SKY)
-            draw_centered(draw, (1160, 245, 1830, 870), "CONCEPT", font(76, True), GREEN)
+        draw_topic_illustration(draw, (1160, 245, 1830, 870), section.get("visual", "concept"), section.get("emphasis", "concept"))
     elif kind == "step":
         draw_step_slide(img, draw, section, crop_path)
     elif kind == "eliminate":
@@ -311,17 +492,32 @@ def make_slide(section: dict, crop_path: Path | None, out_path: Path) -> Path:
                 color = GREEN if active else (AMBER if done else NAVY_2)
                 draw.ellipse((cx, 790, cx + 58, 848), fill=color)
                 draw_centered(draw, (cx, 790, cx + 58, 848), letters[n] if n < len(letters) else str(n + 1), font(25, True), NAVY)
-        elif section.get("elimination_key"):
-            items = section.get("elimination_items", [])
-            x_positions = (150, 710, 1270)
-            for n, item in enumerate(items[:3]):
-                x = x_positions[n]
-                draw.rounded_rectangle((x, 230, x + 500, 395), radius=26, fill=CARD)
-                draw.ellipse((x + 28, 275, x + 103, 350), fill=RED)
-                draw_centered(draw, (x + 28, 275, x + 103, 350), item.get("letter", "?"), font(34, True), NAVY)
-                draw_text_fit(draw, (x + 132, 265), item.get("display", ""), 330, 95, 25, WHITE, True, 5)
-            draw.rounded_rectangle((190, 500, 1730, 800), radius=42, fill=NAVY_2, outline=AMBER, width=5)
-            draw_text_fit(draw, (260, 575), section.get("display_text", section["text"]), 1400, 155, 48, AMBER, True, 12)
+        elif section.get("elimination_key") and section.get("options"):
+            # Question screenshot on the left, the real options on the right with
+            # eliminated letters struck out - the viewer can see exactly which
+            # choices fall away and infer what remains.
+            if crop_path:
+                paste_question_image(img, crop_path, (60, 175, 1010, 900))
+            options = section["options"]
+            correct = section.get("correct_answer", "")
+            eliminated = [l for l in options if l != correct]
+            y = 195
+            for letter, text in options.items():
+                wrong = letter in eliminated
+                card_fill = CARD if wrong else NAVY_2
+                draw.rounded_rectangle((1060, y, 1860, y + 148), radius=24, fill=card_fill,
+                                       outline=RED if wrong else GREEN, width=4 if wrong else 6)
+                badge = RED if wrong else GREEN
+                draw.ellipse((1095, y + 34, 1175, y + 114), fill=badge)
+                draw_centered(draw, (1095, y + 34, 1175, y + 114), letter, font(38, True), NAVY)
+                draw_text_fit(draw, (1215, y + 30), text, 590, 88, 30, WHITE if wrong else GREEN, True, 6)
+                if wrong:
+                    draw.line((1075, y + 74, 1845, y + 74), fill=RED, width=6)
+                    draw.line((1095 + 78, y + 52, 1095 + 2, y + 96), fill=NAVY, width=7)
+                    draw.line((1095 + 2, y + 52, 1095 + 78, y + 96), fill=NAVY, width=7)
+                y += 168
+            draw.rounded_rectangle((1060, y + 6, 1860, y + 150), radius=26, fill=NAVY_2, outline=AMBER, width=5)
+            draw_text_fit(draw, (1100, y + 40), section.get("display_text", section["text"]), 690, 85, 30, AMBER, True, 8)
         else:
             lines = [line.strip() for line in section.get("display_text", section["text"]).splitlines() if line.strip()]
             option_lines = [line for line in lines if line[:1] in "ABCD" and len(line) > 2 and line[1] == "."]

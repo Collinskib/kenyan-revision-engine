@@ -4,11 +4,29 @@ import re
 
 
 def clean_step(text: str) -> str:
-    return re.sub(r"^\s*(?:step\s+)?\d+[.)-]?\s*", "", str(text), flags=re.I).strip()
+    cleaned = re.sub(r"^\s*(?:step\s+)?\d+[.)-]?\s*", "", str(text), flags=re.I).strip()
+    # "Ask:" is a stage direction, not narration - the rhetorical question
+    # should be spoken directly.
+    return re.sub(r"^ask[:,\s]+", "", cleaned, flags=re.I).strip()
 
 
 def split_sentences(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
+
+
+TOPIC_KEYWORDS = [
+    ("honey", ("honey", "crystalliz", "ripen")),
+    ("laundry", ("launder", "washing", "fabric", "clothes", "coloured", "bleach", "detergent")),
+    ("cooking", ("roast", "grill", "oven", "cook", "turkey")),
+    ("trees", ("tree", "biodiversity", "conservation", "environment")),
+    ("terrace", ("terrace", "erosion", "slope", "hill")),
+    ("water", ("run-off", "runoff", "water pan", "surface water")),
+    ("tools", ("rake", "tool", "gapping", "earthing", "leveling", "levelling")),
+    ("pets", ("pet", "animal", "hygiene")),
+    ("vegetables", ("vegetable", "vitamin", "nutrient", "carrot", "onion", "tilth", "seed")),
+    ("weeds", ("weed", "herbicide", "mulch", "organic farming")),
+    ("soil_pollution", ("soil", "fertilizer", "manure", "compost", "tillage")),
+]
 
 
 def visual_kind(answer: dict) -> str:
@@ -17,9 +35,12 @@ def visual_kind(answer: dict) -> str:
         answer.get("explanation", ""),
         " ".join(answer.get("options", {}).values()),
     ]).lower()
-    if any(word in text for word in ("soil", "fertilizer", "manure", "compost")):
-        return "soil_pollution"
-    return "concept"
+    scores = {
+        topic: sum(text.count(word) for word in keywords)
+        for topic, keywords in TOPIC_KEYWORDS
+    }
+    best = max(scores, key=lambda t: (scores[t], -list(scores).index(t)))
+    return best if scores[best] > 0 else "concept"
 
 
 def explanation_moments(answer: dict) -> list[dict]:
@@ -121,6 +142,7 @@ def build_script(question_id: str, answer: dict) -> list[dict]:
             "all_step_displays": step_displays,
             "options": answer["options"],
             "correct_answer": correct_letter,
+            "visual": visual_kind(answer),
         })
 
     elimination_sections = []
@@ -141,6 +163,8 @@ def build_script(question_id: str, answer: dict) -> list[dict]:
             "display_text": answer.get("elimination_combined_display", answer["elimination_combined"]),
             "elimination_key": True,
             "elimination_items": items,
+            "options": answer["options"],
+            "correct_answer": correct_letter,
         })
     elif elimination_steps:
         total_eliminations = len(elimination_steps)
