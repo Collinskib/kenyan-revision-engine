@@ -56,7 +56,7 @@ def build_sample_command(question_id: str = "q001") -> dict:
     script_dir.mkdir(parents=True, exist_ok=True)
     (script_dir / f"{question_id}.json").write_text(json.dumps(sections, indent=2), encoding="utf-8")
     crop_path = ROOT / "data" / "question_crops" / f"{question_id}-part1.png"
-    audio_paths = synthesize_sections(sections, cfg["voice"], cfg["fallback_voice"], ROOT / "data" / "audio" / question_id)
+    audio_paths = synthesize_sections(sections, cfg["voice"], cfg["fallback_voice"], ROOT / "data" / "audio" / question_id, cfg.get("tts_rate", "+0%"))
     slide_paths = make_slides(sections, crop_path, ROOT / "data" / "slides" / question_id)
     video_info = build_video(
         sections,
@@ -69,7 +69,7 @@ def build_sample_command(question_id: str = "q001") -> dict:
         cfg["video"]["fps"],
     )
     metadata = write_metadata(question_id, answer, crop_path, ROOT / "data" / "metadata")
-    qc = validate_sample(crop_path, audio_paths, Path(video_info["video"]), Path(video_info["srt"]), ROOT / "data" / "qc")
+    qc = validate_sample(crop_path, audio_paths, Path(video_info["video"]), Path(video_info["srt"]), ROOT / "data" / "qc", sections)
     conn = connect(ROOT / "data" / "production.sqlite")
     record_paper(conn, cfg["paper_id"], sha256_file(ROOT / cfg["source_pdf"]))
     record_question(conn, cfg["paper_id"], question_id, answer.get("question_number", 0), "rendered")

@@ -25,7 +25,7 @@ async def synthesize(text: str, voice: str, output_path: Path, rate: str = "+0%"
     await communicate.save(str(output_path))
 
 
-def synthesize_sections(sections: list[dict], voice: str, fallback_voice: str, out_dir: Path) -> list[Path]:
+def synthesize_sections(sections: list[dict], voice: str, fallback_voice: str, out_dir: Path, rate: str = "+0%") -> list[Path]:
     paths = []
     for index, section in enumerate(sections, start=1):
         target = out_dir / f"{index:02d}-{section['id']}.mp3"
@@ -33,7 +33,7 @@ def synthesize_sections(sections: list[dict], voice: str, fallback_voice: str, o
             last_error = None
             for attempt in range(4):
                 try:
-                    asyncio.run(synthesize(section["text"], voice if attempt < 2 else fallback_voice, target))
+                    asyncio.run(synthesize(section["text"], voice if attempt < 2 else fallback_voice, target, rate=rate))
                     break
                 except Exception as exc:
                     last_error = exc

@@ -14,9 +14,12 @@ def synthetic_answer():
 def test_script_teaches_before_revealing_answer():
     sections = build_script("q001", synthetic_answer())
     ids = [s["id"] for s in sections]
-    assert ids.index("steps") < ids.index("answer")
+    step_ids = [s["id"] for s in sections if s["kind"] == "step"]
+    assert step_ids
+    assert ids.index(step_ids[-1]) < ids.index("answer")
     assert ids.index("explain") < ids.index("answer")
     assert "attempt" in ids
+    assert sections[ids.index("attempt")]["min_duration"] >= 8
 
 
 def test_caption_sentence_splitting_preserves_options():

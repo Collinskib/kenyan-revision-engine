@@ -31,9 +31,16 @@ DEFAULT_MODEL = "Qwen/Qwen2.5-3B-Instruct"
 PROMPT_TEMPLATE = """You are an experienced Kenyan Grade 7 Agriculture revision teacher.
 Answer the examination question using simple, accurate, learner-friendly language.
 Use Kenyan classroom examples where helpful, but never change the examination wording.
+Teach the underlying concept, not just a generic multiple-choice trick.
+Keep explanations concise, question-specific and suitable for a 60-120 second video.
+Avoid forced slang, exaggerated enthusiasm and repetitive motivational phrases.
+Explain the mechanism: what happens, why it happens, and why the correct option is best.
+Break the explanation into two or three short progressive teaching moments when possible, each with a concise visual display phrase.
+For multiple-choice questions, make wrong-option elimination nuanced: explain when each wrong option could be useful, then why it is not the intended answer.
 Return only valid JSON with these keys:
-question_understood, proposed_answer, explanation, step_by_step_reasoning,
-why_answer_is_correct, exam_tip, uncertainties, verification_status, confidence.
+question_understood, proposed_answer, explanation, explanation_moments, step_by_step_reasoning,
+step_display, elimination_steps, elimination_key, why_answer_is_correct, exam_tip, tip_keywords,
+recap_bullets, uncertainties, verification_status, confidence.
 If the question is ambiguous or incomplete, say so in uncertainties and lower confidence.
 
 Grade: {grade}
@@ -102,7 +109,7 @@ def main() -> None:
     output = {
         "paper_id": payload.get("paper_id"),
         "model": args.model,
-        "prompt_version": "kenyan-teacher-json-v1",
+        "prompt_version": "kenyan-teacher-json-v3",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "requires_independent_verification": True,
         "results": results,

@@ -7,7 +7,7 @@ from .slides import make_thumbnail
 
 
 def write_metadata(question_id: str, answer: dict, crop_path: Path, out_dir: Path) -> dict:
-    title = "Grade 7 Agriculture: Soil Pollution Question Explained"
+    title = "Grade 7 Agriculture Revision | Soil Pollution – Past Paper Question 1"
     description = (
         "Learn how to answer a Grade 7 Agriculture soil pollution question step by step. "
         "This Kenyan revision video shows the complete question, explains the correct answer, "

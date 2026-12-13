@@ -14,5 +14,6 @@
   "tts_provider": "edge-tts",
   "voice_license_status": "free Microsoft Edge neural voice endpoint; review commercial-use terms before monetized publishing",
   "long_term_tts_plan": "interchangeable local/open-source voice provider with licensed Kenyan voice data",
-  "pronunciation_dictionary": "config/pronunciation_dictionary.json"
+  "pronunciation_dictionary": "config/pronunciation_dictionary.json",
+  "tts_rate": "+5%"
 }
