@@ -2,8 +2,8 @@
   "paper_id": "grade7-agriculture-end-t2-2026",
   "source_docx": "source_assets/grade7-agriculture-end-t2-2026.docx",
   "source_pdf": "source_assets/grade7-agriculture-end-t2-2026.pdf",
-  "voice": "en-KE-AsiliaNeural",
-  "fallback_voice": "en-KE-ChilembaNeural",
+  "voice": "en-KE-ChilembaNeural",
+  "fallback_voice": "en-TZ-ElimuNeural",
   "video": {
     "width": 1920,
     "height": 1080,

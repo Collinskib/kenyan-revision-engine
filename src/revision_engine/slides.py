@@ -82,7 +82,6 @@ def base_slide() -> tuple[Image.Image, ImageDraw.ImageDraw]:
     draw.rectangle((0, 0, W, 14), fill=GREEN)
     draw.ellipse((1570, -260, 2070, 240), fill=NAVY_2)
     draw.ellipse((-180, 830, 300, 1310), fill=NAVY_2)
-    draw.text((70, 995), "AI REVISION • KENYA", font=font(28, True), fill=MUTED)
     return img, draw
 
 
