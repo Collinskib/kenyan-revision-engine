@@ -1,0 +1,19 @@
+{
+  "id": "collins/kenyan-revision-engine-answer-generator",
+  "title": "Kenyan Revision Engine Answer Generator",
+  "code_file": "answer_generator.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "keywords": [
+    "education",
+    "revision",
+    "kenya",
+    "free-compute"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": []
+}

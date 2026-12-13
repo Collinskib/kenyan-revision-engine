@@ -1,0 +1,20 @@
+{
+  "paper_id": "synthetic-paper",
+  "subject": "Agriculture",
+  "grade": "Grade 7",
+  "questions": {
+    "q001": {
+      "question_number": 1,
+      "section": "A",
+      "question": "Which practice most directly adds organic matter to a school garden soil?",
+      "options": {"A": "Burning crop residues", "B": "Adding compost", "C": "Removing all earthworms", "D": "Using excess pesticide"},
+      "correct_answer": "B",
+      "answer_text": "Adding compost",
+      "explanation": "Compost adds decomposed organic material, improving soil structure and nutrient supply.",
+      "steps": ["Identify the practice that adds organic matter.", "Compost is decomposed organic material.", "Therefore B is correct."],
+      "exam_tip": "Link the key phrase in the question to the most direct farming practice.",
+      "verification_status": "synthetic_fixture",
+      "confidence": 1.0
+    }
+  }
+}
