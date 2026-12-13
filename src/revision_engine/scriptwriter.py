@@ -75,6 +75,24 @@ def restate_option_lead(text: str, letter: str, options: dict) -> str:
     return text
 
 
+ATTEMPT_PROMPTS = [
+    "Choose A, B, C or D. Your ten seconds start now.",
+    "Lock in your answer. Ten seconds, starting now.",
+    "What is your answer? You have ten seconds.",
+    "Make your choice. Your ten seconds begin now.",
+    "Pick A, B, C or D. The clock starts now.",
+    "Your turn to answer. Ten seconds on the clock.",
+    "Go ahead, choose your answer. Ten seconds only.",
+    "Time to decide. Your ten seconds start now.",
+]
+
+
+def attempt_prompt(question_number: int) -> str:
+    """Rotate attempt phrasing per question so the full-paper compilation
+    does not repeat the exact same instruction twenty times."""
+    return ATTEMPT_PROMPTS[(question_number - 1) % len(ATTEMPT_PROMPTS)]
+
+
 def build_script(question_id: str, answer: dict) -> list[dict]:
     options_text = "\n".join(f"{letter}. {text}" for letter, text in answer["options"].items())
     correct_letter = answer["correct_answer"]
@@ -109,7 +127,7 @@ def build_script(question_id: str, answer: dict) -> list[dict]:
             "id": "attempt",
             "kind": "attempt",
             "title": "Your turn",
-            "text": "Choose A, B, C or D. Your ten seconds start now.",
+            "text": attempt_prompt(answer.get("question_number", 1)),
             "min_duration": 10.0,
         },
     ]
