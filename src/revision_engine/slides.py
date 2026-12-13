@@ -542,7 +542,11 @@ def make_slide(section: dict, crop_path: Path | None, out_path: Path) -> Path:
     elif kind == "answer":
         header(draw, section["title"])
         if crop_path:
-            paste_question_image(img, crop_path, (210, 175, 1710, 650), section.get("correct_letter"))
+            # No highlight overlay on the screenshot: its position is estimated
+            # from fixed height fractions, which lands on the wrong row for
+            # crops whose layout differs. The answer text below states the full
+            # correct option, so the screenshot stays clean.
+            paste_question_image(img, crop_path, (210, 175, 1710, 650))
         draw.rounded_rectangle((150, 705, 1770, 920), radius=38, fill=GREEN)
         draw_text_fit(draw, (210, 755), section["text"], 1560, 120, 57, NAVY, True, 12)
     elif kind == "tip":
