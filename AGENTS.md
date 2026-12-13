@@ -18,3 +18,19 @@
 - Kaggle authentication is stored outside the repo in `~/.kaggle/access_token`; never copy or commit it.
 - YouTube upload/API integration is intentionally not configured yet.
 - Videos should remain private/unpublished until human review confirms question rights, answer accuracy, and narration quality.
+
+## Agent-driven production
+
+`revision-engine produce --question q001` runs the autonomous agent loop instead of the linear `build-sample`:
+
+1. **Scriptwriter** drafts the teaching script (deterministic templates today; the Kaggle GPU worker is the future LLM drafting backend).
+2. **Script critic** reviews it for AI-slop phrases, bare option-letter references, cross-section repetition, pacing/retention budgets and Grade 7 readability — the measurable feedback patterns from the ChatGPT/Gemini reviews.
+3. **Script editor** auto-applies safe fixes (slop stripping, letter restatement, hook shortening, duplicate-sentence removal) and loops back to the critic, max 3 rounds. Judgement-level issues are reported, not guessed at.
+4. **Voice agent** synthesizes narration and QC-checks every clip: missing/empty files, words-per-second band, excess silence; retries failures with the fallback voice.
+5. **Video agent** renders slides and assembles the video.
+6. **Video reviewer** inspects runtime budget, setup/elimination phase lengths, encoding integrity, caption density and visual variety. Content problems route back to the script stage once within budget (max 2 video rounds).
+7. **Final gate** runs the existing QC validation and writes `data/qc/<qid>-production-report.json` with the verdict `approved_for_human_review` or `needs_attention`.
+
+All critics are deterministic and free — no paid APIs. The design leaves a plug point where an open-source LLM (Kaggle GPU worker) can later supply judgement-level critique.
+
+Important: TTS audio caching is hash-based on (text, voice, rate) — editing script text automatically invalidates stale audio. Never rely on filename-only caching for generated speech.

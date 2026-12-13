@@ -14,6 +14,7 @@ from .segment import write_segmentation_report
 from .slides import make_slides
 from .tts import synthesize_sections
 from .video import build_video
+from .agents.orchestrator import produce as agent_produce
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -86,6 +87,29 @@ def build_sample_command(question_id: str = "q001") -> dict:
     return {"question_id": question_id, "video": video_info, "metadata": metadata, "qc": qc}
 
 
+
+def produce_command(question_id: str = "q001") -> dict:
+    """Agent-driven production: script -> critic -> edit -> voice -> video -> review -> final."""
+    cfg = load_config()
+    ingest_command()
+    segment_command()
+    answers = load_answers(cfg["paper_id"])
+    answer = answers["questions"][question_id]
+    crop_path = ROOT / "data" / "question_crops" / f"{question_id}-part1.png"
+    report = agent_produce(question_id, answer, crop_path, cfg, ROOT)
+    metadata = write_metadata(question_id, answer, crop_path, ROOT / "data" / "metadata")
+    conn = connect(ROOT / "data" / "production.sqlite")
+    record_paper(conn, cfg["paper_id"], sha256_file(ROOT / cfg["source_pdf"]))
+    status = "rendered" if report["verdict"] == "approved_for_human_review" else "needs_attention"
+    record_question(conn, cfg["paper_id"], question_id, answer.get("question_number", 0), status)
+    record_artifact(conn, cfg["paper_id"], question_id, "video", Path(report["video"]["video"]))
+    record_artifact(conn, cfg["paper_id"], question_id, "captions", Path(report["video"]["srt"]))
+    record_artifact(conn, cfg["paper_id"], question_id, "thumbnail", Path(metadata["thumbnail"]))
+    conn.close()
+    report["metadata"] = metadata
+    return report
+
+
 def export_kaggle_command() -> dict:
     cfg = load_config()
     ingest_command()
@@ -117,6 +141,8 @@ def main() -> None:
     sub.add_parser("segment")
     sample = sub.add_parser("build-sample")
     sample.add_argument("--question", default="q001")
+    produce = sub.add_parser("produce")
+    produce.add_argument("--question", default="q001")
     sub.add_parser("export-kaggle")
     sub.add_parser("validate")
     args = parser.parse_args()
@@ -126,6 +152,8 @@ def main() -> None:
         print(json.dumps(segment_command(), indent=2))
     elif args.command == "build-sample":
         print(json.dumps(build_sample_command(args.question), indent=2))
+    elif args.command == "produce":
+        print(json.dumps(produce_command(args.question), indent=2))
     elif args.command == "export-kaggle":
         print(json.dumps(export_kaggle_command(), indent=2))
     elif args.command == "validate":
