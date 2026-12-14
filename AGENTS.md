@@ -41,3 +41,7 @@ Important: TTS audio caching is hash-based on (text, voice, rate) — editing sc
 - Image search: `https://pixabay.com/api/?key=KEY&q=QUERY&image_type=illustration&per_page=N`
 - Video search: `https://pixabay.com/api/videos/?key=KEY&q=QUERY&per_page=N`
 - Verified working 2026-12-14. Intended use: replace/augment PIL-drawn slide illustrations with real topical graphics and short clips for visual variety.
+
+## Pixabay download sizing rule
+
+Never download maximum-quality assets for graphics that appear in a small part of the screen. Match download size to placement size: small inset/illustration -> preview or web-size (<=640px); half-screen -> web-size (640px) or 1280; full-screen background only -> largest needed. This applies to both images and videos (use the smallest video rendition that covers the placement).
