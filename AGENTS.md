@@ -130,3 +130,7 @@ Scripts must read like a sharp tutor, not a wall of text:
 - natural pauses: write them into the script with explicit pause markers; implement via SSML breaks where edge-tts supports them or by concatenating audio segments with measured silence gaps in assembly
 - emphasis on key exam terms (write emphasis into the script; use SSML emphasis or volume/pitch variation where supported)
 - no run-on paragraph-length TTS blocks; keep each synthesis chunk short
+
+## Paper dedup registry
+
+`data/papers-registry.json` records every source paper downloaded (url, title, what production used it). BEFORE downloading or producing from any paper, check the registry: never make two videos from the same paper. Update the registry whenever a new paper is downloaded.
