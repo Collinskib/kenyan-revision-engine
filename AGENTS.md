@@ -45,3 +45,18 @@ Important: TTS audio caching is hash-based on (text, voice, rate) — editing sc
 ## Pixabay download sizing rule
 
 Never download maximum-quality assets for graphics that appear in a small part of the screen. Match download size to placement size: small inset/illustration -> preview or web-size (<=640px); half-screen -> web-size (640px) or 1280; full-screen background only -> largest needed. This applies to both images and videos (use the smallest video rendition that covers the placement).
+
+## Approved walkthrough format (structured papers) — user-approved 2026-12-14
+
+Use the scene-based v3 format in `src/revision_engine/scenevideo.py` for structured (non-MCQ) papers. This is the default going forward, NOT the MCQ pipeline:
+
+- NO hooks per question — go straight into the content
+- Per question, 4-step loop: (1) real paper screenshot read aloud verbatim, (2) amber YOUR TURN attempt banner with rotating prompt variants, (3) teaching split into TWO beats each with a DIFFERENT Pixabay image so no visual stays on screen longer than ~5-7s, (4) answer reveal with question screenshot beside a green answer card
+- Question crops: extract per-question regions from source PDF at high zoom, hug content with snug cards (not full-height empty boxes)
+- Captions: sentence-level SRT burned in, bottom-safe
+- Compile with re-encode concat, never stream copy
+- Verify all Pixabay picks by contact sheet BEFORE rendering; replace mismatches
+
+## Sound effects — REQUIRED next production
+
+Add free sound effects (Pixabay SFX or compatible free source) to the walkthrough format: e.g. transition whoosh between beats, subtle ding on answer reveal, countdown tick on attempt segments. Keep them quiet under narration. NOTE: the official Pixabay API covers images/videos — verify whether SFX is API-accessible when implementing; if not, use freesound.org API or manual download, respecting the same licensing. Mixing: overlay at low volume (sidechain or simple amix with volume ducking), never drown the voice.
