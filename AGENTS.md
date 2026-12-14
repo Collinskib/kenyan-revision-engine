@@ -34,3 +34,10 @@
 All critics are deterministic and free — no paid APIs. The design leaves a plug point where an open-source LLM (Kaggle GPU worker) can later supply judgement-level critique.
 
 Important: TTS audio caching is hash-based on (text, voice, rate) — editing script text automatically invalidates stale audio. Never rely on filename-only caching for generated speech.
+
+## Pixabay API (graphics/illustrations)
+
+- API key stored outside the repo at `~/.pixabay/api_key` (never commit it).
+- Image search: `https://pixabay.com/api/?key=KEY&q=QUERY&image_type=illustration&per_page=N`
+- Video search: `https://pixabay.com/api/videos/?key=KEY&q=QUERY&per_page=N`
+- Verified working 2026-12-14. Intended use: replace/augment PIL-drawn slide illustrations with real topical graphics and short clips for visual variety.
