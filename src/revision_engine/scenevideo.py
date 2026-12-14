@@ -240,7 +240,7 @@ def encode_beat(frame: Path, audio: Path, out_path: Path) -> Path:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run([
         "ffmpeg", "-y", "-loop", "1", "-framerate", "30", "-i", str(frame), "-i", str(audio),
-        "-vf", "scale=1920:1080,zoompan=z='1+0.0006*in':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30",
+        "-vf", "scale=1920:1080,zoompan=z='min(1+0.0008*in\,1.05)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
         "-pix_fmt", "yuv420p", "-t", f"{dur:.3f}", "-movflags", "+faststart", str(out_path),
     ], check=True, capture_output=True)
@@ -267,7 +267,7 @@ def build(script_path: Path, root: Path, out_path: Path) -> dict:
         print(f"beat {idx}/{len(script['beats'])} done: {beat['id']}", flush=True)
 
     lst = work / "concat.txt"
-    lst.write_text("".join(f"file '{c}'\n" for c in clips))
+    lst.write_text("".join(f"file '{c.resolve()}'\n" for c in clips))
     temp = work / "walkthrough-nocaptions.mp4"
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
@@ -297,7 +297,7 @@ def build(script_path: Path, root: Path, out_path: Path) -> dict:
 
     srt = work / "captions.srt"
     srt.write_text("".join(
-        f"{i}\n{srt_ts(a)}\n{srt_ts(b)}\n{text}\n\n" for i, (a, b, text) in enumerate(entries, start=1)
+        f"{i}\n{srt_ts(a)} --> {srt_ts(b)}\n{text}\n\n" for i, (a, b, text) in enumerate(entries, start=1)
     ))
     subprocess.run([
         "ffmpeg", "-y", "-i", str(temp),
