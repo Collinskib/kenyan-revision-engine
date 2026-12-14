@@ -158,7 +158,16 @@ def render_beat_frame(beat: dict, visual_path: Path | None, out_path: Path, root
 
     overlay = beat.get("overlay", {})
     visual = beat["visual"]
-    left_box = (60, 130, 1090, 920)
+    okind = overlay.get("kind")
+    # crop-centric layouts: question screenshots get most of the frame
+    if okind == "read":
+        left_box = (60, 110, 1500, 930)
+    elif okind == "attempt":
+        left_box = (60, 110, 1500, 755)
+    elif okind == "answer":
+        left_box = (60, 130, 1120, 920)
+    else:
+        left_box = (60, 130, 1090, 920)
     right_x = 1140
 
     if visual["kind"] in ("image", "pair") or visual_path:
@@ -175,7 +184,33 @@ def render_beat_frame(beat: dict, visual_path: Path | None, out_path: Path, root
         paste_cover(img, Image.open(visual_path).convert("RGB"), left_box)
 
     kind = overlay.get("kind")
-    if kind == "title":
+    if kind == "hook":
+        # big question tag + teaser on the right, pixabay visual on the left
+        draw.rounded_rectangle((right_x, 200, W - 60, 330), radius=22, fill=GREEN)
+        draw.text((right_x + 28, 232), overlay["tag"], font=font(44, True), fill=NAVY)
+        draw_text_fit(draw, (right_x, 400), overlay["teaser"], 700, 380, 40, WHITE, True, 12)
+        draw.rounded_rectangle((right_x, 810, right_x + 430, 880), radius=16, fill=CARD)
+        draw.text((right_x + 22, 828), "GRADE 8 INTEGRATED SCIENCE", font=font(22, True), fill=MUTED)
+    elif kind == "read":
+        # question screenshot dominates; small tag bottom-right
+        draw.rounded_rectangle((1520, 840, W - 60, 930), radius=18, fill=CARD)
+        draw.text((1545, 862), overlay["tag"], font=font(30, True), fill=AMBER)
+    elif kind == "attempt":
+        # screenshot + amber pause banner across the bottom of the crop
+        draw.rounded_rectangle((90, 770, 1470, 910), radius=24, fill=AMBER)
+        draw.text((130, 795), overlay.get("banner", "YOUR TURN - pause and write your answer"), font=font(38, True), fill=NAVY)
+        draw.text((130, 852), overlay.get("sub", "Answers come next - no skipping ahead!"), font=font(28, False), fill=NAVY)
+        draw.rounded_rectangle((1520, 840, W - 60, 930), radius=18, fill=CARD)
+        draw.text((1545, 862), overlay["tag"], font=font(30, True), fill=AMBER)
+    elif kind == "answer":
+        # crop left + green answer card right
+        draw.rounded_rectangle((right_x, 150, W - 60, 920), radius=26, fill=GREEN)
+        draw.text((right_x + 30, 182), overlay.get("title", "ANSWER"), font=font(34, True), fill=NAVY)
+        y = 262
+        for line in overlay["lines"]:
+            used = draw_text_fit(draw, (right_x + 34, y), line, 640, 130, 30, NAVY, True, 8)
+            y += 118
+    elif kind == "title":
         y = 260
         for i, line in enumerate(overlay["lines"]):
             size = 64 if i == 0 else 42
