@@ -384,7 +384,7 @@ def draw_step_slide(img: Image.Image, draw: ImageDraw.ImageDraw, section: dict, 
 
     if idx == 1 and crop_path:
         paste_question_image(img, crop_path, (1140, 255, 1830, 760))
-        draw_centered(draw, (1140, 785, 1830, 850), "Look for the pollution source", font(28, True), AMBER)
+        draw_centered(draw, (1140, 785, 1830, 850), "Keep the question in mind", font(28, True), AMBER)
     elif idx == 2:
         options = section.get("options", {})
         correct = section.get("correct_answer")
@@ -501,23 +501,25 @@ def make_slide(section: dict, crop_path: Path | None, out_path: Path) -> Path:
             options = section["options"]
             correct = section.get("correct_answer", "")
             eliminated = [l for l in options if l != correct]
-            y = 195
+            # Compressed vertical rhythm: cards + banner must end above the
+            # caption zone (~y 970+) so burned-in subtitles never overlap.
+            y = 180
             for letter, text in options.items():
                 wrong = letter in eliminated
                 card_fill = CARD if wrong else NAVY_2
-                draw.rounded_rectangle((1060, y, 1860, y + 148), radius=24, fill=card_fill,
+                draw.rounded_rectangle((1060, y, 1860, y + 122), radius=22, fill=card_fill,
                                        outline=RED if wrong else GREEN, width=4 if wrong else 6)
                 badge = RED if wrong else GREEN
-                draw.ellipse((1095, y + 34, 1175, y + 114), fill=badge)
-                draw_centered(draw, (1095, y + 34, 1175, y + 114), letter, font(38, True), NAVY)
-                draw_text_fit(draw, (1215, y + 30), text, 590, 88, 30, WHITE if wrong else GREEN, True, 6)
+                draw.ellipse((1095, y + 26, 1167, y + 98), fill=badge)
+                draw_centered(draw, (1095, y + 26, 1167, y + 98), letter, font(34, True), NAVY)
+                draw_text_fit(draw, (1205, y + 24), text, 600, 76, 28, WHITE if wrong else GREEN, True, 5)
                 if wrong:
-                    draw.line((1075, y + 74, 1845, y + 74), fill=RED, width=6)
-                    draw.line((1095 + 78, y + 52, 1095 + 2, y + 96), fill=NAVY, width=7)
-                    draw.line((1095 + 2, y + 52, 1095 + 78, y + 96), fill=NAVY, width=7)
-                y += 168
-            draw.rounded_rectangle((1060, y + 6, 1860, y + 150), radius=26, fill=NAVY_2, outline=AMBER, width=5)
-            draw_text_fit(draw, (1100, y + 40), section.get("display_text", section["text"]), 690, 85, 30, AMBER, True, 8)
+                    draw.line((1075, y + 61, 1845, y + 61), fill=RED, width=6)
+                    draw.line((1095 + 66, y + 42, 1095 + 6, y + 82), fill=NAVY, width=7)
+                    draw.line((1095 + 6, y + 42, 1095 + 66, y + 82), fill=NAVY, width=7)
+                y += 141
+            draw.rounded_rectangle((1060, y + 4, 1860, y + 118), radius=24, fill=NAVY_2, outline=AMBER, width=5)
+            draw_text_fit(draw, (1095, y + 26), section.get("display_text", section["text"]), 710, 72, 27, AMBER, True, 6)
         else:
             lines = [line.strip() for line in section.get("display_text", section["text"]).splitlines() if line.strip()]
             option_lines = [line for line in lines if line[:1] in "ABCD" and len(line) > 2 and line[1] == "."]
@@ -577,7 +579,8 @@ def make_slide(section: dict, crop_path: Path | None, out_path: Path) -> Path:
             y += 195
         draw.rounded_rectangle((150, 820, 900, 900), radius=28, fill=GREEN)
         draw_centered(draw, (150, 820, 900, 900), "NEXT QUESTION →", font(34, True), NAVY)
-        draw.text((950, 842), "Same calm method. Same exam-smart thinking.", font=font(28, True), fill=AMBER)
+        teaser = section.get("next_teaser") or "Same calm method. Same exam-smart thinking."
+        draw.text((950, 842), teaser, font=font(28, True), fill=AMBER)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path, quality=95)
     return out_path

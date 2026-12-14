@@ -25,3 +25,4 @@ data/kaggle_export/
 
 .pytest_cache/
 src/*.egg-info/
+*.log

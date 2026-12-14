@@ -242,6 +242,7 @@ def build_script(question_id: str, answer: dict) -> list[dict]:
             "kind": "recap",
             "title": "Quick recap",
             "text": answer.get("recap", f"Remember: the correct answer is {correct_letter}: {answer['answer_text']}. Watch for {answer.get('key_phrase', 'the key words in the question')}."),
+            "next_teaser": answer.get("next_teaser"),
             "bullets": answer.get("recap_bullets", [
                 f"The correct answer is {correct_letter}: {answer['answer_text']}.",
                 f"Watch for {answer.get('key_phrase', 'the key words in the question')}.",
