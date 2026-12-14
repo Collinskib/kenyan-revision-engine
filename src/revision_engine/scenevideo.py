@@ -117,13 +117,13 @@ def tts(text: str, out_path: Path, voice: str = "en-KE-ChilembaNeural") -> Path:
         for pp in tmp_parts:
             pp.unlink(missing_ok=True)
         sil.unlink(missing_ok=True)
-    for attempt in range(4):
+    for attempt in range(8):
         try:
             asyncio.run(run())
             marker.write_text(digest)
             return out_path
         except Exception:
-            time.sleep(8 * (attempt + 1))
+            time.sleep(min(10 * (attempt + 1), 45))
     raise RuntimeError(f"tts failed: {out_path}")
 
 
@@ -302,9 +302,10 @@ def render_beat_frame(beat: dict, visual_path: Path | None, out_path: Path, root
             color = GREEN_BRIGHT if i == 0 else WHITE
             draw_text_fit(draw, (right_x, y), line, 700, 200, size, color, True, 10)
             y += 150 if i == 0 else 90
-        if len(overlay["lines"]) > 1:
+        chip = overlay.get("chip")
+        if chip:
             draw.rounded_rectangle((right_x, y + 30, right_x + 520, y + 110), radius=24, fill=GREEN)
-            draw.text((right_x + 30, y + 52), "ALL 17 QUESTIONS", font=font(30, True), fill=NAVY)
+            draw.text((right_x + 30, y + 52), chip, font=font(30, True), fill=NAVY)
     elif kind == "compare":
         top, bot = 150, 920
         mid = (top + bot) // 2 - 10
@@ -362,7 +363,7 @@ def encode_beat(frame: Path, audio: Path, out_path: Path) -> Path:
         "ffmpeg", "-y", "-loop", "1", "-framerate", "30", "-i", str(frame), "-i", str(audio),
         "-vf", "scale=1920:1080,zoompan=z='min(1+0.0008*in\,1.05)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
-        "-pix_fmt", "yuv420p", "-t", f"{dur:.3f}", "-movflags", "+faststart", str(out_path),
+        "-ar", "24000", "-ac", "1", "-af", "apad", "-shortest", "-pix_fmt", "yuv420p", "-t", f"{dur:.3f}", "-movflags", "+faststart", str(out_path),
     ], check=True, capture_output=True)
     return out_path
 
@@ -385,8 +386,10 @@ def build(script_path: Path, root: Path, out_path: Path) -> dict:
             audio = (root / beat["sfx"]).resolve()
         else:
             audio = tts(beat["narration"], audio_d / f"{idx:02d}-{beat['id']}.mp3")
-        clip = encode_beat(frame, audio, clips_d / f"{idx:02d}-{beat['id']}.mp4")
-        clips.append(clip)
+        clip_path = clips_d / f"{idx:02d}-{beat['id']}.mp4"
+        if not clip_path.exists():
+            encode_beat(frame, audio, clip_path)
+        clips.append(clip_path)
         print(f"beat {idx}/{len(script['beats'])} done: {beat['id']}", flush=True)
 
     lst = work / "concat.txt"
@@ -414,7 +417,8 @@ def build(script_path: Path, root: Path, out_path: Path) -> dict:
         if "sfx" in beat:
             cursor += dur
             continue
-        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", beat["narration"]) if s.strip()]
+        clean = re.sub(r"\s*\|\|\s*", " ", beat["narration"])
+        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", clean) if s.strip()]
         total_words = sum(len(s.split()) for s in sentences) or 1
         t = cursor
         for s in sentences:
