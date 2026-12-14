@@ -144,9 +144,11 @@ def paste_contain(img: Image.Image, photo: Image.Image, box, bg="white"):
     scale = min(bw / photo.width, bh / photo.height)
     resized = photo.resize((int(photo.width * scale), int(photo.height * scale)), Image.LANCZOS)
     draw = ImageDraw.Draw(img)
-    draw.rounded_rectangle((x0, y0, x1, y1), radius=26, fill=bg)
-    img.paste(resized, (x0 + (bw - resized.width) // 2, y0 + (bh - resized.height) // 2),
-              resized if resized.mode == "RGBA" else None)
+    pad = 26
+    px = x0 + (bw - resized.width) // 2
+    py = y0 + (bh - resized.height) // 2
+    draw.rounded_rectangle((px - pad, py - pad, px + resized.width + pad, py + resized.height + pad), radius=26, fill=bg)
+    img.paste(resized, (px, py), resized if resized.mode == "RGBA" else None)
 
 
 def render_beat_frame(beat: dict, visual_path: Path | None, out_path: Path, root: Path) -> Path:
