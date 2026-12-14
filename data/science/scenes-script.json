@@ -1,0 +1,347 @@
+{
+  "paper": "g8-integrated-science-t1-midterm",
+  "title": "Grade 8 Integrated Science Midterm Revision",
+  "beats": [
+    {
+      "id": "intro",
+      "narration": "Karibu sana! Ready to turn this Integrated Science midterm from wah, what is this, into easy marks? Today we break down every single question, from elements to circuits to the body, step by step. Let's lock in those marks!",
+      "visual": {
+        "kind": "pixabay",
+        "query": "science laboratory students"
+      },
+      "overlay": {
+        "kind": "title",
+        "lines": [
+          "GRADE 8 INTEGRATED SCIENCE",
+          "Term 1 Midterm - Full Paper Revision"
+        ]
+      }
+    },
+    {
+      "id": "q1-elements",
+      "narration": "Question 1. Sodium is an example of an element, while sodium chloride is an example of a compound. Easy distinction: an element has only one type of atom. A compound forms when two or more elements chemically combine, like sodium and chlorine becoming table salt.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "table salt spoon"
+      },
+      "overlay": {
+        "kind": "compare",
+        "left_title": "ELEMENT",
+        "left": "One type of atom|Example: sodium (Na)",
+        "right_title": "COMPOUND",
+        "right": "Elements chemically combined|Example: sodium chloride (NaCl)"
+      }
+    },
+    {
+      "id": "q10-salt",
+      "narration": "Question 10 is a free mark: the chemical name of the salt we use at home is sodium chloride.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "salt crystals close up"
+      },
+      "overlay": {
+        "kind": "fact",
+        "title": "Q10",
+        "lines": [
+          "Table salt = sodium chloride",
+          "Chemical formula: NaCl"
+        ]
+      }
+    },
+    {
+      "id": "q9-body-elements",
+      "narration": "Question 9 asks for three elements that are important in the body. Write any three of these: iron for blood, calcium for bones and teeth, iodine for the thyroid, or sodium and potassium for body fluids.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "healthy food vegetables"
+      },
+      "overlay": {
+        "kind": "list",
+        "title": "Q9 - Elements in the body",
+        "lines": [
+          "Iron - blood",
+          "Calcium - bones and teeth",
+          "Iodine - thyroid",
+          "(any three score full marks)"
+        ]
+      }
+    },
+    {
+      "id": "q11-home-elements",
+      "narration": "Question 11 wants three common items at home that contain important elements. Think of cooking pots made of iron or aluminium, electrical wires made of copper, and table salt which contains sodium and chlorine.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "copper wire"
+      },
+      "overlay": {
+        "kind": "list",
+        "title": "Q11 - Elements at home",
+        "lines": [
+          "Cooking pots - iron, aluminium",
+          "Electrical wires - copper",
+          "Table salt - sodium, chlorine"
+        ]
+      }
+    },
+    {
+      "id": "q7-symbols",
+      "narration": "Question 7: write the symbols. Hydrogen is capital H, oxygen is capital O. Remember, symbols of elements start with a capital letter.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "water splash drop"
+      },
+      "overlay": {
+        "kind": "fact",
+        "title": "Q7 - Symbols",
+        "lines": [
+          "Hydrogen = H",
+          "Oxygen = O",
+          "Water = H and O combined"
+        ]
+      }
+    },
+    {
+      "id": "q6-solution",
+      "narration": "Question 6. When you dissolve salt in water, water is the solvent because it does the dissolving, and salt is the solute because it is the one that gets dissolved. Solvent does the work; solute receives the work.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "pouring water glass"
+      },
+      "overlay": {
+        "kind": "equation",
+        "lines": [
+          "SOLVENT (water) + SOLUTE (salt)",
+          "= SALT SOLUTION",
+          "Solvent dissolves - solute gets dissolved"
+        ]
+      }
+    },
+    {
+      "id": "q12-states",
+      "narration": "Question 12 is a table on states of matter. Solids do not flow and are incompressible because particles are tightly packed. Liquids flow, and have little compressibility. Gases flow easily and are highly compressible because their particles are far apart.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "ice cubes melting water"
+      },
+      "overlay": {
+        "kind": "table",
+        "title": "Q12 - States of matter",
+        "headers": [
+          "State",
+          "Flows?",
+          "Compressibility"
+        ],
+        "rows": [
+          [
+            "Solids",
+            "Do not flow",
+            "Incompressible"
+          ],
+          [
+            "Liquids",
+            "Flow",
+            "Little compressibility"
+          ],
+          [
+            "Gases",
+            "Flow easily",
+            "Highly compressible"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "q3-containers",
+      "narration": "Question 3 shows the same amount of liquid poured into two different containers. The property shown is that a liquid takes the shape of its container, while its volume stays the same.",
+      "visual": {
+        "kind": "image",
+        "path": "data/science/q3-containers.png",
+        "bg": "white"
+      },
+      "overlay": {
+        "kind": "fact",
+        "title": "Q3",
+        "lines": [
+          "A liquid takes the shape",
+          "of its container -",
+          "but volume stays the same"
+        ]
+      }
+    },
+    {
+      "id": "q2-electricity",
+      "narration": "Now electricity! Question 2: three sources of electricity in Kenya. Say hydroelectric power, like the dams along the Tana River, geothermal power from Olkaria, and solar or wind power.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "solar panels kenya"
+      },
+      "overlay": {
+        "kind": "list",
+        "title": "Q2 - Electricity in Kenya",
+        "lines": [
+          "Hydroelectric - Tana River dams",
+          "Geothermal - Olkaria",
+          "Solar and wind power"
+        ]
+      }
+    },
+    {
+      "id": "q13-electronics",
+      "narration": "Question 13: state five electronics we commonly use at home. Easy five: television, radio, refrigerator, mobile phone charger, and electric iron. You can also say a microwave or an electric kettle.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "television remote control home"
+      },
+      "overlay": {
+        "kind": "list",
+        "title": "Q13 - Electronics at home",
+        "lines": [
+          "Television - radio",
+          "Refrigerator",
+          "Phone charger",
+          "Electric iron"
+        ]
+      }
+    },
+    {
+      "id": "q15-circuit",
+      "narration": "Question 15 shows an electric circuit. Part A is the switch. B is the bulb holder. C is the bulb. D is the connecting wire. And E is the dry cell, which provides the power.",
+      "visual": {
+        "kind": "image",
+        "path": "data/science/q15-circuit.png",
+        "bg": "white",
+        "zoom_markers": true
+      },
+      "overlay": {
+        "kind": "list",
+        "title": "Q15 - Circuit parts",
+        "lines": [
+          "A - switch",
+          "B - bulb holder",
+          "C - bulb",
+          "D - connecting wire",
+          "E - dry cell"
+        ]
+      }
+    },
+    {
+      "id": "q14-safety",
+      "narration": "Question 14: four safety measures when using electrical appliances. Never touch switches or plugs with wet hands. Do not overload sockets. Unplug appliances when not in use. And keep cords away from water and sharp edges.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "power cord plug hands"
+      },
+      "overlay": {
+        "kind": "list",
+        "title": "Q14 - Electrical safety",
+        "lines": [
+          "Never touch plugs with wet hands",
+          "Do not overload sockets",
+          "Unplug when not in use",
+          "Keep cords from water and sharp edges"
+        ]
+      }
+    },
+    {
+      "id": "q4-puberty",
+      "narration": "Question 4 is about puberty. A physical change in both boys and girls: growth spurts, body odour or acne. An emotional change: mood swings, or wanting more independence.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "teenagers students smiling"
+      },
+      "overlay": {
+        "kind": "compare",
+        "left_title": "PHYSICAL",
+        "left": "Growth spurts|Body odour, acne",
+        "right_title": "EMOTIONAL",
+        "right": "Mood swings|Wanting independence"
+      }
+    },
+    {
+      "id": "q5-sweat",
+      "narration": "Question 5: name two wastes excreted in sweat. The answer is water and excess mineral salts. Small amounts of urea also leave through sweat.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "running exercise outdoor"
+      },
+      "overlay": {
+        "kind": "fact",
+        "title": "Q5 - Wastes in sweat",
+        "lines": [
+          "Water",
+          "Excess mineral salts",
+          "(traces of urea)"
+        ]
+      }
+    },
+    {
+      "id": "q8-reproduction",
+      "narration": "Question 8. On the female reproductive system, fertilization happens in the oviduct, also called the fallopian tube. Implantation happens in the wall of the uterus. To keep kidneys healthy: drink enough clean water, eat balanced meals with less salt, and never hold urine too long.",
+      "visual": {
+        "kind": "image",
+        "path": "data/science/q8-reproductive.png",
+        "bg": "white"
+      },
+      "overlay": {
+        "kind": "list",
+        "title": "Q8",
+        "lines": [
+          "A - fertilization: oviduct",
+          "B - implantation: uterus",
+          "Kidneys: water, less salt,",
+          "do not hold urine long"
+        ]
+      }
+    },
+    {
+      "id": "q16-branches",
+      "narration": "Question 16: the branch of integrated science that studies living organisms is Biology. The branch that studies matter and energy is Physics.",
+      "visual": {
+        "kind": "pixabay",
+        "query": "microscope laboratory"
+      },
+      "overlay": {
+        "kind": "compare",
+        "left_title": "BIOLOGY",
+        "left": "Study of|living organisms",
+        "right_title": "PHYSICS",
+        "right": "Study of|matter and energy"
+      }
+    },
+    {
+      "id": "q17-lab-tools",
+      "narration": "And finally Question 17: the laboratory tools. Tool A is a tripod stand, used to support vessels above a burner. Tool B is a conical flask, used for mixing and heating liquids.",
+      "visual": {
+        "kind": "pair",
+        "paths": [
+          "data/science/q17a-tripod.png",
+          "data/science/q17b-flask.png"
+        ],
+        "bg": "white"
+      },
+      "overlay": {
+        "kind": "list",
+        "title": "Q17 - Lab tools",
+        "lines": [
+          "A - tripod stand",
+          "B - conical flask"
+        ]
+      }
+    },
+    {
+      "id": "outro",
+      "narration": "And that is a full lap through the midterm paper! Drop your score in the comments, and tell us which question tripped you up first. Keep revising smart, see you in the next lesson!",
+      "visual": {
+        "kind": "pixabay",
+        "query": "happy student books"
+      },
+      "overlay": {
+        "kind": "title",
+        "lines": [
+          "COMMENT YOUR SCORE",
+          "Subscribe for the next revision"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2127 @@
+{
+ "beats": [
+  {
+   "id": "intro",
+   "narration": "Karibu sana! || Grade seven creative arts and sports \u2014 full midterm practice paper. || Every question: you attempt it first, then we break it down together. || Pen and paper ready? || Let us begin.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "african art colorful"
+   },
+   "overlay": {
+    "kind": "title",
+    "lines": [
+     "GRADE 7 CREATIVE ARTS",
+     "Term 1 Midterm - Practice Paper"
+    ]
+   }
+  },
+  {
+   "id": "q01-read",
+   "narration": "Question one. || A new learner says creative arts is only about drawing pictures in class. || Correct them by explaining what creative arts really is.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 1",
+    "question": "A new learner says creative arts is only about drawing pictures in class. Correct them by explaining what creative arts really is.",
+    "marks": "(2mks)"
+   }
+  },
+  {
+   "id": "q01-attempt",
+   "narration": "Your turn. || Write your answer down \u2014 the countdown starts now.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 1",
+    "question": "A new learner says creative arts is only about drawing pictures in class. Correct them by explaining what creative arts really is.",
+    "marks": "(2mks)"
+   }
+  },
+  {
+   "id": "q01-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 1",
+    "question": "A new learner says creative arts is only about drawing pictures in class. Correct them by explaining what creative arts really is.",
+    "marks": "(2mks)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q01-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 1",
+    "question": "A new learner says creative arts is only about drawing pictures in class. Correct them by explaining what creative arts really is.",
+    "marks": "(2mks)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q01-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 1",
+    "question": "A new learner says creative arts is only about drawing pictures in class. Correct them by explaining what creative arts really is.",
+    "marks": "(2mks)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q01-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 1",
+    "question": "A new learner says creative arts is only about drawing pictures in class. Correct them by explaining what creative arts really is.",
+    "marks": "(2mks)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q01-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 1",
+    "question": "A new learner says creative arts is only about drawing pictures in class. Correct them by explaining what creative arts really is.",
+    "marks": "(2mks)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q01-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 1",
+    "question": "A new learner says creative arts is only about drawing pictures in class. Correct them by explaining what creative arts really is.",
+    "marks": "(2mks)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q01-teach-a",
+   "narration": "Creative arts is much bigger than drawing. It is the expression of human creativity \u2014 our skills, our feelings, and our imagination.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "children painting art"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q1 - Key ideas",
+    "lines": [
+     "Creative arts = expressing creativity,",
+     "skills, feelings and imagination",
+     "Far bigger than just drawing"
+    ]
+   }
+  },
+  {
+   "id": "q01-teach-b",
+   "narration": "Drawing is just one small corner of it. Music, dance, drama, and design all live inside creative arts.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "art supplies colors"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q1 - Key ideas",
+    "lines": [
+     "Music, dance, drama, design",
+     "all belong to creative arts"
+    ]
+   }
+  },
+  {
+   "id": "q01-answer",
+   "narration": "Creative arts is the expression of creative human skills, feelings and imagination. || Not just drawing \u2014 the whole world of creativity.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 1",
+    "question": "A new learner says creative arts is only about drawing pictures in class. Correct them by explaining what creative arts really is.",
+    "marks": "(2mks)",
+    "title": "ANSWER - Q1",
+    "lines": [
+     "Creative arts is the expression of creative",
+     "human skills, feelings and imagination"
+    ]
+   }
+  },
+  {
+   "id": "q02-read",
+   "narration": "Question two. || Your deskmate believes sports means only competitive football matches. || Explain to them what sports really means.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 2",
+    "question": "Your deskmate believes sports means only competitive football matches. Explain to them what sports really means.",
+    "marks": "(2mks)"
+   }
+  },
+  {
+   "id": "q02-teach-a",
+   "narration": "Sports is any physical activity that uses skill and energy, done for exercise, enjoyment, or competition.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "african children playing soccer"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q2 - Key ideas",
+    "lines": [
+     "Sports = physical activities",
+     "using skill and energy",
+     "for exercise, fun or competition"
+    ]
+   }
+  },
+  {
+   "id": "q02-attempt",
+   "narration": "Now you try it. || Pen ready? Your five seconds begin.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 2",
+    "question": "Your deskmate believes sports means only competitive football matches. Explain to them what sports really means.",
+    "marks": "(2mks)"
+   }
+  },
+  {
+   "id": "q02-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 2",
+    "question": "Your deskmate believes sports means only competitive football matches. Explain to them what sports really means.",
+    "marks": "(2mks)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q02-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 2",
+    "question": "Your deskmate believes sports means only competitive football matches. Explain to them what sports really means.",
+    "marks": "(2mks)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q02-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 2",
+    "question": "Your deskmate believes sports means only competitive football matches. Explain to them what sports really means.",
+    "marks": "(2mks)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q02-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 2",
+    "question": "Your deskmate believes sports means only competitive football matches. Explain to them what sports really means.",
+    "marks": "(2mks)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q02-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 2",
+    "question": "Your deskmate believes sports means only competitive football matches. Explain to them what sports really means.",
+    "marks": "(2mks)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q02-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 2",
+    "question": "Your deskmate believes sports means only competitive football matches. Explain to them what sports really means.",
+    "marks": "(2mks)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q02-teach-b",
+   "narration": "Football is one example, but running, swimming, netball, and even traditional games are all sports.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "athletics track running"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q2 - Key ideas",
+    "lines": [
+     "Not just football:",
+     "running, swimming, netball count too"
+    ]
+   }
+  },
+  {
+   "id": "q02-answer",
+   "narration": "Sports are physical activities that need skill, done for exercise, enjoyment, or competition.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 2",
+    "question": "Your deskmate believes sports means only competitive football matches. Explain to them what sports really means.",
+    "marks": "(2mks)",
+    "title": "ANSWER - Q2",
+    "lines": [
+     "Sports are physical activities involving skill,",
+     "done for exercise, enjoyment or competition"
+    ]
+   }
+  },
+  {
+   "id": "q03-read",
+   "narration": "Question three. || Amina loves both artistic and sporting activities. || List five careers she could pursue using these talents after school.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 3",
+    "question": "Amina loves both artistic and sporting activities. List five careers she could pursue using these talents after school.",
+    "marks": "(5mks)"
+   }
+  },
+  {
+   "id": "q03-attempt",
+   "narration": "Pause and attempt it yourself first. || Here comes the countdown.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 3",
+    "question": "Amina loves both artistic and sporting activities. List five careers she could pursue using these talents after school.",
+    "marks": "(5mks)"
+   }
+  },
+  {
+   "id": "q03-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 3",
+    "question": "Amina loves both artistic and sporting activities. List five careers she could pursue using these talents after school.",
+    "marks": "(5mks)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q03-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 3",
+    "question": "Amina loves both artistic and sporting activities. List five careers she could pursue using these talents after school.",
+    "marks": "(5mks)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q03-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 3",
+    "question": "Amina loves both artistic and sporting activities. List five careers she could pursue using these talents after school.",
+    "marks": "(5mks)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q03-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 3",
+    "question": "Amina loves both artistic and sporting activities. List five careers she could pursue using these talents after school.",
+    "marks": "(5mks)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q03-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 3",
+    "question": "Amina loves both artistic and sporting activities. List five careers she could pursue using these talents after school.",
+    "marks": "(5mks)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q03-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 3",
+    "question": "Amina loves both artistic and sporting activities. List five careers she could pursue using these talents after school.",
+    "marks": "(5mks)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q03-answer",
+   "narration": "Any five: musician, dancer, actor, fashion designer, photographer, athlete, coach, or referee.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 3",
+    "question": "Amina loves both artistic and sporting activities. List five careers she could pursue using these talents after school.",
+    "marks": "(5mks)",
+    "title": "ANSWER - Q3",
+    "lines": [
+     "Musician, dancer, actor",
+     "Fashion designer, photographer",
+     "Athlete, coach, referee (any 5)"
+    ]
+   }
+  },
+  {
+   "id": "q03-teach-a",
+   "narration": "Think of the people who earn a living from art and sport. Musicians, dancers, actors.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "musician performing stage"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q3 - Key ideas",
+    "lines": [
+     "Musician, dancer, actor",
+     "Fashion designer, photographer",
+     "Athlete, coach, referee"
+    ]
+   }
+  },
+  {
+   "id": "q03-teach-b",
+   "narration": "Fashion designers and photographers. Athletes, footballers, coaches and referees. Any five of these score full marks.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "fashion designer working"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q3 - Key ideas",
+    "lines": [
+     "Any five = full marks",
+     "Link the career to a talent"
+    ]
+   }
+  },
+  {
+   "id": "q04-read",
+   "narration": "Question four. || Your class is writing a play for the school drama day. || State the four elements of a story the play must contain.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 4",
+    "question": "Your class is writing a play for the school drama day. State the four elements of a story the play must contain.",
+    "marks": "(4mks)"
+   }
+  },
+  {
+   "id": "q04-attempt",
+   "narration": "Your move. || Write it down \u2014 five seconds.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 4",
+    "question": "Your class is writing a play for the school drama day. State the four elements of a story the play must contain.",
+    "marks": "(4mks)"
+   }
+  },
+  {
+   "id": "q04-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 4",
+    "question": "Your class is writing a play for the school drama day. State the four elements of a story the play must contain.",
+    "marks": "(4mks)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q04-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 4",
+    "question": "Your class is writing a play for the school drama day. State the four elements of a story the play must contain.",
+    "marks": "(4mks)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q04-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 4",
+    "question": "Your class is writing a play for the school drama day. State the four elements of a story the play must contain.",
+    "marks": "(4mks)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q04-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 4",
+    "question": "Your class is writing a play for the school drama day. State the four elements of a story the play must contain.",
+    "marks": "(4mks)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q04-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 4",
+    "question": "Your class is writing a play for the school drama day. State the four elements of a story the play must contain.",
+    "marks": "(4mks)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q04-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 4",
+    "question": "Your class is writing a play for the school drama day. State the four elements of a story the play must contain.",
+    "marks": "(4mks)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q04-teach-a",
+   "narration": "Every story ever told stands on four legs. The setting \u2014 where and when it happens. The characters \u2014 who acts in it.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "children reading book"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q4 - Key ideas",
+    "lines": [
+     "Setting - where and when",
+     "Characters - who is in it"
+    ]
+   }
+  },
+  {
+   "id": "q04-teach-b",
+   "narration": "The theme \u2014 the big message. And the plot \u2014 the order of events. Miss one, and the story collapses.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "storytelling campfire"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q4 - Key ideas",
+    "lines": [
+     "Theme - the big message",
+     "Plot - order of events"
+    ]
+   }
+  },
+  {
+   "id": "q04-answer",
+   "narration": "The four elements are setting, characters, theme, and plot.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 4",
+    "question": "Your class is writing a play for the school drama day. State the four elements of a story the play must contain.",
+    "marks": "(4mks)",
+    "title": "ANSWER - Q4",
+    "lines": [
+     "Setting",
+     "Characters",
+     "Theme",
+     "Plot"
+    ]
+   }
+  },
+  {
+   "id": "q05-read",
+   "narration": "Question five. || In a quiz competition, you are asked to group different artworks. || State the four categories of creative arts.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 5",
+    "question": "In a quiz competition, you are asked to group different artworks. State the four categories of creative arts.",
+    "marks": "(4mks)"
+   }
+  },
+  {
+   "id": "q05-teach-a",
+   "narration": "Group them by how they reach us. Visual arts \u2014 what we see, like painting and sculpture. Applied arts \u2014 useful beauty, like pottery and fashion.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "pottery craft hands"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q5 - Key ideas",
+    "lines": [
+     "Visual arts - painting, sculpture",
+     "Applied arts - pottery, fashion"
+    ]
+   }
+  },
+  {
+   "id": "q05-attempt",
+   "narration": "Your turn. || Write your answer down \u2014 the countdown starts now.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 5",
+    "question": "In a quiz competition, you are asked to group different artworks. State the four categories of creative arts.",
+    "marks": "(4mks)"
+   }
+  },
+  {
+   "id": "q05-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 5",
+    "question": "In a quiz competition, you are asked to group different artworks. State the four categories of creative arts.",
+    "marks": "(4mks)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q05-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 5",
+    "question": "In a quiz competition, you are asked to group different artworks. State the four categories of creative arts.",
+    "marks": "(4mks)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q05-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 5",
+    "question": "In a quiz competition, you are asked to group different artworks. State the four categories of creative arts.",
+    "marks": "(4mks)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q05-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 5",
+    "question": "In a quiz competition, you are asked to group different artworks. State the four categories of creative arts.",
+    "marks": "(4mks)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q05-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 5",
+    "question": "In a quiz competition, you are asked to group different artworks. State the four categories of creative arts.",
+    "marks": "(4mks)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q05-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 5",
+    "question": "In a quiz competition, you are asked to group different artworks. State the four categories of creative arts.",
+    "marks": "(4mks)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q05-teach-b",
+   "narration": "Performing arts \u2014 music, dance and drama on a stage. And literary arts \u2014 written works like poems and stories.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "traditional dance performance"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q5 - Key ideas",
+    "lines": [
+     "Performing arts - music, dance, drama",
+     "Literary arts - poems, stories"
+    ]
+   }
+  },
+  {
+   "id": "q05-answer",
+   "narration": "Visual arts, applied arts, performing arts, and literary or written arts.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 5",
+    "question": "In a quiz competition, you are asked to group different artworks. State the four categories of creative arts.",
+    "marks": "(4mks)",
+    "title": "ANSWER - Q5",
+    "lines": [
+     "Visual arts",
+     "Applied arts",
+     "Performing arts",
+     "Literary (written) arts"
+    ]
+   }
+  },
+  {
+   "id": "q06-read",
+   "narration": "Question six. || The government sponsors music and sports festivals every year. || Give four ways a nation benefits from creative arts and sports.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 6",
+    "question": "The government sponsors music and sports festivals every year. Give four ways a nation benefits from creative arts and sports.",
+    "marks": "(4mks)"
+   }
+  },
+  {
+   "id": "q06-attempt",
+   "narration": "Now you try it. || Pen ready? Your five seconds begin.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 6",
+    "question": "The government sponsors music and sports festivals every year. Give four ways a nation benefits from creative arts and sports.",
+    "marks": "(4mks)"
+   }
+  },
+  {
+   "id": "q06-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 6",
+    "question": "The government sponsors music and sports festivals every year. Give four ways a nation benefits from creative arts and sports.",
+    "marks": "(4mks)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q06-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 6",
+    "question": "The government sponsors music and sports festivals every year. Give four ways a nation benefits from creative arts and sports.",
+    "marks": "(4mks)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q06-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 6",
+    "question": "The government sponsors music and sports festivals every year. Give four ways a nation benefits from creative arts and sports.",
+    "marks": "(4mks)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q06-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 6",
+    "question": "The government sponsors music and sports festivals every year. Give four ways a nation benefits from creative arts and sports.",
+    "marks": "(4mks)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q06-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 6",
+    "question": "The government sponsors music and sports festivals every year. Give four ways a nation benefits from creative arts and sports.",
+    "marks": "(4mks)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q06-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 6",
+    "question": "The government sponsors music and sports festivals every year. Give four ways a nation benefits from creative arts and sports.",
+    "marks": "(4mks)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q06-answer",
+   "narration": "It preserves culture, creates employment, attracts tourists, and unites the nation.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 6",
+    "question": "The government sponsors music and sports festivals every year. Give four ways a nation benefits from creative arts and sports.",
+    "marks": "(4mks)",
+    "title": "ANSWER - Q6",
+    "lines": [
+     "Preserves culture and heritage",
+     "Creates employment and income",
+     "Attracts tourists",
+     "Promotes national unity"
+    ]
+   }
+  },
+  {
+   "id": "q06-teach-a",
+   "narration": "Why would a whole government spend money on art and sport? Because they preserve our culture and heritage. They create jobs and income.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "kenya national flag"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q6 - Key ideas",
+    "lines": [
+     "Preserves culture and heritage",
+     "Creates jobs and income"
+    ]
+   }
+  },
+  {
+   "id": "q06-teach-b",
+   "narration": "They attract tourists. And they unite the nation \u2014 remember how the country celebrates when our athletes win.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "tourists safari kenya"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q6 - Key ideas",
+    "lines": [
+     "Attracts tourists",
+     "Unites the nation"
+    ]
+   }
+  },
+  {
+   "id": "q07-read",
+   "narration": "Question seven. || Brian is researching traditional Luhya music for a class project. || Name four places where he can find information on creative arts and sports.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 7",
+    "question": "Brian is researching traditional Luhya music for a class project. Name four places where he can find information on creative arts and sports.",
+    "marks": "(4mks)"
+   }
+  },
+  {
+   "id": "q07-attempt",
+   "narration": "Pause and attempt it yourself first. || Here comes the countdown.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 7",
+    "question": "Brian is researching traditional Luhya music for a class project. Name four places where he can find information on creative arts and sports.",
+    "marks": "(4mks)"
+   }
+  },
+  {
+   "id": "q07-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 7",
+    "question": "Brian is researching traditional Luhya music for a class project. Name four places where he can find information on creative arts and sports.",
+    "marks": "(4mks)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q07-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 7",
+    "question": "Brian is researching traditional Luhya music for a class project. Name four places where he can find information on creative arts and sports.",
+    "marks": "(4mks)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q07-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 7",
+    "question": "Brian is researching traditional Luhya music for a class project. Name four places where he can find information on creative arts and sports.",
+    "marks": "(4mks)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q07-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 7",
+    "question": "Brian is researching traditional Luhya music for a class project. Name four places where he can find information on creative arts and sports.",
+    "marks": "(4mks)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q07-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 7",
+    "question": "Brian is researching traditional Luhya music for a class project. Name four places where he can find information on creative arts and sports.",
+    "marks": "(4mks)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q07-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 7",
+    "question": "Brian is researching traditional Luhya music for a class project. Name four places where he can find information on creative arts and sports.",
+    "marks": "(4mks)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q07-teach-a",
+   "narration": "Where does knowledge hide? The internet is the fastest. Books and magazines in the library go deeper.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "students studying books school"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q7 - Key ideas",
+    "lines": [
+     "Internet - fastest source",
+     "Books, magazines, libraries"
+    ]
+   }
+  },
+  {
+   "id": "q07-teach-b",
+   "narration": "Museums and art galleries hold the real objects. And never forget the artists and elders themselves \u2014 living libraries.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "museum artifacts"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q7 - Key ideas",
+    "lines": [
+     "Museums and art galleries",
+     "Artists and elders themselves"
+    ]
+   }
+  },
+  {
+   "id": "q07-answer",
+   "narration": "The internet, libraries and books, museums and galleries, and artists or elders themselves.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 7",
+    "question": "Brian is researching traditional Luhya music for a class project. Name four places where he can find information on creative arts and sports.",
+    "marks": "(4mks)",
+    "title": "ANSWER - Q7",
+    "lines": [
+     "Internet",
+     "Libraries, books and magazines",
+     "Museums and art galleries",
+     "Artists and elders"
+    ]
+   }
+  },
+  {
+   "id": "q08-read",
+   "narration": "Question eight. || During a folk dance festival, dancers wear special items. || Give the correct names for the items described.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 8",
+    "question": "During a folk dance festival, dancers wear special items. Give the correct names for: a) specially designed clothes, hides and skins worn by dancers, b) decorations painted on the body, c) beads and necklaces worn on the arms and legs.",
+    "marks": "(3mks)"
+   }
+  },
+  {
+   "id": "q08-teach-a",
+   "narration": "Each item has a proper name. The designed clothes and skins are called costumes.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "traditional african costume"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q8 - Key ideas",
+    "lines": [
+     "Designed clothes, hides, skins",
+     "= costumes"
+    ]
+   }
+  },
+  {
+   "id": "q08-attempt",
+   "narration": "Your move. || Write it down \u2014 five seconds.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 8",
+    "question": "During a folk dance festival, dancers wear special items. Give the correct names for: a) specially designed clothes, hides and skins worn by dancers, b) decorations painted on the body, c) beads and necklaces worn on the arms and legs.",
+    "marks": "(3mks)"
+   }
+  },
+  {
+   "id": "q08-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 8",
+    "question": "During a folk dance festival, dancers wear special items. Give the correct names for: a) specially designed clothes, hides and skins worn by dancers, b) decorations painted on the body, c) beads and necklaces worn on the arms and legs.",
+    "marks": "(3mks)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q08-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 8",
+    "question": "During a folk dance festival, dancers wear special items. Give the correct names for: a) specially designed clothes, hides and skins worn by dancers, b) decorations painted on the body, c) beads and necklaces worn on the arms and legs.",
+    "marks": "(3mks)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q08-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 8",
+    "question": "During a folk dance festival, dancers wear special items. Give the correct names for: a) specially designed clothes, hides and skins worn by dancers, b) decorations painted on the body, c) beads and necklaces worn on the arms and legs.",
+    "marks": "(3mks)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q08-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 8",
+    "question": "During a folk dance festival, dancers wear special items. Give the correct names for: a) specially designed clothes, hides and skins worn by dancers, b) decorations painted on the body, c) beads and necklaces worn on the arms and legs.",
+    "marks": "(3mks)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q08-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 8",
+    "question": "During a folk dance festival, dancers wear special items. Give the correct names for: a) specially designed clothes, hides and skins worn by dancers, b) decorations painted on the body, c) beads and necklaces worn on the arms and legs.",
+    "marks": "(3mks)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q08-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 8",
+    "question": "During a folk dance festival, dancers wear special items. Give the correct names for: a) specially designed clothes, hides and skins worn by dancers, b) decorations painted on the body, c) beads and necklaces worn on the arms and legs.",
+    "marks": "(3mks)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q08-teach-b",
+   "narration": "Decorations painted on the skin are body painting or body decoration. And beads, necklaces and bracelets are ornaments.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "maasai beads jewelry"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q8 - Key ideas",
+    "lines": [
+     "Painted decorations = body painting",
+     "Beads, necklaces = ornaments"
+    ]
+   }
+  },
+  {
+   "id": "q08-answer",
+   "narration": "The designed clothes are costumes, the painted decorations are body painting, and the beads are ornaments.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 8",
+    "question": "During a folk dance festival, dancers wear special items. Give the correct names for: a) specially designed clothes, hides and skins worn by dancers, b) decorations painted on the body, c) beads and necklaces worn on the arms and legs.",
+    "marks": "(3mks)",
+    "title": "ANSWER - Q8",
+    "lines": [
+     "a) Costumes",
+     "b) Body painting (body decoration)",
+     "c) Ornaments"
+    ]
+   }
+  },
+  {
+   "id": "q09-read",
+   "narration": "Question nine. || Your school wants to start a traditional music band. || List five percussion instruments the band can use.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 9",
+    "question": "Your school wants to start a traditional music band. List five percussion instruments the band can use.",
+    "marks": "(5mks)"
+   }
+  },
+  {
+   "id": "q09-attempt",
+   "narration": "Your turn. || Write your answer down \u2014 the countdown starts now.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 9",
+    "question": "Your school wants to start a traditional music band. List five percussion instruments the band can use.",
+    "marks": "(5mks)"
+   }
+  },
+  {
+   "id": "q09-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 9",
+    "question": "Your school wants to start a traditional music band. List five percussion instruments the band can use.",
+    "marks": "(5mks)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q09-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 9",
+    "question": "Your school wants to start a traditional music band. List five percussion instruments the band can use.",
+    "marks": "(5mks)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q09-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 9",
+    "question": "Your school wants to start a traditional music band. List five percussion instruments the band can use.",
+    "marks": "(5mks)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q09-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 9",
+    "question": "Your school wants to start a traditional music band. List five percussion instruments the band can use.",
+    "marks": "(5mks)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q09-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 9",
+    "question": "Your school wants to start a traditional music band. List five percussion instruments the band can use.",
+    "marks": "(5mks)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q09-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 9",
+    "question": "Your school wants to start a traditional music band. List five percussion instruments the band can use.",
+    "marks": "(5mks)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q09-answer",
+   "narration": "Drums, kayamba rattles, tambourines, bells, and shakers.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 9",
+    "question": "Your school wants to start a traditional music band. List five percussion instruments the band can use.",
+    "marks": "(5mks)",
+    "title": "ANSWER - Q9",
+    "lines": [
+     "Drums (ngoma)",
+     "Kayamba rattles",
+     "Tambourine",
+     "Bells",
+     "Shakers"
+    ]
+   }
+  },
+  {
+   "id": "q09-teach-a",
+   "narration": "Percussion means sound from striking or shaking. Drums \u2014 ngoma \u2014 lead the band. Kayamba rattles keep the rhythm.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "african drums traditional"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q9 - Key ideas",
+    "lines": [
+     "Drums (ngoma)",
+     "Kayamba rattles"
+    ]
+   }
+  },
+  {
+   "id": "q09-teach-b",
+   "narration": "Add tambourines, bells, and shakers. Any five percussion instruments earn the marks.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "hands drumming percussion"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q9 - Key ideas",
+    "lines": [
+     "Tambourine, bells, shakers",
+     "Struck or shaken = percussion"
+    ]
+   }
+  },
+  {
+   "id": "q10-read",
+   "narration": "Question ten. || When a drummer strikes a drum, sound is heard. || Explain the role of the skin membrane stretched on top of the drum.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 10",
+    "question": "When a drummer strikes a drum, sound is heard. Explain the role of the skin membrane stretched on top of the drum.",
+    "marks": "(2mks)"
+   }
+  },
+  {
+   "id": "q10-attempt",
+   "narration": "Now you try it. || Pen ready? Your five seconds begin.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 10",
+    "question": "When a drummer strikes a drum, sound is heard. Explain the role of the skin membrane stretched on top of the drum.",
+    "marks": "(2mks)"
+   }
+  },
+  {
+   "id": "q10-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 10",
+    "question": "When a drummer strikes a drum, sound is heard. Explain the role of the skin membrane stretched on top of the drum.",
+    "marks": "(2mks)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q10-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 10",
+    "question": "When a drummer strikes a drum, sound is heard. Explain the role of the skin membrane stretched on top of the drum.",
+    "marks": "(2mks)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q10-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 10",
+    "question": "When a drummer strikes a drum, sound is heard. Explain the role of the skin membrane stretched on top of the drum.",
+    "marks": "(2mks)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q10-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 10",
+    "question": "When a drummer strikes a drum, sound is heard. Explain the role of the skin membrane stretched on top of the drum.",
+    "marks": "(2mks)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q10-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 10",
+    "question": "When a drummer strikes a drum, sound is heard. Explain the role of the skin membrane stretched on top of the drum.",
+    "marks": "(2mks)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q10-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 10",
+    "question": "When a drummer strikes a drum, sound is heard. Explain the role of the skin membrane stretched on top of the drum.",
+    "marks": "(2mks)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q10-teach-a",
+   "narration": "The skin is the heart of the drum. When struck, it vibrates rapidly.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "drum closeup hands"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q10 - Key ideas",
+    "lines": [
+     "Skin vibrates when struck",
+     "Vibrations move the air = sound"
+    ]
+   }
+  },
+  {
+   "id": "q10-teach-b",
+   "narration": "Those vibrations move the air \u2014 and moving air is sound. Tighten the skin and the pitch rises. No skin, no drumbeat.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "musician playing drum"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q10 - Key ideas",
+    "lines": [
+     "Tighter skin = higher pitch",
+     "No skin, no drumbeat"
+    ]
+   }
+  },
+  {
+   "id": "q10-answer",
+   "narration": "The skin vibrates when struck, and those vibrations produce the sound.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 10",
+    "question": "When a drummer strikes a drum, sound is heard. Explain the role of the skin membrane stretched on top of the drum.",
+    "marks": "(2mks)",
+    "title": "ANSWER - Q10",
+    "lines": [
+     "The skin vibrates when struck,",
+     "producing sound (pitch rises when tightened)"
+    ]
+   }
+  },
+  {
+   "id": "q11-read",
+   "narration": "Question eleven. || A guitar and a descant recorder both make music. || State the difference in how each of them produces sound.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 11",
+    "question": "A guitar and a descant recorder both make music. State the difference in how each of them produces sound.",
+    "marks": "(2mks)"
+   }
+  },
+  {
+   "id": "q11-teach-a",
+   "narration": "Listen to how each one is played. A guitar is a string instrument \u2014 its strings vibrate when plucked or strummed.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "guitar strings closeup"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q11 - Key ideas",
+    "lines": [
+     "Guitar = strings vibrate",
+     "when plucked or strummed"
+    ]
+   }
+  },
+  {
+   "id": "q11-attempt",
+   "narration": "Pause and attempt it yourself first. || Here comes the countdown.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 11",
+    "question": "A guitar and a descant recorder both make music. State the difference in how each of them produces sound.",
+    "marks": "(2mks)"
+   }
+  },
+  {
+   "id": "q11-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 11",
+    "question": "A guitar and a descant recorder both make music. State the difference in how each of them produces sound.",
+    "marks": "(2mks)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q11-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 11",
+    "question": "A guitar and a descant recorder both make music. State the difference in how each of them produces sound.",
+    "marks": "(2mks)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q11-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 11",
+    "question": "A guitar and a descant recorder both make music. State the difference in how each of them produces sound.",
+    "marks": "(2mks)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q11-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 11",
+    "question": "A guitar and a descant recorder both make music. State the difference in how each of them produces sound.",
+    "marks": "(2mks)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q11-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 11",
+    "question": "A guitar and a descant recorder both make music. State the difference in how each of them produces sound.",
+    "marks": "(2mks)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q11-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 11",
+    "question": "A guitar and a descant recorder both make music. State the difference in how each of them produces sound.",
+    "marks": "(2mks)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q11-teach-b",
+   "narration": "A descant recorder is a wind instrument \u2014 you blow air into it, and the vibrating air column sings.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "flute recorder instrument"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q11 - Key ideas",
+    "lines": [
+     "Recorder = blown air",
+     "vibrating air column"
+    ]
+   }
+  },
+  {
+   "id": "q11-answer",
+   "narration": "The guitar's strings vibrate when plucked, while the recorder produces sound when air is blown into it.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 11",
+    "question": "A guitar and a descant recorder both make music. State the difference in how each of them produces sound.",
+    "marks": "(2mks)",
+    "title": "ANSWER - Q11",
+    "lines": [
+     "Guitar: strings vibrate when plucked/strummed",
+     "Recorder: blown air vibrates inside it"
+    ]
+   }
+  },
+  {
+   "id": "q12-read",
+   "narration": "Question twelve. || Which body part is an outfield player prohibited from using to play the ball in soccer?",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 12",
+    "question": "During a football match, the referee stops play when an outfield player handles the ball. Which body part is an outfield player prohibited from using to play the ball in soccer?",
+    "marks": "(1mk)"
+   }
+  },
+  {
+   "id": "q12-attempt",
+   "narration": "Your move. || Write it down \u2014 five seconds.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 12",
+    "question": "During a football match, the referee stops play when an outfield player handles the ball. Which body part is an outfield player prohibited from using to play the ball in soccer?",
+    "marks": "(1mk)"
+   }
+  },
+  {
+   "id": "q12-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 12",
+    "question": "During a football match, the referee stops play when an outfield player handles the ball. Which body part is an outfield player prohibited from using to play the ball in soccer?",
+    "marks": "(1mk)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q12-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 12",
+    "question": "During a football match, the referee stops play when an outfield player handles the ball. Which body part is an outfield player prohibited from using to play the ball in soccer?",
+    "marks": "(1mk)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q12-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 12",
+    "question": "During a football match, the referee stops play when an outfield player handles the ball. Which body part is an outfield player prohibited from using to play the ball in soccer?",
+    "marks": "(1mk)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q12-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 12",
+    "question": "During a football match, the referee stops play when an outfield player handles the ball. Which body part is an outfield player prohibited from using to play the ball in soccer?",
+    "marks": "(1mk)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q12-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 12",
+    "question": "During a football match, the referee stops play when an outfield player handles the ball. Which body part is an outfield player prohibited from using to play the ball in soccer?",
+    "marks": "(1mk)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q12-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 12",
+    "question": "During a football match, the referee stops play when an outfield player handles the ball. Which body part is an outfield player prohibited from using to play the ball in soccer?",
+    "marks": "(1mk)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q12-answer",
+   "narration": "The hand or arm \u2014 touching the ball with it is a handball foul.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 12",
+    "question": "During a football match, the referee stops play when an outfield player handles the ball. Which body part is an outfield player prohibited from using to play the ball in soccer?",
+    "marks": "(1mk)",
+    "title": "ANSWER - Q12",
+    "lines": [
+     "The hand (or arm) - handling is a foul"
+    ]
+   }
+  },
+  {
+   "id": "q12-teach-a",
+   "narration": "Football means feet. An outfield player may use the feet, head, chest, even knees.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "soccer ball field"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q12 - Key ideas",
+    "lines": [
+     "Feet, head, chest = allowed",
+     "Hand or arm = handball foul"
+    ]
+   }
+  },
+  {
+   "id": "q12-teach-b",
+   "narration": "But touching the ball with the hand or arm is a foul \u2014 handball. Only the goalkeeper may handle it, and only inside the penalty area.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "football referee whistle"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q12 - Key ideas",
+    "lines": [
+     "Only the goalkeeper may handle it",
+     "and only inside the penalty area"
+    ]
+   }
+  },
+  {
+   "id": "q13-read",
+   "narration": "Question thirteen. || Art forms appreciated through the sense of sight are known as what?",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qread",
+    "tag": "QUESTION 13",
+    "question": "Sculptures and paintings are mainly enjoyed by looking at them. Art forms that are appreciated through the sense of sight are known as what?",
+    "marks": "(1mk)"
+   }
+  },
+  {
+   "id": "q13-attempt",
+   "narration": "Your turn. || Write your answer down \u2014 the countdown starts now.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qattempt",
+    "tag": "QUESTION 13",
+    "question": "Sculptures and paintings are mainly enjoyed by looking at them. Art forms that are appreciated through the sense of sight are known as what?",
+    "marks": "(1mk)"
+   }
+  },
+  {
+   "id": "q13-count1",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 13",
+    "question": "Sculptures and paintings are mainly enjoyed by looking at them. Art forms that are appreciated through the sense of sight are known as what?",
+    "marks": "(1mk)",
+    "number": 5
+   }
+  },
+  {
+   "id": "q13-count2",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 13",
+    "question": "Sculptures and paintings are mainly enjoyed by looking at them. Art forms that are appreciated through the sense of sight are known as what?",
+    "marks": "(1mk)",
+    "number": 4
+   }
+  },
+  {
+   "id": "q13-count3",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 13",
+    "question": "Sculptures and paintings are mainly enjoyed by looking at them. Art forms that are appreciated through the sense of sight are known as what?",
+    "marks": "(1mk)",
+    "number": 3
+   }
+  },
+  {
+   "id": "q13-count4",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 13",
+    "question": "Sculptures and paintings are mainly enjoyed by looking at them. Art forms that are appreciated through the sense of sight are known as what?",
+    "marks": "(1mk)",
+    "number": 2
+   }
+  },
+  {
+   "id": "q13-count5",
+   "sfx": "data/sfx/tick-1s.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 13",
+    "question": "Sculptures and paintings are mainly enjoyed by looking at them. Art forms that are appreciated through the sense of sight are known as what?",
+    "marks": "(1mk)",
+    "number": 1
+   }
+  },
+  {
+   "id": "q13-ding",
+   "sfx": "data/sfx/go.mp3",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qcount",
+    "tag": "QUESTION 13",
+    "question": "Sculptures and paintings are mainly enjoyed by looking at them. Art forms that are appreciated through the sense of sight are known as what?",
+    "marks": "(1mk)",
+    "number": 0
+   }
+  },
+  {
+   "id": "q13-teach-a",
+   "narration": "The name carries the clue. Sight \u2014 vision \u2014 visual.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "sculpture art gallery"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q13 - Key ideas",
+    "lines": [
+     "Sight = vision = visual",
+     "Visual arts reach us through the eyes"
+    ]
+   }
+  },
+  {
+   "id": "q13-teach-b",
+   "narration": "Art forms appreciated through the eyes are called visual arts. Compare: music reaches the ears, so it is not visual.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "painting museum artwork"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q13 - Key ideas",
+    "lines": [
+     "Compare: music reaches the ears"
+    ]
+   }
+  },
+  {
+   "id": "q13-answer",
+   "narration": "Visual arts \u2014 appreciated through the sense of sight.",
+   "visual": {
+    "kind": "none"
+   },
+   "overlay": {
+    "kind": "qanswer",
+    "tag": "QUESTION 13",
+    "question": "Sculptures and paintings are mainly enjoyed by looking at them. Art forms that are appreciated through the sense of sight are known as what?",
+    "marks": "(1mk)",
+    "title": "ANSWER - Q13",
+    "lines": [
+     "Visual arts"
+    ]
+   }
+  },
+  {
+   "id": "outro",
+   "narration": "That is the whole paper \u2014 thirteen questions. || Count your score out of fifty, and drop it in the comments. || Revise smart. || See you in the next paper.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "happy students africa"
+   },
+   "overlay": {
+    "kind": "title",
+    "lines": [
+     "COMMENT YOUR SCORE",
+     "Subscribe for the next paper"
+    ]
+   }
+  }
+ ]
+}

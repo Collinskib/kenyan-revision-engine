@@ -69,10 +69,17 @@ def fetch_pixabay_image(query: str, cache_dir: Path, min_width: int = 1280) -> P
     url = hit.get("largeImageURL") or hit.get("webformatURL")
     if not url:
         raise RuntimeError(f"pixabay: hit lacks usable sizes for {query!r}")
-    img = requests.get(url, timeout=60)
-    img.raise_for_status()
-    cached.write_bytes(img.content)
-    return cached
+    last_exc = None
+    for attempt in range(6):
+        try:
+            img = requests.get(url, timeout=60)
+            img.raise_for_status()
+            cached.write_bytes(img.content)
+            return cached
+        except Exception as exc:
+            last_exc = exc
+            time.sleep(6 * (attempt + 1))
+    raise RuntimeError(f"pixabay download failed for {query!r}: {last_exc}")
 
 
 def tts(text: str, out_path: Path, voice: str = "en-KE-ChilembaNeural") -> Path:
@@ -85,7 +92,31 @@ def tts(text: str, out_path: Path, voice: str = "en-KE-ChilembaNeural") -> Path:
     import edge_tts
 
     async def run():
-        await edge_tts.Communicate(text, voice=voice).save(str(out_path))
+        parts = [s.strip() for s in text.split("||") if s.strip()]
+        if len(parts) == 1:
+            await edge_tts.Communicate(text, voice=voice).save(str(out_path))
+            return
+        # paced narration: synthesize segments, join with silence gaps
+        tmp_parts = []
+        for i, part in enumerate(parts):
+            pp = out_path.with_suffix(f".part{i}.mp3")
+            await edge_tts.Communicate(part, voice=voice).save(str(pp))
+            tmp_parts.append(pp)
+        sil = out_path.with_suffix(".sil.mp3")
+        subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                        "-t", "0.55", "-q:a", "9", str(sil)], check=True, capture_output=True)
+        inputs, filt = [], []
+        for i, pp in enumerate(tmp_parts):
+            inputs += ["-i", str(pp)]
+            if i < len(tmp_parts) - 1:
+                inputs += ["-i", str(sil)]
+        n = len(tmp_parts) * 2 - 1
+        filt = "".join(f"[{i}:a]" for i in range(n)) + f"concat=n={n}:v=0:a=1[out]"
+        subprocess.run(["ffmpeg", "-y", *inputs, "-filter_complex", filt, "-map", "[out]",
+                        str(out_path)], check=True, capture_output=True)
+        for pp in tmp_parts:
+            pp.unlink(missing_ok=True)
+        sil.unlink(missing_ok=True)
     for attempt in range(4):
         try:
             asyncio.run(run())
@@ -96,7 +127,7 @@ def tts(text: str, out_path: Path, voice: str = "en-KE-ChilembaNeural") -> Path:
     raise RuntimeError(f"tts failed: {out_path}")
 
 
-def draw_text_fit(draw, pos, text, max_w, max_h, start_size, fill, bold, spacing=8):
+def draw_text_fit(draw, pos, text, max_w, max_h, start_size, fill, bold, spacing=8, dry=False):
     x, y = pos
     size = start_size
     while size > 16:
@@ -115,10 +146,12 @@ def draw_text_fit(draw, pos, text, max_w, max_h, start_size, fill, bold, spacing
             lines.append(line)
         total_h = len(lines) * (size + spacing)
         if total_h <= max_h:
+            y0 = y
             for ln in lines:
-                draw.text((x, y), ln, font=fnt, fill=fill)
+                if not dry:
+                    draw.text((x, y), ln, font=fnt, fill=fill)
                 y += size + spacing
-            return
+            return y - y0
         size -= 2
     fnt = font(size, bold)
     for ln in text.split("|"):
@@ -186,7 +219,57 @@ def render_beat_frame(beat: dict, visual_path: Path | None, out_path: Path, root
         paste_cover(img, Image.open(visual_path).convert("RGB"), left_box)
 
     kind = overlay.get("kind")
-    if kind == "hook":
+
+    def qcard(box, qtext, tag, marks, scale=1.0):
+        """Recreated-question card: big styled text, tag + marks chip."""
+        x0, y0, x1, y1 = box
+        draw.rounded_rectangle((x0, y0, x1, y1), radius=26, fill=(245, 247, 250))
+        draw.rounded_rectangle((x0, y0, x0 + 16, y1), radius=8, fill=AMBER)
+        used = draw_text_fit(draw, (x0 + 52, y0 + 44), qtext, x1 - x0 - 110, y1 - y0 - 150,
+                             int(46 * scale), (15, 23, 42), True, 16, dry=True) or 120
+        ty = y0 + max(36, (y1 - y0 - used) // 2 - 20)
+        draw_text_fit(draw, (x0 + 52, ty), qtext, x1 - x0 - 110, y1 - y0 - 150,
+                      int(46 * scale), (15, 23, 42), True, 16)
+        if marks:
+            mw = 130 + len(str(marks)) * 8
+            draw.rounded_rectangle((x1 - mw - 26, y1 - 74, x1 - 26, y1 - 22), radius=12, fill=NAVY)
+            draw.text((x1 - mw - 6, y1 - 62), str(marks), font=font(26, True), fill=AMBER)
+
+    if kind == "qread":
+        qcard((60, 130, W - 60, 900), overlay["question"], overlay["tag"], overlay.get("marks"))
+        draw.rounded_rectangle((1520, 930 - 90, W - 60, 930), radius=18, fill=CARD)
+        draw.text((1545, 930 - 68), overlay["tag"], font=font(28, True), fill=AMBER)
+    elif kind == "qattempt":
+        qcard((60, 110, W - 60, 740), overlay["question"], overlay["tag"], overlay.get("marks"))
+        draw.rounded_rectangle((90, 790, W - 90, 930), radius=24, fill=AMBER)
+        draw.text((130, 815), overlay.get("banner", "YOUR TURN - pause and write your answer"), font=font(38, True), fill=NAVY)
+        draw.text((130, 872), overlay.get("sub", "Countdown starts now - no skipping ahead!"), font=font(28, False), fill=NAVY)
+    elif kind == "qcount":
+        qcard((60, 110, W - 60, 620), overlay["question"], overlay["tag"], overlay.get("marks"), scale=0.85)
+        num = overlay["number"]
+        big = font(190, True)
+        label = str(num) if num else "GO"
+        if num:
+            big = font(190, True)
+        else:
+            big = font(120, True)
+        cx, cy = W // 2, 770
+        tw = draw.textlength(label, font=big)
+        fillc = AMBER if num else GREEN_BRIGHT
+        draw.ellipse((cx - 150, cy - 150, cx + 150, cy + 150), fill=fillc)
+        draw.ellipse((cx - 150, cy - 150, cx + 150, cy + 150), outline=WHITE, width=8)
+        draw.text((cx - tw / 2, cy - 105 if num else cy - 70), label, font=big, fill=NAVY)
+        if num:
+            draw.text((cx - 120, cy + 165), "seconds left", font=font(30, True), fill=MUTED)
+    elif kind == "qanswer":
+        qcard((60, 130, 1120, 920), overlay["question"], overlay["tag"], overlay.get("marks"), scale=0.8)
+        draw.rounded_rectangle((right_x, 150, W - 60, 920), radius=26, fill=GREEN)
+        draw.text((right_x + 30, 182), overlay.get("title", "ANSWER"), font=font(34, True), fill=NAVY)
+        y = 262
+        for line in overlay["lines"]:
+            draw_text_fit(draw, (right_x + 34, y), line, 640, 130, 30, NAVY, True, 8)
+            y += 118
+    elif kind == "hook":
         # big question tag + teaser on the right, pixabay visual on the left
         draw.rounded_rectangle((right_x, 200, W - 60, 330), radius=22, fill=GREEN)
         draw.text((right_x + 28, 232), overlay["tag"], font=font(44, True), fill=NAVY)
@@ -286,7 +369,7 @@ def encode_beat(frame: Path, audio: Path, out_path: Path) -> Path:
 
 def build(script_path: Path, root: Path, out_path: Path) -> dict:
     script = json.loads(script_path.read_text())
-    work = root / "data" / "science"
+    work = script_path.parent
     frames_d = work / "frames"
     audio_d = work / "audio"
     clips_d = work / "clips"
@@ -298,7 +381,10 @@ def build(script_path: Path, root: Path, out_path: Path) -> dict:
         if beat["visual"]["kind"] == "pixabay":
             visual_path = fetch_pixabay_image(beat["visual"]["query"], cache_d)
         frame = render_beat_frame(beat, visual_path, frames_d / f"{idx:02d}-{beat['id']}.png", root)
-        audio = tts(beat["narration"], audio_d / f"{idx:02d}-{beat['id']}.mp3")
+        if "sfx" in beat:
+            audio = (root / beat["sfx"]).resolve()
+        else:
+            audio = tts(beat["narration"], audio_d / f"{idx:02d}-{beat['id']}.mp3")
         clip = encode_beat(frame, audio, clips_d / f"{idx:02d}-{beat['id']}.mp4")
         clips.append(clip)
         print(f"beat {idx}/{len(script['beats'])} done: {beat['id']}", flush=True)
@@ -320,8 +406,14 @@ def build(script_path: Path, root: Path, out_path: Path) -> dict:
     entries = []
     cursor = 0.0
     for idx, beat in enumerate(script["beats"], start=1):
-        audio = audio_d / f"{idx:02d}-{beat['id']}.mp3"
+        if "sfx" in beat:
+            audio = (root / beat["sfx"]).resolve()
+        else:
+            audio = audio_d / f"{idx:02d}-{beat['id']}.mp3"
         dur = ffprobe_duration(audio) + 0.35
+        if "sfx" in beat:
+            cursor += dur
+            continue
         sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", beat["narration"]) if s.strip()]
         total_words = sum(len(s.split()) for s in sentences) or 1
         t = cursor

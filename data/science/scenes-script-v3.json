@@ -1,0 +1,1253 @@
+{
+ "beats": [
+  {
+   "id": "intro",
+   "narration": "Karibu sana! This is the full Grade 8 Integrated Science midterm revision. Every question on the paper: you read it, you try it, then we break it down together. Pen and paper ready? Let us begin.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "science laboratory students"
+   },
+   "overlay": {
+    "kind": "title",
+    "lines": [
+     "GRADE 8 INTEGRATED SCIENCE",
+     "Term 1 Midterm - Full Paper Revision"
+    ]
+   }
+  },
+  {
+   "id": "q01-read",
+   "narration": "Question one. Sodium is an example of what, while sodium chloride is an example of a what? Two marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q01.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 1"
+   }
+  },
+  {
+   "id": "q01-attempt",
+   "narration": "Your turn. Pause the video, write your answer down. You have five seconds.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q01.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 1"
+   }
+  },
+  {
+   "id": "q01-teach-a",
+   "narration": "An element is made of only one type of atom. Sodium stands alone, so it is an element.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "science laboratory students"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q1 - Key ideas",
+    "lines": [
+     "Element = one type of atom",
+     "Compound = elements chemically combined"
+    ]
+   }
+  },
+  {
+   "id": "q01-teach-b",
+   "narration": "A compound forms when two or more elements chemically combine. Sodium and chlorine join to make sodium chloride, so it is a compound.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "salt crystals close up"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q1 - Key ideas",
+    "lines": [
+     "Sodium stands alone - sodium chloride is joined"
+    ]
+   }
+  },
+  {
+   "id": "q01-answer",
+   "narration": "Sodium is an element. Sodium chloride is a compound.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q01.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q1",
+    "lines": [
+     "Sodium is an ELEMENT",
+     "Sodium chloride is a COMPOUND"
+    ]
+   }
+  },
+  {
+   "id": "q02-read",
+   "narration": "Question two. State three sources of electricity in Kenya. Three marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q02.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 2"
+   }
+  },
+  {
+   "id": "q02-attempt",
+   "narration": "Now you try it. Write your answer before the reveal. Five seconds.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q02.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 2"
+   }
+  },
+  {
+   "id": "q02-teach-a",
+   "narration": "Kenya gets most of its power from water, steam underground, and the sun. Hydroelectric power comes from rivers like the Tana.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "solar panels kenya"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q2 - Key ideas",
+    "lines": [
+     "Hydroelectric - rivers like Tana",
+     "Geothermal - Olkaria steam"
+    ]
+   }
+  },
+  {
+   "id": "q02-teach-b",
+   "narration": "Geothermal power comes from steam at Olkaria in the Rift Valley. Solar panels and wind turbines in places like Turkana also feed the grid.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "wind turbines"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q2 - Key ideas",
+    "lines": [
+     "Solar or wind - Turkana, Ngong"
+    ]
+   }
+  },
+  {
+   "id": "q02-answer",
+   "narration": "Hydroelectric power, geothermal power, and solar power. Wind is also correct.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q02.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q2",
+    "lines": [
+     "Hydroelectric power",
+     "Geothermal power",
+     "Solar power (wind also accepted)"
+    ]
+   }
+  },
+  {
+   "id": "q03-read",
+   "narration": "Question three. Grade seven learners poured a similar amount of liquid in two different containers as shown. State a property shown by the above set up. One mark.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q03.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 3"
+   }
+  },
+  {
+   "id": "q03-attempt",
+   "narration": "Pause here and attempt it yourself first. Answers are coming.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q03.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 3"
+   }
+  },
+  {
+   "id": "q03-teach-a",
+   "narration": "Look at the two containers. One is round, one is conical, yet the liquid fits both perfectly.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "water pouring glass"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q3 - Key ideas",
+    "lines": [
+     "A liquid takes the shape of its container"
+    ]
+   }
+  },
+  {
+   "id": "q03-teach-b",
+   "narration": "A liquid has no shape of its own. It takes the shape of whatever container holds it, while its volume stays exactly the same.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "laboratory flask liquid"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q3 - Key ideas",
+    "lines": [
+     "Its volume stays the same"
+    ]
+   }
+  },
+  {
+   "id": "q03-answer",
+   "narration": "A liquid takes the shape of its container, while keeping the same volume.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q03.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q3",
+    "lines": [
+     "A liquid takes the shape of the container",
+     "(volume stays the same)"
+    ]
+   }
+  },
+  {
+   "id": "q04-read",
+   "narration": "Question four. Identify the following changes that take place in both boys and girls in puberty. A physical change, and an emotional change. Two marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q04.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 4"
+   }
+  },
+  {
+   "id": "q04-attempt",
+   "narration": "Your five seconds start now. Write it down, no guessing later.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q04.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 4"
+   }
+  },
+  {
+   "id": "q04-teach-a",
+   "narration": "Physical changes are the ones you can see on the body. Both boys and girls grow faster, get acne or pimples, and develop body odour.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "teenagers students smiling"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q4 - Key ideas",
+    "lines": [
+     "Physical: growth spurt, acne, body odour",
+     "Emotional: mood swings, wanting independence"
+    ]
+   }
+  },
+  {
+   "id": "q04-teach-b",
+   "narration": "Emotional changes happen inside. Mood swings and wanting more independence happen to both boys and girls.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "school students talking"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q4 - Key ideas",
+    "lines": [
+     "Must be changes SHARED by boys and girls"
+    ]
+   }
+  },
+  {
+   "id": "q04-answer",
+   "narration": "A physical change, for example a growth spurt, acne or body odour. An emotional change, for example mood swings or wanting more independence.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q04.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q4",
+    "lines": [
+     "Physical: growth spurt (or acne, body odour)",
+     "Emotional: mood swings (or wanting independence)"
+    ]
+   }
+  },
+  {
+   "id": "q05-read",
+   "narration": "Question five. Name two wastes excreted in sweat. Two marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q05.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 5"
+   }
+  },
+  {
+   "id": "q05-attempt",
+   "narration": "Your turn. Pause the video, write your answer down. You have five seconds.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q05.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 5"
+   }
+  },
+  {
+   "id": "q05-teach-a",
+   "narration": "Sweat is not just water. As you sweat, your body removes excess water and excess mineral salts.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "running exercise outdoor"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q5 - Key ideas",
+    "lines": [
+     "Water",
+     "Excess mineral salts"
+    ]
+   }
+  },
+  {
+   "id": "q05-teach-b",
+   "narration": "Tiny traces of urea also leave the body, but the two main wastes examiners expect are water and mineral salts.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "sports water bottle athlete"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q5 - Key ideas",
+    "lines": [
+     "(traces of urea also leave)"
+    ]
+   }
+  },
+  {
+   "id": "q05-answer",
+   "narration": "Water and excess mineral salts.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q05.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q5",
+    "lines": [
+     "Water",
+     "Excess mineral salts"
+    ]
+   }
+  },
+  {
+   "id": "q06-read",
+   "narration": "Question six. Grade seven learners were asked by their teacher to dissolve salt in water to form a salt solution. Identify a solvent and a solute from the two. Two marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q06.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 6"
+   }
+  },
+  {
+   "id": "q06-attempt",
+   "narration": "Now you try it. Write your answer before the reveal. Five seconds.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q06.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 6"
+   }
+  },
+  {
+   "id": "q06-teach-a",
+   "narration": "Here is the memory trick. The solvent does the dissolving, so it is the liquid, water.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "pouring water glass"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q6 - Key ideas",
+    "lines": [
+     "Solvent = does the dissolving (water)",
+     "Solute = gets dissolved (salt)"
+    ]
+   }
+  },
+  {
+   "id": "q06-teach-b",
+   "narration": "The solute is the one that gets dissolved, so it is the salt. Solvent plus solute gives you the solution.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "salt spoon"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q6 - Key ideas",
+    "lines": [
+     "Solvent + solute = solution"
+    ]
+   }
+  },
+  {
+   "id": "q06-answer",
+   "narration": "The solvent is water, and the solute is salt.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q06.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q6",
+    "lines": [
+     "Solvent = water",
+     "Solute = salt"
+    ]
+   }
+  },
+  {
+   "id": "q07-read",
+   "narration": "Question seven. Write the symbol of the following elements. Hydrogen, and oxygen. Two marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q07.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 7"
+   }
+  },
+  {
+   "id": "q07-attempt",
+   "narration": "Pause here and attempt it yourself first. Answers are coming.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q07.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 7"
+   }
+  },
+  {
+   "id": "q07-teach-a",
+   "narration": "Chemical symbols are short forms of element names. Hydrogen takes capital H. Oxygen takes capital O.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "water splash drop"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q7 - Key ideas",
+    "lines": [
+     "Hydrogen = H",
+     "Oxygen = O"
+    ]
+   }
+  },
+  {
+   "id": "q07-teach-b",
+   "narration": "Always write the first letter as a capital. Water is H two O because two hydrogen atoms join one oxygen atom.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "periodic table elements"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q7 - Key ideas",
+    "lines": [
+     "First letter is always a capital"
+    ]
+   }
+  },
+  {
+   "id": "q07-answer",
+   "narration": "Hydrogen is capital H, and oxygen is capital O.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q07.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q7",
+    "lines": [
+     "Hydrogen = H",
+     "Oxygen = O"
+    ]
+   }
+  },
+  {
+   "id": "q08-read",
+   "narration": "Question eight. The diagram below shows the female reproductive system. Use it to answer the following questions: where fertilization takes place, where implantation takes place, and how to care for the kidneys.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q08.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 8"
+   }
+  },
+  {
+   "id": "q08-attempt",
+   "narration": "Your five seconds start now. Write it down, no guessing later.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q08.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 8"
+   }
+  },
+  {
+   "id": "q08-teach-a",
+   "narration": "Follow the journey of the egg. Fertilization happens in the oviduct, also called the fallopian tube.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "healthy fruit vegetables"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q8 - Key ideas",
+    "lines": [
+     "Fertilization = oviduct (fallopian tube)",
+     "Implantation = uterus wall"
+    ]
+   }
+  },
+  {
+   "id": "q08-teach-b",
+   "narration": "The fertilized egg then travels down and implants in the wall of the uterus. For kidney care: drink enough clean water, avoid too much salt, and never hold urine for too long.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "doctor hospital stethoscope"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q8 - Key ideas",
+    "lines": [
+     "Kidneys: water, less salt, do not hold urine"
+    ]
+   }
+  },
+  {
+   "id": "q08-answer",
+   "narration": "Fertilization happens in the oviduct, or fallopian tube. Implantation happens in the uterus. For kidney care, drink clean water, reduce salt, and avoid holding urine.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q08.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q8",
+    "lines": [
+     "Fertilization = oviduct (fallopian tube)",
+     "Implantation = uterus",
+     "Kidney care: clean water, less salt, active, do not hold urine"
+    ]
+   }
+  },
+  {
+   "id": "q09-read",
+   "narration": "Question nine. List any three elements that are important in the body. Three marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q09.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 9"
+   }
+  },
+  {
+   "id": "q09-attempt",
+   "narration": "Your turn. Pause the video, write your answer down. You have five seconds.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q09.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 9"
+   }
+  },
+  {
+   "id": "q09-teach-a",
+   "narration": "Think about what your body is made of. Iron carries oxygen in your blood. Calcium builds strong bones and teeth.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "healthy food vegetables"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q9 - Key ideas",
+    "lines": [
+     "Iron - blood",
+     "Calcium - bones and teeth"
+    ]
+   }
+  },
+  {
+   "id": "q09-teach-b",
+   "narration": "Iodine keeps your thyroid working and prevents goitre. Any three of these score full marks.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "milk dairy products"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q9 - Key ideas",
+    "lines": [
+     "Iodine - thyroid"
+    ]
+   }
+  },
+  {
+   "id": "q09-answer",
+   "narration": "Iron, calcium, and iodine.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q09.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q9",
+    "lines": [
+     "Iron",
+     "Calcium",
+     "Iodine"
+    ]
+   }
+  },
+  {
+   "id": "q10-read",
+   "narration": "Question ten. What is the chemical name of the salt we use at home? One mark.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q10.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 10"
+   }
+  },
+  {
+   "id": "q10-attempt",
+   "narration": "Now you try it. Write your answer before the reveal. Five seconds.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q10.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 10"
+   }
+  },
+  {
+   "id": "q10-teach-a",
+   "narration": "Table salt is made when sodium and chlorine chemically combine. Its chemical name is sodium chloride.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "table salt spoon"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q10 - Key ideas",
+    "lines": [
+     "Table salt = sodium chloride"
+    ]
+   }
+  },
+  {
+   "id": "q10-teach-b",
+   "narration": "Remember it from question one: sodium chloride is a compound.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "salt shaker kitchen"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q10 - Key ideas",
+    "lines": [
+     "Sodium + chlorine chemically combined"
+    ]
+   }
+  },
+  {
+   "id": "q10-answer",
+   "narration": "Sodium chloride.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q10.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q10",
+    "lines": [
+     "Sodium chloride"
+    ]
+   }
+  },
+  {
+   "id": "q11-read",
+   "narration": "Question eleven. Give three examples of common items we use at home that have important elements present in them. Three marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q11.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 11"
+   }
+  },
+  {
+   "id": "q11-attempt",
+   "narration": "Pause here and attempt it yourself first. Answers are coming.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q11.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 11"
+   }
+  },
+  {
+   "id": "q11-teach-a",
+   "narration": "Look around your home. Cooking pots contain iron or aluminium. Electrical wires contain copper.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "copper wire"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q11 - Key ideas",
+    "lines": [
+     "Cooking pots - iron",
+     "Electrical wires - copper"
+    ]
+   }
+  },
+  {
+   "id": "q11-teach-b",
+   "narration": "Table salt contains sodium. Name the item, and the element inside it is your evidence.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "cooking pot kitchen"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q11 - Key ideas",
+    "lines": [
+     "Table salt - sodium"
+    ]
+   }
+  },
+  {
+   "id": "q11-answer",
+   "narration": "Cooking pots with iron, electrical wires with copper, and table salt with sodium.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q11.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q11",
+    "lines": [
+     "Cooking pots (iron)",
+     "Electrical wires (copper)",
+     "Table salt (sodium)"
+    ]
+   }
+  },
+  {
+   "id": "q12-read",
+   "narration": "Question twelve. The table below shows properties of the three different states of matter. Use the table to fill the blanks on ability to flow and compressibility. Six marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q12.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 12"
+   }
+  },
+  {
+   "id": "q12-attempt",
+   "narration": "Your five seconds start now. Write it down, no guessing later.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q12.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 12"
+   }
+  },
+  {
+   "id": "q12-teach-a",
+   "narration": "Think about how particles are arranged. In solids, particles are tightly packed, so solids do not flow and cannot be compressed.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "ice cubes melting water"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q12 - Key ideas",
+    "lines": [
+     "Solids: do not flow - incompressible",
+     "Liquids: flow - little compressibility"
+    ]
+   }
+  },
+  {
+   "id": "q12-teach-b",
+   "narration": "In liquids, particles slide past each other, so liquids flow but compress very little. In gases, particles are far apart, so gases flow easily and are highly compressible.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "boiling kettle steam"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q12 - Key ideas",
+    "lines": [
+     "Gases: flow easily - highly compressible"
+    ]
+   }
+  },
+  {
+   "id": "q12-answer",
+   "narration": "Gases flow easily and are highly compressible. Solids do not flow and are incompressible. Liquids flow and have little compressibility.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q12.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q12",
+    "lines": [
+     "Gases: flow easily - highly compressible",
+     "Solids: do not flow - incompressible",
+     "Liquids: flow - little compressibility"
+    ]
+   }
+  },
+  {
+   "id": "q13-read",
+   "narration": "Question thirteen. State five electronics we commonly use at home. Five marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q13.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 13"
+   }
+  },
+  {
+   "id": "q13-attempt",
+   "narration": "Your turn. Pause the video, write your answer down. You have five seconds.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q13.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 13"
+   }
+  },
+  {
+   "id": "q13-teach-a",
+   "narration": "Walk through your house room by room. In the sitting room, a television and a radio. In the kitchen, a refrigerator and an electric iron nearby.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "television remote control home"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q13 - Key ideas",
+    "lines": [
+     "Television, radio",
+     "Refrigerator, electric iron"
+    ]
+   }
+  },
+  {
+   "id": "q13-teach-b",
+   "narration": "And everywhere, mobile phone chargers. Any five electronics score the marks.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "refrigerator kitchen"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q13 - Key ideas",
+    "lines": [
+     "Mobile phone charger"
+    ]
+   }
+  },
+  {
+   "id": "q13-answer",
+   "narration": "Television, radio, refrigerator, mobile phone charger, and electric iron.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q13.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q13",
+    "lines": [
+     "Television",
+     "Radio",
+     "Refrigerator",
+     "Phone charger",
+     "Electric iron"
+    ]
+   }
+  },
+  {
+   "id": "q14-read",
+   "narration": "Question fourteen. Grade seven learners were discussing safety measures to observe when using electrical appliances. Suggest any four measures you will note down in the discussion. Four marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q14.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 14"
+   }
+  },
+  {
+   "id": "q14-attempt",
+   "narration": "Now you try it. Write your answer before the reveal. Five seconds.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q14.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 14"
+   }
+  },
+  {
+   "id": "q14-teach-a",
+   "narration": "Water and electricity are deadly partners, so never touch switches or plugs with wet hands. Do not overload sockets because they overheat.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "power cord plug hands"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q14 - Key ideas",
+    "lines": [
+     "Never touch plugs with wet hands",
+     "Do not overload sockets"
+    ]
+   }
+  },
+  {
+   "id": "q14-teach-b",
+   "narration": "Unplug appliances when not in use. And keep cords away from water and sharp edges that can cut the insulation.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "electrician working wires"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q14 - Key ideas",
+    "lines": [
+     "Unplug appliances when not in use",
+     "Keep cords away from water and sharp edges"
+    ]
+   }
+  },
+  {
+   "id": "q14-answer",
+   "narration": "Never touch switches with wet hands, do not overload sockets, unplug appliances when not in use, and keep cords away from water and sharp edges.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q14.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q14",
+    "lines": [
+     "Never touch switches or plugs with wet hands",
+     "Do not overload sockets",
+     "Unplug appliances when not in use",
+     "Keep cords away from water and sharp edges"
+    ]
+   }
+  },
+  {
+   "id": "q15-read",
+   "narration": "Question fifteen. While in the laboratory, grade eight learners saw the teacher placing the items above on the table. Identify the five parts shown in the electric circuit above. Five marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q15.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 15"
+   }
+  },
+  {
+   "id": "q15-attempt",
+   "narration": "Pause here and attempt it yourself first. Answers are coming.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q15.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 15"
+   }
+  },
+  {
+   "id": "q15-teach-a",
+   "narration": "Trace the circuit from the power source. E is the dry cell that provides power. D is the connecting wire that carries current.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "light bulb electricity"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q15 - Key ideas",
+    "lines": [
+     "A = switch",
+     "B = bulb holder",
+     "C = bulb"
+    ]
+   }
+  },
+  {
+   "id": "q15-teach-b",
+   "narration": "A is the switch that opens and closes the circuit. C is the bulb that lights up, and B is the bulb holder that keeps it in place.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "battery closeup"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q15 - Key ideas",
+    "lines": [
+     "D = connecting wire",
+     "E = dry cell"
+    ]
+   }
+  },
+  {
+   "id": "q15-answer",
+   "narration": "A is the switch, B is the bulb holder, C is the bulb, D is the connecting wire, and E is the dry cell.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q15.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q15",
+    "lines": [
+     "A = switch",
+     "B = bulb holder",
+     "C = bulb",
+     "D = connecting wire",
+     "E = dry cell"
+    ]
+   }
+  },
+  {
+   "id": "q16-read",
+   "narration": "Question sixteen. Name the branch of integrated science that deals with, a, the study of living organisms, and b, the study of matter and energy. Two marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q16.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 16"
+   }
+  },
+  {
+   "id": "q16-attempt",
+   "narration": "Your five seconds start now. Write it down, no guessing later.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q16.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 16"
+   }
+  },
+  {
+   "id": "q16-teach-a",
+   "narration": "Bio means life, so biology is the study of living organisms. Physics is the study of matter and energy, things like motion, heat, light and electricity.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "microscope laboratory"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q16 - Key ideas",
+    "lines": [
+     "Living organisms = Biology",
+     "Matter and energy = Physics"
+    ]
+   }
+  },
+  {
+   "id": "q16-teach-b",
+   "narration": "Chemistry, the third branch, studies the composition of matter.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "newton cradle physics"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q16 - Key ideas",
+    "lines": [
+     "(Chemistry = composition of matter)"
+    ]
+   }
+  },
+  {
+   "id": "q16-answer",
+   "narration": "The study of living organisms is biology, and the study of matter and energy is physics.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q16.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q16",
+    "lines": [
+     "Living organisms = Biology",
+     "Matter and energy = Physics"
+    ]
+   }
+  },
+  {
+   "id": "q17-read",
+   "narration": "Question seventeen. Identify the following laboratory tools and apparatus, A and B. Two marks.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q17.png"
+   },
+   "overlay": {
+    "kind": "read",
+    "tag": "QUESTION 17"
+   }
+  },
+  {
+   "id": "q17-attempt",
+   "narration": "Your turn. Pause the video, write your answer down. You have five seconds.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q17.png"
+   },
+   "overlay": {
+    "kind": "attempt",
+    "tag": "QUESTION 17"
+   }
+  },
+  {
+   "id": "q17-teach-a",
+   "narration": "Look at each one carefully. A has three legs and a flat top where you place equipment when heating with a burner. That is a tripod stand.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "science beaker laboratory"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q17 - Key ideas",
+    "lines": [
+     "A = tripod stand (three legs, holds items when heating)"
+    ]
+   }
+  },
+  {
+   "id": "q17-teach-b",
+   "narration": "B is a glass container with a wide base and a narrow neck. That is a conical flask, perfect for mixing without spilling.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "laboratory glassware"
+   },
+   "overlay": {
+    "kind": "list",
+    "title": "Q17 - Key ideas",
+    "lines": [
+     "B = conical flask (wide base, narrow neck)"
+    ]
+   }
+  },
+  {
+   "id": "q17-answer",
+   "narration": "A is a tripod stand, and B is a conical flask.",
+   "visual": {
+    "kind": "image",
+    "path": "data/science/qcrops/q17.png"
+   },
+   "overlay": {
+    "kind": "answer",
+    "title": "ANSWER - Q17",
+    "lines": [
+     "A = tripod stand",
+     "B = conical flask"
+    ]
+   }
+  },
+  {
+   "id": "outro",
+   "narration": "That is the entire paper, all seventeen questions. Count how many you got right, and drop your score in the comments. Revise smart, and see you in the next paper.",
+   "visual": {
+    "kind": "pixabay",
+    "query": "happy student books"
+   },
+   "overlay": {
+    "kind": "title",
+    "lines": [
+     "COMMENT YOUR SCORE",
+     "Subscribe for the next revision"
+    ]
+   }
+  }
+ ]
+}
