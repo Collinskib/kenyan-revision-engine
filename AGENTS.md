@@ -60,3 +60,7 @@ Use the scene-based v3 format in `src/revision_engine/scenevideo.py` for structu
 ## Sound effects — REQUIRED next production
 
 Add free sound effects (Pixabay SFX or compatible free source) to the walkthrough format: e.g. transition whoosh between beats, subtle ding on answer reveal, countdown tick on attempt segments. Keep them quiet under narration. NOTE: the official Pixabay API covers images/videos — verify whether SFX is API-accessible when implementing; if not, use freesound.org API or manual download, respecting the same licensing. Mixing: overlay at low volume (sidechain or simple amix with volume ducking), never drown the voice.
+
+## Thumbnail generation workflow — user-directed 2026-12-14
+
+Before generating any thumbnail: research the niche on YouTube first (yt-dlp ytsearch with view counts), download winning thumbnails (img.youtube.com/vi/<id>/maxresdefault.jpg), study their shared patterns visually, then generate with `scripts_generate_thumbnail.py` as the starting point. Rules derived from Kenyan revision winners: huge heavy display type (Anton) with thick black stroke; max 3-5 short lines; yellow/white/green stack on dark saturated bg; authenticity element (real paper screenshot in a card); exam-context badges (term, WITH ANSWERS, CBC/KJSEA); ALWAYS verify legibility at 320px wide before shipping.
