@@ -95,3 +95,16 @@ Use `scripts_generate_thumbnail.py` as the starting point. Fonts in `assets/font
 4. Exam-context badges: term + year, WITH ANSWERS, CBC/KJSEA — specificity beats generic
 5. Busy loses — the most cluttered competitor had the fewest views; restraint wins
 6. ALWAYS verify legibility at 320px wide (actual YouTube sidebar size) before shipping — if the main lines can't be read at that size, redesign
+
+## Question recreation rule — MANDATORY, user-directed 2026-12-14
+
+Never reproduce source-paper questions verbatim anywhere in the videos — not in narration, not as on-screen screenshots. Source papers are INSPIRATION ONLY:
+
+1. Extract what concept/skill each question tests
+2. Rewrite the question completely: fresh wording, fresh surface details (names, objects, numbers, contexts), same underlying skill and difficulty, Kenyan-relatable framing
+3. Diagram questions: the extracted diagram image may be kept, but the question text around it must still be rewritten
+4. Re-derive answers from the REWRITTEN question — changed surface details can change what is correct
+5. Render recreated questions as styled text cards in the brand system; do NOT show verbatim paper crops on screen
+6. Thumbnail/marketing copy must not claim "real paper inside" — use practice-paper style framing instead
+
+This applies to all future productions. Rationale: fair use / reproduction rights.
