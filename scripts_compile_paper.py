@@ -70,9 +70,14 @@ def main() -> None:
     lst.write_text("".join(f"file '{p}'\n" for p in entries))
 
     out = final_dir / "grade7-agriculture-end-t2-2026-sectionA-full-revision.mp4"
+    # Full re-encode, never stream-copy: concat stream-copy leaves timestamp
+    # discontinuities at the seams, and YouTube's transcoder abandons such
+    # uploads (video still plays but Studio locks editing and HD processing).
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
-        "-c", "copy", "-movflags", "+faststart", str(out),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+        "-c:a", "aac", "-b:a", "160k", "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart", "-video_track_timescale", "30", str(out),
     ], check=True, capture_output=True)
 
     probe = subprocess.run([
