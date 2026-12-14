@@ -1,0 +1,308 @@
+"""Scene-based continuous walkthrough renderer.
+
+Unlike the per-question pipeline, this renders a single continuous revision
+video: beats of narration composited with Pixabay B-roll / paper diagrams and
+overlay cards, encoded with a slow zoom for motion, then concatenated with a
+full re-encode (never stream copy - YouTube abandons such uploads).
+"""
+import hashlib
+import re
+import json
+import subprocess
+import time
+from pathlib import Path
+
+import requests
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1920, 1080
+FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FONT_REGULAR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+NAVY = "#0B1E33"
+NAVY_2 = "#122C49"
+CARD = "#14304F"
+GREEN = "#16A34A"
+GREEN_BRIGHT = "#34D399"
+AMBER = "#F59E0B"
+WHITE = "#F8FAFC"
+MUTED = "#B7C4D1"
+CAPTION_SAFE_TOP = 950  # keep critical content above this; captions burn at the bottom
+
+
+def font(size, bold=False):
+    return ImageFont.truetype(FONT_BOLD if bold else FONT_REGULAR, size)
+
+
+def pixabay_key() -> str:
+    return Path.home().joinpath(".pixabay/api_key").read_text().strip()
+
+
+def fetch_pixabay_image(query: str, cache_dir: Path, min_width: int = 1280) -> Path:
+    """Download a size-appropriate image: the smallest rendition that covers the
+    placement (~1100px wide half-screen panel), never the maximum quality."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    key = hashlib.sha1(query.encode()).hexdigest()[:12]
+    cached = cache_dir / f"{key}.jpg"
+    if cached.exists():
+        return cached
+    resp = requests.get(
+        "https://pixabay.com/api/",
+        params={"key": pixabay_key(), "q": query, "image_type": "photo",
+                "per_page": 5, "safesearch": "true", "orientation": "horizontal"},
+        timeout=30,
+    )
+    resp.raise_for_status()
+    hits = resp.json().get("hits", [])
+    if not hits:
+        # retry as illustration if no photo
+        resp = requests.get(
+            "https://pixabay.com/api/",
+            params={"key": pixabay_key(), "q": query, "per_page": 5, "safesearch": "true"},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        hits = resp.json().get("hits", [])
+    if not hits:
+        raise RuntimeError(f"pixabay: no hits for {query!r}")
+    hit = hits[0]
+    # largeImageURL is ~1280px (mid-tier, covers half-screen); webformatURL 640 as fallback.
+    url = hit.get("largeImageURL") or hit.get("webformatURL")
+    if not url:
+        raise RuntimeError(f"pixabay: hit lacks usable sizes for {query!r}")
+    img = requests.get(url, timeout=60)
+    img.raise_for_status()
+    cached.write_bytes(img.content)
+    return cached
+
+
+def tts(text: str, out_path: Path, voice: str = "en-KE-ChilembaNeural") -> Path:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha1(f"{text}|{voice}".encode()).hexdigest()[:10]
+    marker = out_path.with_suffix(".hash")
+    if out_path.exists() and marker.exists() and marker.read_text() == digest:
+        return out_path
+    import asyncio
+    import edge_tts
+
+    async def run():
+        await edge_tts.Communicate(text, voice=voice).save(str(out_path))
+    for attempt in range(4):
+        try:
+            asyncio.run(run())
+            marker.write_text(digest)
+            return out_path
+        except Exception:
+            time.sleep(8 * (attempt + 1))
+    raise RuntimeError(f"tts failed: {out_path}")
+
+
+def draw_text_fit(draw, pos, text, max_w, max_h, start_size, fill, bold, spacing=8):
+    x, y = pos
+    size = start_size
+    while size > 16:
+        fnt = font(size, bold)
+        lines = []
+        for raw in text.split("|"):
+            words = raw.split()
+            line = ""
+            for word in words:
+                trial = f"{line} {word}".strip()
+                if draw.textlength(trial, font=fnt) <= max_w:
+                    line = trial
+                else:
+                    lines.append(line)
+                    line = word
+            lines.append(line)
+        total_h = len(lines) * (size + spacing)
+        if total_h <= max_h:
+            for ln in lines:
+                draw.text((x, y), ln, font=fnt, fill=fill)
+                y += size + spacing
+            return
+        size -= 2
+    fnt = font(size, bold)
+    for ln in text.split("|"):
+        draw.text((x, y), ln, font=fnt, fill=fill)
+        y += size + spacing
+
+
+def paste_cover(img: Image.Image, photo: Image.Image, box):
+    """Paste photo covering the box (center-crop), no upscaling beyond need."""
+    x0, y0, x1, y1 = box
+    bw, bh = x1 - x0, y1 - y0
+    scale = max(bw / photo.width, bh / photo.height)
+    resized = photo.resize((int(photo.width * scale) + 1, int(photo.height * scale) + 1), Image.LANCZOS)
+    ox = (resized.width - bw) // 2
+    oy = (resized.height - bh) // 2
+    img.paste(resized.crop((ox, oy, ox + bw, oy + bh)), (x0, y0))
+
+
+def paste_contain(img: Image.Image, photo: Image.Image, box, bg="white"):
+    """Paste photo contained in box on a solid card (for paper diagrams)."""
+    x0, y0, x1, y1 = box
+    bw, bh = x1 - x0, y1 - y0
+    scale = min(bw / photo.width, bh / photo.height)
+    resized = photo.resize((int(photo.width * scale), int(photo.height * scale)), Image.LANCZOS)
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle((x0, y0, x1, y1), radius=26, fill=bg)
+    img.paste(resized, (x0 + (bw - resized.width) // 2, y0 + (bh - resized.height) // 2),
+              resized if resized.mode == "RGBA" else None)
+
+
+def render_beat_frame(beat: dict, visual_path: Path | None, out_path: Path, root: Path) -> Path:
+    img = Image.new("RGB", (W, H), NAVY)
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((0, 0, W, 12), fill=GREEN)
+    # subtle decoration
+    draw.ellipse((W - 260, -160, W + 160, 260), fill=NAVY_2)
+
+    overlay = beat.get("overlay", {})
+    visual = beat["visual"]
+    left_box = (60, 130, 1090, 920)
+    right_x = 1140
+
+    if visual["kind"] in ("image", "pair") or visual_path:
+        if visual["kind"] == "pair":
+            paths = [root / p for p in visual["paths"]]
+            half = (left_box[2] - left_box[0] - 30) // 2
+            paste_contain(img, Image.open(paths[0]).convert("RGB"), (left_box[0], left_box[1], left_box[0] + half, left_box[3]))
+            paste_contain(img, Image.open(paths[1]).convert("RGB"), (left_box[0] + half + 30, left_box[1], left_box[2], left_box[3]))
+        elif visual["kind"] == "image":
+            paste_contain(img, Image.open(root / visual["path"]).convert("RGB"), left_box)
+        else:
+            paste_cover(img, Image.open(visual_path).convert("RGB"), left_box)
+    elif visual_path:
+        paste_cover(img, Image.open(visual_path).convert("RGB"), left_box)
+
+    kind = overlay.get("kind")
+    if kind == "title":
+        y = 260
+        for i, line in enumerate(overlay["lines"]):
+            size = 64 if i == 0 else 42
+            color = GREEN_BRIGHT if i == 0 else WHITE
+            draw_text_fit(draw, (right_x, y), line, 700, 200, size, color, True, 10)
+            y += 150 if i == 0 else 90
+        if len(overlay["lines"]) > 1:
+            draw.rounded_rectangle((right_x, y + 30, right_x + 520, y + 110), radius=24, fill=GREEN)
+            draw.text((right_x + 30, y + 52), "ALL 17 QUESTIONS", font=font(30, True), fill=NAVY)
+    elif kind == "compare":
+        top, bot = 150, 920
+        mid = (top + bot) // 2 - 10
+        for (y0, y1, key) in ((top, mid, "left"), (mid + 20, bot, "right")):
+            draw.rounded_rectangle((right_x, y0, W - 60, y1), radius=24, fill=CARD)
+            draw.text((right_x + 28, y0 + 22), overlay[f"{key}_title"], font=font(30, True), fill=AMBER)
+            draw_text_fit(draw, (right_x + 28, y0 + 80), overlay[key], 640, y1 - y0 - 100, 30, WHITE, False, 8)
+    elif kind in ("list", "fact"):
+        draw.rounded_rectangle((right_x, 150, W - 60, 920), radius=26, fill=CARD)
+        draw.rectangle((right_x, 150, right_x + 14, 920), fill=GREEN)
+        draw.text((right_x + 34, 180), overlay.get("title", ""), font=font(31, True), fill=AMBER)
+        y = 250
+        for line in overlay["lines"]:
+            draw.ellipse((right_x + 36, y + 12, right_x + 52, y + 28), fill=GREEN_BRIGHT)
+            used = draw_text_fit(draw, (right_x + 76, y), line, 610, 120, 30, WHITE, True, 6)
+            y += 108
+    elif kind == "equation":
+        draw.rounded_rectangle((right_x, 260, W - 60, 800), radius=26, fill=CARD)
+        y = 330
+        for i, line in enumerate(overlay["lines"]):
+            color = AMBER if i == 0 else (GREEN_BRIGHT if i == 1 else MUTED)
+            size = 32 if i < 2 else 26
+            draw_text_fit(draw, (right_x + 34, y), line, 640, 130, size, color, i < 2, 8)
+            y += 150
+    elif kind == "table":
+        draw.text((right_x, 150), overlay["title"], font=font(30, True), fill=AMBER)
+        y = 215
+        widths = [210, 220, 300]
+        x_positions = [right_x, right_x + widths[0], right_x + widths[0] + widths[1]]
+        for cx, wdt, htext in zip(x_positions, widths, overlay["headers"]):
+            draw.rounded_rectangle((cx, y, cx + wdt - 8, y + 58), radius=10, fill=GREEN)
+            draw.text((cx + 12, y + 14), htext, font=font(22, True), fill=NAVY)
+        y += 66
+        for row in overlay["rows"]:
+            for cx, wdt, cell in zip(x_positions, widths, row):
+                draw.rounded_rectangle((cx, y, cx + wdt - 8, y + 66), radius=10, fill=CARD)
+                draw_text_fit(draw, (cx + 12, y + 10), cell, wdt - 30, 48, 20, WHITE, False, 2)
+            y += 76
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_path, quality=94)
+    return out_path
+
+
+def ffprobe_duration(path: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                        "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())
+
+
+def encode_beat(frame: Path, audio: Path, out_path: Path) -> Path:
+    """Static composite + slow zoom for motion; duration follows narration."""
+    dur = ffprobe_duration(audio) + 0.35
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([
+        "ffmpeg", "-y", "-loop", "1", "-framerate", "30", "-i", str(frame), "-i", str(audio),
+        "-vf", "scale=1920:1080,zoompan=z='1+0.0006*in':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
+        "-pix_fmt", "yuv420p", "-t", f"{dur:.3f}", "-movflags", "+faststart", str(out_path),
+    ], check=True, capture_output=True)
+    return out_path
+
+
+def build(script_path: Path, root: Path, out_path: Path) -> dict:
+    script = json.loads(script_path.read_text())
+    work = root / "data" / "science"
+    frames_d = work / "frames"
+    audio_d = work / "audio"
+    clips_d = work / "clips"
+    cache_d = work / "pixabay_cache"
+
+    clips = []
+    for idx, beat in enumerate(script["beats"], start=1):
+        visual_path = None
+        if beat["visual"]["kind"] == "pixabay":
+            visual_path = fetch_pixabay_image(beat["visual"]["query"], cache_d)
+        frame = render_beat_frame(beat, visual_path, frames_d / f"{idx:02d}-{beat['id']}.png", root)
+        audio = tts(beat["narration"], audio_d / f"{idx:02d}-{beat['id']}.mp3")
+        clip = encode_beat(frame, audio, clips_d / f"{idx:02d}-{beat['id']}.mp4")
+        clips.append(clip)
+        print(f"beat {idx}/{len(script['beats'])} done: {beat['id']}", flush=True)
+
+    lst = work / "concat.txt"
+    lst.write_text("".join(f"file '{c}'\n" for c in clips))
+    temp = work / "walkthrough-nocaptions.mp4"
+    subprocess.run([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
+        "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-video_track_timescale", "30", str(temp),
+    ], check=True, capture_output=True)
+
+    # sentence-level captions timed proportionally within each beat
+    def srt_ts(sec: float) -> str:
+        h = int(sec // 3600); m = int((sec % 3600) // 60); s = sec % 60
+        return f"{h:02d}:{m:02d}:{s:06.3f}".replace(".", ",")
+
+    entries = []
+    cursor = 0.0
+    for idx, beat in enumerate(script["beats"], start=1):
+        audio = audio_d / f"{idx:02d}-{beat['id']}.mp3"
+        dur = ffprobe_duration(audio) + 0.35
+        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", beat["narration"]) if s.strip()]
+        total_words = sum(len(s.split()) for s in sentences) or 1
+        t = cursor
+        for s in sentences:
+            share = len(s.split()) / total_words
+            seg = max(dur * share, 1.2)
+            entries.append((t, min(t + seg, cursor + dur - 0.15), s))
+            t += seg
+        cursor += dur
+
+    srt = work / "captions.srt"
+    srt.write_text("".join(
+        f"{i}\n{srt_ts(a)}\n{srt_ts(b)}\n{text}\n\n" for i, (a, b, text) in enumerate(entries, start=1)
+    ))
+    subprocess.run([
+        "ffmpeg", "-y", "-i", str(temp),
+        "-vf", f"subtitles={srt}:force_style='FontSize=13,PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,BorderStyle=3,Outline=1,Shadow=0,MarginV=28,Alignment=2'",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "copy",
+        "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out_path),
+    ], check=True, capture_output=True)
+    return {"video": out_path, "beats": len(clips)}
