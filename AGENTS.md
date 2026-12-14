@@ -108,3 +108,25 @@ Never reproduce source-paper questions verbatim anywhere in the videos — not i
 6. Thumbnail/marketing copy must not claim "real paper inside" — use practice-paper style framing instead
 
 This applies to all future productions. Rationale: fair use / reproduction rights.
+
+## Production requirements for all future walkthroughs — user-directed 2026-12-14
+
+### 1. Visible 5-second countdown on attempt beats (with sound)
+
+The YOUR TURN attempt segment must include a real visible countdown: numbers 5-4-3-2-1 or a draining timer bar, plus sound effects (tick per second, completion ding). Implementation: render countdown as video overlay frames or animated clip segment; ticks from Pixabay SFX / freesound per the sound-effects rule. The narration prompt leads into it, then the countdown runs with the ticks audible.
+
+### 2. Varied visual structure per question — NOT a fixed template
+
+Do not repeat the identical beat sequence for every question. Vary the structure across the paper, e.g.:
+- Layout A: Question Card -> attempt+countdown -> Pixabay teaching x2 -> answer reveal
+- Layout B: Question Card -> diagram close-up first -> attempt+countdown -> step-by-step breakdown -> quick recap
+- Layout C: Question Card -> attempt+countdown -> answer first -> then teaching reinforcement
+Assign layouts deterministically (e.g. rotate or match content type: diagram questions get the diagram-first layout). Purpose: YouTube automated review should see distinct crafted educational value per upload, not a repetitive template; also better retention. Within a layout keep the brand system consistent — variety is structural, not visual chaos.
+
+### 3. Human-sounding pacing in narration
+
+Scripts must read like a sharp tutor, not a wall of text:
+- varied sentence lengths (mix short punches with longer explanations)
+- natural pauses: write them into the script with explicit pause markers; implement via SSML breaks where edge-tts supports them or by concatenating audio segments with measured silence gaps in assembly
+- emphasis on key exam terms (write emphasis into the script; use SSML emphasis or volume/pitch variation where supported)
+- no run-on paragraph-length TTS blocks; keep each synthesis chunk short
