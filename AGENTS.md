@@ -63,4 +63,35 @@ Add free sound effects (Pixabay SFX or compatible free source) to the walkthroug
 
 ## Thumbnail generation workflow — user-directed 2026-12-14
 
-Before generating any thumbnail: research the niche on YouTube first (yt-dlp ytsearch with view counts), download winning thumbnails (img.youtube.com/vi/<id>/maxresdefault.jpg), study their shared patterns visually, then generate with `scripts_generate_thumbnail.py` as the starting point. Rules derived from Kenyan revision winners: huge heavy display type (Anton) with thick black stroke; max 3-5 short lines; yellow/white/green stack on dark saturated bg; authenticity element (real paper screenshot in a card); exam-context badges (term, WITH ANSWERS, CBC/KJSEA); ALWAYS verify legibility at 320px wide before shipping.
+NEVER design a thumbnail blind. Always follow this sequence:
+
+### Step 1: Research the niche
+
+Search YouTube for the target niche and collect real view counts:
+
+```
+yt-dlp --flat-playlist --print "%(id)s|%(view_count)s|%(title)s" "ytsearch10:<niche query>"
+```
+
+Run 2-3 query variants (e.g. "KCSE revision full paper", "CBC grade 8 integrated science revision kenya"). Pick the videos with the highest view counts in the SAME niche — not adjacent ones.
+
+### Step 2: Download and study the winners
+
+```
+curl -o <id>.jpg "https://img.youtube.com/vi/<id>/maxresdefault.jpg"   # fall back to hqdefault if small
+```
+
+Tile them into a contact sheet and study them visually. Identify the shared patterns: layout, type treatment, color palette, imagery, badges, what the biggest winners have in common vs what the low-view ones do wrong.
+
+### Step 3: Generate
+
+Use `scripts_generate_thumbnail.py` as the starting point. Fonts in `assets/fonts/` (Anton = display, Oswald = secondary). 1280x720 output.
+
+### Rules derived from Kenyan revision winners (verified 2026-12-14)
+
+1. Huge heavy display type IS the thumbnail — Anton with thick black stroke, max 3-5 short lines
+2. Yellow/white/green type stack on dark saturated backgrounds (navy/dark green/black) — never pastel, never light bg behind text
+3. Authenticity signals win clicks: real paper screenshot in a bordered card, exam-body look — students click what looks like the REAL paper
+4. Exam-context badges: term + year, WITH ANSWERS, CBC/KJSEA — specificity beats generic
+5. Busy loses — the most cluttered competitor had the fewest views; restraint wins
+6. ALWAYS verify legibility at 320px wide (actual YouTube sidebar size) before shipping — if the main lines can't be read at that size, redesign
