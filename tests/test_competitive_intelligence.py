@@ -104,6 +104,9 @@ def test_experiment_creation_links_idea_and_technique(tmp_path, monkeypatch):
     assert tech["status"] == "testing"
     conn.close()
 
+    brief = production_brief.generate("longform", "cfg-test", db)
+    assert brief["controlled_experiment_production_config"] == {"hook_style": "question-first-prediction-pause"}
+
 
 def test_learning_analyst_promotes_only_evidence_backed_low_risk_techniques(tmp_path, monkeypatch):
     monkeypatch.setattr(intelligence_store, "INTEL_ROOT", tmp_path / "intel")

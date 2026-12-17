@@ -137,6 +137,32 @@ def _norm(value):
     return str(value or "").strip().lower().replace("_", "-").replace(" ", "-")
 
 
+# Controlled experiments must use stable configuration labels. These aliases keep
+# older descriptive production labels comparable without weakening the rule that
+# new productions should copy the exact experiment configuration from the brief.
+_HOOK_ALIASES = {
+    "question-first-prediction-pause": {
+        "question-first-prediction-pause",
+        "prediction-first-active-recall",
+        "prediction-first-prediction-pause",
+        "active-recall-prediction-pause",
+    },
+    "score-challenge-orientation": {
+        "score-challenge-orientation",
+        "score-challenge",
+    },
+}
+
+
+def canonical_config_value(variable, value):
+    norm = _norm(value)
+    if variable == "hook_style":
+        for canonical, aliases in _HOOK_ALIASES.items():
+            if norm in aliases:
+                return canonical
+    return norm
+
+
 def _config_values(config):
     if isinstance(config, dict):
         return [_norm(v) for v in config.values()]
@@ -164,9 +190,9 @@ def auto_assign_video(conn, video_id, production_config):
             production_value = production_config.get("hook")
         if production_value is None:
             continue
-        prod_norm = _norm(production_value)
-        control_values = _config_values(json.loads(row["control_config_json"] or "{}"))
-        experimental_values = _config_values(json.loads(row["experimental_config_json"] or "{}"))
+        prod_norm = canonical_config_value(variable, production_value)
+        control_values = [canonical_config_value(variable, v) for v in _config_values(json.loads(row["control_config_json"] or "{}"))]
+        experimental_values = [canonical_config_value(variable, v) for v in _config_values(json.loads(row["experimental_config_json"] or "{}"))]
         def matches(values):
             return any(
                 prod_norm == v or

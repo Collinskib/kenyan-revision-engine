@@ -75,6 +75,18 @@ def generate(video_type="longform", production_key=None, db_path=None):
             {"priority": 3, "objective": "Measure whether Shorts create useful long-form revision pathways", "measurement": "subscribersGained; comments; relationship metadata; traffic where available"},
         ]
 
+    controlled_production_config = {}
+    if selected:
+        evidence = load_json_field(selected, "evidence_json", {})
+        design = evidence.get("experiment_design") or {}
+        variable = design.get("variable")
+        experimental = design.get("experimental")
+        if variable and isinstance(experimental, dict) and experimental:
+            # Copy the exact experimental variable value into production_config.
+            # This makes experiment assignment deterministic instead of relying on
+            # fuzzy matching of human-readable style names.
+            controlled_production_config[variable] = next(iter(experimental.values()))
+
     brief = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "production_key": production_key,
@@ -87,6 +99,7 @@ def generate(video_type="longform", production_key=None, db_path=None):
         ],
         "automatic_proven_low_risk": guidance.get("automatic_low_risk", []),
         "selected_controlled_experiment": selected,
+        "controlled_experiment_production_config": controlled_production_config,
         "experiment_conflicts": experiment_conflicts,
         "approved_immediate_script_guidance": immediate[:5],
         "experimental_candidates_not_yet_proven": awaiting[:5],
@@ -121,6 +134,7 @@ def markdown(brief):
             f"- Idea: **{sel['title']}** (`{sel['idea_id']}`)",
             f"- Variable: `{design.get('variable')}`; primary metric: `{design.get('primary_metric')}`",
             f"- Adaptation: {sel['proposed_adaptation']}",
+            f"- Copy this exact experiment value into `production_config`: `{json.dumps(brief.get('controlled_experiment_production_config') or {}, sort_keys=True)}`",
             "- Apply only this one experimental variable; keep the rest of the production configuration comparable.",
         ]
     else:

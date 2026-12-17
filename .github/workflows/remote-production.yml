@@ -170,6 +170,14 @@ jobs:
             --video "data/${{ inputs.production_key }}/${{ inputs.production_key }}-remote.mp4" \
             --notes "Remote GitHub Actions production. Rendered and uploaded inside the runner; rendered video and thumbnail were never stored as GitHub artifacts."
 
+      - name: Correct YouTube chapters from encoded scene timestamps
+        run: |
+          python tools/update_video_chapters.py \
+            "data/${{ inputs.production_key }}" \
+            --client-secret remote-work/secure/client_secret.json \
+            --token remote-work/secure/token.json \
+            2>&1 | tee "data/${{ inputs.production_key }}/chapter-update.log"
+
       - name: Package small encrypted result bundle
         env:
           PRODUCTION_BUNDLE_KEY: ${{ secrets.PRODUCTION_BUNDLE_KEY }}
@@ -193,7 +201,7 @@ jobs:
           outdir = Path('remote-work/result')
           outdir.mkdir(parents=True, exist_ok=True)
           (outdir / 'remote-result.json').write_text(json.dumps(result, indent=2))
-          for name in ['upload-result.json','production-manifest.json','postmortem.json','qa-gate.txt','captions.srt','chapters.txt','upload-metadata.json','remote-render.log','remote-upload.log']:
+          for name in ['upload-result.json','production-manifest.json','postmortem.json','qa-gate.txt','captions.srt','chapters.txt','upload-metadata.json','remote-render.log','remote-upload.log','chapter-update.json','chapter-update.log']:
               src = work / name
               if src.exists() and src.stat().st_size < 10_000_000:
                   (outdir / name).write_bytes(src.read_bytes())

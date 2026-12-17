@@ -163,4 +163,11 @@ def test_auto_assign_video_matches_active_experiment_group(tmp_path):
     groups = json.loads(conn.execute("SELECT videos_json FROM experiments WHERE experiment_id=?", (eid,)).fetchone()["videos_json"])
     assert groups["experimental"] == ["video1"]
     assert groups["control"] == []
+
+    # Older productions used the descriptive label `prediction-first-active-recall`.
+    # It is the same experimental hook configuration and must still be assigned.
+    assignments = experiments.auto_assign_video(conn, "video2", {"hook_style": "prediction-first-active-recall"})
+    assert assignments and assignments[0]["group"] == "experimental"
+    groups = json.loads(conn.execute("SELECT videos_json FROM experiments WHERE experiment_id=?", (eid,)).fetchone()["videos_json"])
+    assert groups["experimental"] == ["video1", "video2"]
     conn.close()

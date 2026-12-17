@@ -27,8 +27,9 @@ Never print, commit, or copy them into the repository. The local bundle key is `
 8. Sets the thumbnail.
 9. Deletes the encrypted input bundle asset immediately after successful YouTube upload.
 10. Builds the production manifest and postmortem.
-11. Uploads only a small encrypted metadata/result bundle.
-12. Rejects the result bundle if it contains generated media such as MP4, PNG, JPG, or WebP files.
+11. Recomputes YouTube chapters from encoded scene timestamps, enforces YouTube spacing rules, updates local metadata, and patches the uploaded video description without changing privacy/status fields.
+12. Uploads only a small encrypted metadata/result bundle.
+13. Rejects the result bundle if it contains generated media such as MP4, PNG, JPG, or WebP files.
 
 The workflow must never use `actions/upload-artifact` for rendered videos, thumbnails, frames, or production media.
 
@@ -117,7 +118,7 @@ Do not rerun a production blindly. Inspect the workflow log first, fix the under
 
 When this workflow was installed, the following passed:
 
-- 61 unit/integration tests
+- 68 unit/integration tests
 - pipeline validation
 - compile checks
 - fast parallel scene assembly smoke test
@@ -126,3 +127,4 @@ When this workflow was installed, the following passed:
 - workflow syntax validation
 - secret scan with zero hits
 - GitHub CI run on the public repository
+- automated post-upload chapter correction workflow syntax validation
