@@ -23,7 +23,7 @@
 
 ## Remote GitHub Actions production — installed 2026-12-17
 
-Use remote rendering when a full long-form production would consume too much local time. The repository is public, so the transfer bundle is encrypted and generated media must never be stored as GitHub artifacts.
+Use remote rendering when a full long-form production would consume too much local time. Read `REMOTE.md` for the saved operational instructions. The repository is public, so the transfer bundle is encrypted and generated media must never be stored as GitHub artifacts.
 
 1. Prepare the production locally as usual: recreated `scenes-script.json`, reviewed local diagrams/media, generated thumbnail, chapters, and `upload-metadata.json` with title/description/tags/category/privacy/thumbnail path.
 2. Export and trigger with `python3 tools/remote_production.py export data/<production>`. The tool creates an AES256-GPG tar bundle containing only inputs (script, local media, needed Pixabay cache files, hash-validated TTS audio cache, SFX, metadata and thumbnail), uploads it as a temporary release asset, and dispatches `.github/workflows/remote-production.yml`.
