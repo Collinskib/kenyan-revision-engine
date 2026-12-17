@@ -19,3 +19,5 @@ jobs:
         run: pytest -q
       - name: Validate pipeline code
         run: revision-engine validate
+      - name: Smoke-test captioned fast video assembly
+        run: python tools/smoke_scene_build.py

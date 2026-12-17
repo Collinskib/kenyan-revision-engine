@@ -1,0 +1,865 @@
+{
+  "paper": "grade7-agriculture-end-t2-2026",
+  "questions": {
+    "q001": {
+      "question_number": 1,
+      "section": "A",
+      "question": "Which of the following is a common cause of soil pollution in home gardening?",
+      "options": {
+        "A": "Use of organic manure",
+        "B": "Use of compost pits",
+        "C": "Use of excessive chemical fertilizers",
+        "D": "Use of kitchen leftovers"
+      },
+      "correct_answer": "C",
+      "answer_text": "Use of excessive chemical fertilizers",
+      "hook": "Two kitchen gardens look equally green today, yet one slowly poisons its own soil from the roots up. Can you spot what is quietly damaging the garden?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Soil pollution happens when harmful substances build up in the soil and damage its health or living organisms.",
+          "display": "Soil pollution happens when harmful substances build up in the soil and damage its health or living organisms.",
+          "emphasis": "concept",
+          "director_visual": "Split-screen: healthy dark garden soil with active earthworms vs. soil turning pale with chemical buildup warning markers."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Pouring too much chemical fertilizer leaves excess salts and synthetic residues that overload the soil and wash into runoff when rain hits.",
+          "display": "Pouring too much chemical fertilizer leaves excess salts and synthetic residues that overload the soil and wash into runoff when rain hits.",
+          "emphasis": "concept",
+          "director_visual": "Animate heavy fertilizer granules piling up around vegetable stems, followed by rain washing excess chemical runoff across the bed."
+        }
+      ],
+      "explanation": "Soil pollution happens when harmful substances build up in the soil and damage its health or living organisms. Pouring too much chemical fertilizer leaves excess salts and synthetic residues that overload the soil and wash into runoff when rain hits.",
+      "steps": [
+        "Filter for the choice that adds harmful chemical buildup rather than normal organic recycling.",
+        "Using excessive chemical fertilizers is the option that directly pollutes garden soil."
+      ],
+      "elimination_combined": "Using organic manure, using compost pits, and using kitchen leftovers all enrich soil safely when properly managed, so they are not the cause of pollution here.",
+      "elimination_combined_display": "Organic manure, compost pits, and kitchen leftovers help when well managed.",
+      "exam_tip": "Exam shortcut: Spot extreme words like 'excessive'\u2014over-applying any farm input is a classic exam clue for harm.",
+      "recap": "Excessive chemical fertilizers build up and pollute soil\u2014next up, see why protecting soil from pollution keeps harvests strong.",
+      "director_visual_notes": "Show clear before-and-after soil health; keep runoff animation distinct from text.",
+      "next_teaser": "Next up: why farmers control soil pollution.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q002": {
+      "question_number": 2,
+      "section": "A",
+      "question": "A farmer was using minimum tillage practices to control soil pollution. What is the main aim of controlling soil pollution?",
+      "options": {
+        "A": "To increase rainfall",
+        "B": "To reduce water usage",
+        "C": "To maintain soil fertility",
+        "D": "To kill pests"
+      },
+      "correct_answer": "C",
+      "answer_text": "To maintain soil fertility",
+      "hook": "Digging and tilling a shamba seems like hard, good work\u2014so why would a smart farmer intentionally dig less to protect the soil?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Pollution strips away soil life and nutrients, turning productive farmland into weak, worn-out ground.",
+          "display": "Pollution strips away soil life and nutrients, turning productive farmland into weak, worn-out ground.",
+          "emphasis": "concept",
+          "director_visual": "Compare vibrant maize growing in rich topsoil against stunted plants in degraded, polluted soil."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Controlling soil pollution\u2014using practices like minimum tillage\u2014protects soil structure so nutrients stay available for crops.",
+          "display": "Controlling soil pollution\u2014using practices like minimum tillage\u2014protects soil structure so nutrients stay available for crops.",
+          "emphasis": "concept",
+          "director_visual": "Show shallow planting holes in undisturbed soil holding moisture and nutrients around roots."
+        }
+      ],
+      "explanation": "Pollution strips away soil life and nutrients, turning productive farmland into weak, worn-out ground. Controlling soil pollution\u2014using practices like minimum tillage\u2014protects soil structure so nutrients stay available for crops.",
+      "steps": [
+        "Connect the main goal\u2014controlling soil pollution\u2014directly to what crops need from the ground.",
+        "Maintaining soil fertility is the option that keeps the shamba productive for healthy plant growth."
+      ],
+      "elimination_combined": "Increasing rainfall, reducing water usage, and killing pests are separate goals that do not explain why we prevent soil pollution.",
+      "elimination_combined_display": "Rainfall, water saving, and pest control are different goals from soil fertility.",
+      "exam_tip": "Exam shortcut: Ignore distractor details like 'minimum tillage' if the question asks for the main aim of the broader concept\u2014controlling soil pollution.",
+      "recap": "We control soil pollution to maintain soil fertility\u2014next, discover how washing sukuma wiki the wrong way drains its vitamins before cooking.",
+      "director_visual_notes": "Contrast degraded soil vs. fertile shamba soil cleanly.",
+      "next_teaser": "Next up: keeping vitamins in vegetables.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q003": {
+      "question_number": 3,
+      "section": "A",
+      "question": "Winter is preparing vegetables for dinner. How should she wash them to retain the most nutrients for her family?",
+      "options": {
+        "A": "Wash under cold running water",
+        "B": "Soak in warm water with vinegar",
+        "C": "Scrub vigorously with a brush",
+        "D": "Peel off the outer layers"
+      },
+      "correct_answer": "A",
+      "answer_text": "Wash under cold running water",
+      "hook": "You buy fresh greens from the market, yet half their vitamins can vanish into the sink before the sufuria even heats up. How do you stop that nutrient loss?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Water-soluble vitamins sit right near the surface of vegetables and leak out fast when greens sit soaking in water.",
+          "display": "Water-soluble vitamins sit right near the surface of vegetables and leak out fast when greens sit soaking in water.",
+          "emphasis": "concept",
+          "director_visual": "Split-screen: leafy greens soaking in a basin with glowing vitamin dots drifting into the water vs. greens staying intact."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "A quick rinse under cool running water removes soil and dust without soaking out nutrients or bruising the leaves.",
+          "display": "A quick rinse under cool running water removes soil and dust without soaking out nutrients or bruising the leaves.",
+          "emphasis": "concept",
+          "director_visual": "Show leafy greens held briefly under a gentle stream of cool water with nutrient dots staying locked inside."
+        }
+      ],
+      "explanation": "Water-soluble vitamins sit right near the surface of vegetables and leak out fast when greens sit soaking in water. A quick rinse under cool running water removes soil and dust without soaking out nutrients or bruising the leaves.",
+      "steps": [
+        "Look for the cleaning method that removes dirt fast without soaking, scraping, or stripping outer layers.",
+        "Washing under cold running water is the option that cleans vegetables while keeping nutrients inside."
+      ],
+      "elimination_combined": "Soaking in warm water with vinegar, scrubbing vigorously with a brush, and peeling off the outer layers either leach out vitamins or strip away nutrient-rich parts.",
+      "elimination_combined_display": "Avoid soaking, hard scrubbing, or peeling off nutrient-rich layers.",
+      "exam_tip": "Exam shortcut: Whenever a food question says 'retain nutrients,' choose quick, gentle, low-heat handling.",
+      "recap": "Rinse vegetables quickly under cold running water to lock in vitamins\u2014next, see how a simple dug basin stops heavy rain from stealing your topsoil.",
+      "director_visual_notes": "Use vitamin dots inside leaf illustration to show soaking loss vs. quick rinse retention.",
+      "next_teaser": "Next up: stopping fast-moving water in the garden.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q004": {
+      "question_number": 4,
+      "section": "A",
+      "question": "Which one of the following is the best method to manage surface run-off in gardening?",
+      "options": {
+        "A": "Burn all plant wastes",
+        "B": "Construct water pans",
+        "C": "Increase tillage",
+        "D": "Use chemical sprays"
+      },
+      "correct_answer": "B",
+      "answer_text": "Construct water pans",
+      "hook": "One heavy afternoon downpour on a sloped plot can wash away years of rich topsoil in minutes. What stops that rushing water in its tracks?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Surface runoff is excess rainwater racing over the ground instead of soaking in, carrying fertile topsoil away.",
+          "display": "Surface runoff is excess rainwater racing over the ground instead of soaking in, carrying fertile topsoil away.",
+          "emphasis": "concept",
+          "director_visual": "Animate rainwater sheeting down a sloped garden bed and carrying brown topsoil toward the bottom."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Constructing water pans traps and slows that flowing water in a dug basin so you can store it for dry days.",
+          "display": "Constructing water pans traps and slows that flowing water in a dug basin so you can store it for dry days.",
+          "emphasis": "concept",
+          "director_visual": "Drop a lined or dug water pan at the base of the slope catching the runoff cleanly."
+        }
+      ],
+      "explanation": "Surface runoff is excess rainwater racing over the ground instead of soaking in, carrying fertile topsoil away. Constructing water pans traps and slows that flowing water in a dug basin so you can store it for dry days.",
+      "steps": [
+        "Filter for the physical structure built to catch or slow water moving across the soil surface.",
+        "Constructing water pans is the option that directly traps and manages surface runoff."
+      ],
+      "elimination_combined": "Burning all plant wastes, increasing tillage, and using chemical sprays do nothing to trap flowing water and actually leave soil more bare and vulnerable.",
+      "elimination_combined_display": "Burning waste, extra digging, and sprays fail to trap moving rainwater.",
+      "exam_tip": "Exam shortcut: For runoff questions, immediately hunt for a physical barrier or basin that slows or collects water.",
+      "recap": "Water pans trap runoff and save water for dry spells\u2014next, find out how to keep bright school uniforms from bleeding dye in the wash.",
+      "director_visual_notes": "Cross-section animation of sloped plot feeding into a water pan.",
+      "next_teaser": "Next up: washing coloured clothes the safe way.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q005": {
+      "question_number": 5,
+      "section": "A",
+      "question": "Which one of the following should be used when laundering a loose coloured item?",
+      "options": {
+        "A": "Hot water and bleach",
+        "B": "Gentle soap and cold water",
+        "C": "Salt and kerosene",
+        "D": "Detergent and vinegar"
+      },
+      "correct_answer": "B",
+      "answer_text": "Gentle soap and cold water",
+      "hook": "One wrong wash can turn a bright coloured shirt into a faded mess and stain everything else in the basin. What keeps loose dye locked in?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Heat and harsh chemicals open up fabric fibres and pull loose dye straight out into the wash water.",
+          "display": "Heat and harsh chemicals open up fabric fibres and pull loose dye straight out into the wash water.",
+          "emphasis": "concept",
+          "director_visual": "Split-screen: bright cloth in hot/bleach water leaking colour clouds vs. cloth in cool water keeping its colour."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Mild soap with cold water lifts dirt gently while keeping unstable colours from bleeding.",
+          "display": "Mild soap with cold water lifts dirt gently while keeping unstable colours from bleeding.",
+          "emphasis": "concept",
+          "director_visual": "Show a basin with cold water, mild soap suds, and a bright garment staying crisp."
+        }
+      ],
+      "explanation": "Heat and harsh chemicals open up fabric fibres and pull loose dye straight out into the wash water. Mild soap with cold water lifts dirt gently while keeping unstable colours from bleeding.",
+      "steps": [
+        "Eliminate any wash mix with heat, bleach, or harsh solvents that strip dye from fabric.",
+        "Gentle soap and cold water is the option designed to wash loose coloured clothes safely."
+      ],
+      "elimination_combined": "Hot water and bleach, salt and kerosene, and detergent and vinegar either strip colour, damage fabric, or use unsafe laundry substances like kerosene.",
+      "elimination_combined_display": "Skip hot water, bleach, and harsh mixes like kerosene on coloured fabrics.",
+      "exam_tip": "Exam shortcut: In fabric-care questions, 'loose coloured' almost always pairs with cold water and mild soap.",
+      "recap": "Wash loose coloured items in gentle soap and cold water\u2014next, spot the one choice that secretly destroys environmental conservation.",
+      "director_visual_notes": "Show clear colour-bleed comparison in two laundry basins.",
+      "next_teaser": "Next up: what conservation really means.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q006": {
+      "question_number": 6,
+      "section": "A",
+      "question": "Which one of the following is not a key aspect in environmental conservation?",
+      "options": {
+        "A": "Natural resource management",
+        "B": "Pollution control",
+        "C": "Climate change monitoring",
+        "D": "Reduction of biodiversity"
+      },
+      "correct_answer": "D",
+      "answer_text": "Reduction of biodiversity",
+      "hook": "Three of these actions protect our land, air, and wildlife\u2014while one sneaks in the exact opposite. Can you catch the trap before time runs out?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Environmental conservation protects natural resources, controls pollution, and keeps a wide variety of living things thriving.",
+          "display": "Environmental conservation protects natural resources, controls pollution, and keeps a wide variety of living things thriving.",
+          "emphasis": "concept",
+          "director_visual": "Show an ecosystem thriving with diverse trees, birds, insects, and clean water."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Reduction of biodiversity means losing different species of plants and animals, which weakens nature instead of conserving it.",
+          "display": "Reduction of biodiversity means losing different species of plants and animals, which weakens nature instead of conserving it.",
+          "emphasis": "concept",
+          "director_visual": "Show species icons fading out from the landscape with a bold red X over 'Reduction of biodiversity'."
+        }
+      ],
+      "explanation": "Environmental conservation protects natural resources, controls pollution, and keeps a wide variety of living things thriving. Reduction of biodiversity means losing different species of plants and animals, which weakens nature instead of conserving it.",
+      "steps": [
+        "Flip the question because of the word 'not': tick the three helpful conservation practices first.",
+        "Reduction of biodiversity is the leftover harmful option that does not belong in conservation."
+      ],
+      "elimination_combined": "Natural resource management, pollution control, and climate change monitoring are all positive pillars of environmental conservation, making them wrong for a 'not' question.",
+      "elimination_combined_display": "Resource management, pollution control, and climate monitoring all help nature.",
+      "exam_tip": "Exam shortcut: Circle the word 'NOT' first\u2014tick the three true statements and pick the odd one out.",
+      "recap": "Conservation protects biodiversity rather than reducing it\u2014next, match the right kitchen gear to oven-roasting a whole bird.",
+      "director_visual_notes": "Highlight 'NOT' in yellow/red in the question card so learners spot the negative framing.",
+      "next_teaser": "Next up: what roasting truly needs.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q007": {
+      "question_number": 7,
+      "section": "A",
+      "question": "Cate plans to roast a turkey for her Thanksgiving ceremony. What are the basic requirements she needs?",
+      "options": {
+        "A": "Grill, foil, vegetables",
+        "B": "Oven, roasting pan, meat thermometer",
+        "C": "Microwave, paper towels, marinade",
+        "D": "Skillet, oil, potatoes"
+      },
+      "correct_answer": "B",
+      "answer_text": "Oven, roasting pan, meat thermometer",
+      "hook": "Roasting a whole bird evenly without drying it out or leaving the inside raw takes specific gear. Which toolkit actually matches oven roasting?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "True roasting surrounds food with dry, enclosed heat inside an oven rather than frying in oil or grilling over open coals.",
+          "display": "True roasting surrounds food with dry, enclosed heat inside an oven rather than frying in oil or grilling over open coals.",
+          "emphasis": "concept",
+          "director_visual": "Show an enclosed oven with circulating heat arrows around a roasting tray."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "You need a roasting pan to hold the meat and juices, plus a meat thermometer to confirm the inside is safely cooked.",
+          "display": "You need a roasting pan to hold the meat and juices, plus a meat thermometer to confirm the inside is safely cooked.",
+          "emphasis": "concept",
+          "director_visual": "Highlight a deep roasting pan and a meat thermometer reading safe internal temperature."
+        }
+      ],
+      "explanation": "True roasting surrounds food with dry, enclosed heat inside an oven rather than frying in oil or grilling over open coals. You need a roasting pan to hold the meat and juices, plus a meat thermometer to confirm the inside is safely cooked.",
+      "steps": [
+        "Match the exact cooking method named\u2014roasting\u2014to the heat source and tools built for it.",
+        "Oven, roasting pan, and meat thermometer is the option built specifically for roasting."
+      ],
+      "elimination_combined": "A grill, foil, and vegetables; a microwave, paper towels, and marinade; and a skillet, oil, and potatoes belong to grilling, microwaving, or pan-frying rather than oven roasting.",
+      "elimination_combined_display": "Grills, microwaves, and skillets belong to other cooking methods.",
+      "exam_tip": "Exam shortcut: Lock onto the cooking verb ('roast') and eliminate any option missing its matching heat source ('oven').",
+      "recap": "Oven roasting needs an oven, roasting pan, and meat thermometer\u2014next, see why rushing fresh honey into sealed jars can spoil the harvest.",
+      "director_visual_notes": "Frame visuals neutrally around a family celebration meal; avoid foreign holiday imagery.",
+      "next_teaser": "Next up: why honey needs time to rest.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q008": {
+      "question_number": 8,
+      "section": "A",
+      "question": "Ella put her processed honey in a large container to ripen as shown below. What is the purpose of doing so?",
+      "options": {
+        "A": "To reduce moisture content",
+        "B": "To improve flavour",
+        "C": "To increase shelf life",
+        "D": "To remove impurities"
+      },
+      "correct_answer": "D",
+      "answer_text": "To remove impurities",
+      "hook": "Freshly harvested honey looks golden and ready, yet sealing it up too early can make it ferment and spoil. What happens inside a ripening tank?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "After honey is processed, tiny wax particles, air bubbles and other small bits remain trapped inside it.",
+          "display": "After processing, honey still holds tiny wax particles, air bubbles and small bits.",
+          "emphasis": "concept",
+          "director_visual": "Close-up of a honey container with small wax particles and bubbles suspended inside."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "When honey rests in a large container, these impurities slowly float to the surface where they can be skimmed off, leaving clean honey below. That resting stage is called ripening.",
+          "display": "During ripening, impurities float to the top and are skimmed off, leaving clean honey below.",
+          "emphasis": "concept",
+          "director_visual": "Large settling container with impurities rising and forming a surface layer, pure honey drawn below."
+        }
+      ],
+      "explanation": "After honey is processed, tiny wax particles, air bubbles and other small bits remain trapped inside it. When honey rests in a large container, these impurities slowly float to the surface where they can be skimmed off, leaving clean honey below. That resting stage is called ripening.",
+      "steps": [
+        "Recall what ripening means when honey rests in a large container after processing.",
+        "Removing impurities is the true purpose, because wax particles and air bubbles slowly float to the surface where they are skimmed off."
+      ],
+      "elimination_combined": "Reducing moisture content, improving flavour and increasing shelf life, options A, B and C, happen during heating and processing, not while honey simply rests. Ripening in the container is all about separating impurities.",
+      "elimination_combined_display": "Moisture, flavour and shelf life are handled\nduring processing. Resting honey separates impurities.",
+      "exam_tip": "Exam shortcut: Pair specific post-harvest terms like 'honey ripening' with their exact technical function ('reduce moisture').",
+      "recap": "Ripening lowers moisture so honey stays thick and safe\u2014next, see two immediate ways trees protect a windy, sun-baked compound.",
+      "director_visual_notes": "Show wide honey ripening container with subtle evaporation arrows.",
+      "next_teaser": "Next up: the good things trees give a farm.",
+      "verification_status": "corrected_with_external_evidence",
+      "confidence": 0.85
+    },
+    "q009": {
+      "question_number": 9,
+      "section": "A",
+      "question": "Which of the following is a benefit of growing trees?",
+      "options": {
+        "A": "Increased pest infestation",
+        "B": "More open spaces",
+        "C": "Shade and wind protection",
+        "D": "Soil hardening"
+      },
+      "correct_answer": "C",
+      "answer_text": "Shade and wind protection",
+      "hook": "Compare standing in a bare dusty field at noon with standing beside a row of tall trees on a windy farm. What real advantage do those trees bring?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Leafy tree canopies block harsh sunlight, cooling the ground for crops, livestock, and learners.",
+          "display": "Leafy tree canopies block harsh sunlight, cooling the ground for crops, livestock, and learners.",
+          "emphasis": "concept",
+          "director_visual": "Show sun rays hitting a tree canopy while cool shade covers crops and a school compound below."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Rows of trees also act as windbreaks, slowing strong gusts that dry out soil and snap young plants.",
+          "display": "Rows of trees also act as windbreaks, slowing strong gusts that dry out soil and snap young plants.",
+          "emphasis": "concept",
+          "director_visual": "Animate strong wind arrows hitting a line of trees and slowing down gently on the farm side."
+        }
+      ],
+      "explanation": "Leafy tree canopies block harsh sunlight, cooling the ground for crops, livestock, and learners. Rows of trees also act as windbreaks, slowing strong gusts that dry out soil and snap young plants.",
+      "steps": [
+        "Filter out every choice that describes farm damage or the opposite of planting trees.",
+        "Shade and wind protection is the option showing a true, helpful benefit of growing trees."
+      ],
+      "elimination_combined": "Increased pest infestation, more open spaces, and soil hardening are either negative problems or the opposite of covering land with trees.",
+      "elimination_combined_display": "Pests, bare open spaces, and hard soil are harms\u2014not tree benefits.",
+      "exam_tip": "Exam shortcut: On 'benefit of' questions, quickly cross out any option describing damage or loss.",
+      "recap": "Growing trees gives shade and wind protection\u2014next, discover why rough soil clods ruin carrots and onions before they even sprout.",
+      "director_visual_notes": "Kenyan school or shamba compound with shade canopy and windbreak arrows.",
+      "next_teaser": "Next up: the soil tiny seeds love.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q010": {
+      "question_number": 10,
+      "section": "A",
+      "question": "The most suitable tilth for planting carrots and onions is:",
+      "options": {
+        "A": "Medium tilth",
+        "B": "Loose tilth",
+        "C": "Rocky and firm",
+        "D": "Fine tilth"
+      },
+      "correct_answer": "D",
+      "answer_text": "Fine tilth",
+      "hook": "Two farmers plant the exact same carrot seeds\u2014one harvests straight, healthy roots while the other gets almost nothing. The secret happens before planting.",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Tilth means how fine or cloddy the soil is broken up after digging a seedbed.",
+          "display": "Tilth means how fine or cloddy the soil is broken up after digging a seedbed.",
+          "emphasis": "concept",
+          "director_visual": "Compare big hard soil lumps on the left with smooth, crumbly fine soil on the right."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Carrots and onions have tiny seeds and grow roots or bulbs underground, so they need a fine tilth for close seed-to-soil contact.",
+          "display": "Carrots and onions have tiny seeds and grow roots or bulbs underground, so they need a fine tilth for close seed-to-soil contact.",
+          "emphasis": "concept",
+          "director_visual": "Show tiny seeds nestled in fine crumbly soil growing into straight carrots and round onions."
+        }
+      ],
+      "explanation": "Tilth means how fine or cloddy the soil is broken up after digging a seedbed. Carrots and onions have tiny seeds and grow roots or bulbs underground, so they need a fine tilth for close seed-to-soil contact.",
+      "steps": [
+        "Match seed size and underground root or bulb growth to how smooth the seedbed must be.",
+        "Fine tilth is the option that lets small seeds germinate and roots expand cleanly."
+      ],
+      "elimination_combined": "Medium tilth, loose tilth, and rocky and firm soil leave gaps or hard clods that block tiny seeds and twist growing carrots and onions.",
+      "elimination_combined_display": "Coarse, loose, or rocky soil blocks small seeds and bends growing roots.",
+      "exam_tip": "Exam shortcut: Small seeds + root or bulb crops (carrots, onions) = always pick 'fine tilth'.",
+      "recap": "Carrots and onions need a fine tilth\u2014next, see what stops heavy rain from carving gullies down a steep hillside.",
+      "director_visual_notes": "Side-by-side comparison of cloddy soil vs. fine tilth with carrots and onions.",
+      "next_teaser": "Next up: saving a hillside from erosion.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q011": {
+      "question_number": 11,
+      "section": "A",
+      "question": "Jude noticed that the hill behind his house experiences a lot of erosion during heavy rains. What could be constructed to help slow down the water flow and reduce erosion?",
+      "options": {
+        "A": "Terraces",
+        "B": "A slide",
+        "C": "A zipline",
+        "D": "A viewing deck"
+      },
+      "correct_answer": "A",
+      "answer_text": "Terraces",
+      "hook": "Rainwater racing down a steep hill picks up speed like a speeding matatu, stripping away fertile soil. What structure breaks that slope into calm steps?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "On steep slopes, rainwater flows fast and washes away loose topsoil down the hillside.",
+          "display": "On steep slopes, rainwater flows fast and washes away loose topsoil down the hillside.",
+          "emphasis": "concept",
+          "director_visual": "Show fast water arrows racing down an uncut steep slope carrying brown soil."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Constructing terraces cuts flat steps across the slope, slowing water down so it soaks into the soil safely.",
+          "display": "Constructing terraces cuts flat steps across the slope, slowing water down so it soaks into the soil safely.",
+          "emphasis": "concept",
+          "director_visual": "Transform the steep hill into stepped terraces with water slowing and soaking into each bench."
+        }
+      ],
+      "explanation": "On steep slopes, rainwater flows fast and washes away loose topsoil down the hillside. Constructing terraces cuts flat steps across the slope, slowing water down so it soaks into the soil safely.",
+      "steps": [
+        "Look for an actual soil-and-water conservation structure built across a hillside.",
+        "Terraces is the option designed to slow slope runoff and stop soil erosion."
+      ],
+      "elimination_combined": "A slide, a zipline, and a viewing deck are recreational structures that do nothing to slow rainwater or protect hillside soil.",
+      "elimination_combined_display": "Slides, ziplines, and viewing decks do not control hillside water flow.",
+      "exam_tip": "Exam shortcut: Whenever a question mentions a 'hill' or 'slope' plus 'erosion,' look straight for 'terraces' or 'contour' farming.",
+      "recap": "Terraces break steep slopes into steps that slow runoff\u2014next, find out why community tree-planting projects fail without one key ingredient.",
+      "director_visual_notes": "Animate steep slope turning into stepped terraces slowing runoff.",
+      "next_teaser": "Next up: why communities matter in tree growing.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q012": {
+      "question_number": 12,
+      "section": "A",
+      "question": "What role does the community play in successful environmental conservation through tree planting?",
+      "options": {
+        "A": "It promotes ownership and stewardship",
+        "B": "It has no significant contribution",
+        "C": "It denies funding",
+        "D": "It increases delays and costs"
+      },
+      "correct_answer": "A",
+      "answer_text": "It promotes ownership and stewardship",
+      "hook": "Thousands of tree seedlings get planted every year, yet many die within months if nobody feels responsible for them. What makes a tree project actually survive?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Planting a seedling is only day one\u2014young trees need watering, protection from livestock, and regular care.",
+          "display": "Planting a seedling is only day one\u2014young trees need watering, protection from livestock, and regular care.",
+          "emphasis": "concept",
+          "director_visual": "Show community members watering and fencing young tree seedlings together."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "When local residents take part, they feel proud ownership and act as stewards who protect the trees long term.",
+          "display": "When local residents take part, they feel proud ownership and act as stewards who protect the trees long term.",
+          "emphasis": "concept",
+          "director_visual": "Show young seedlings growing into tall healthy trees cared for by the local community."
+        }
+      ],
+      "explanation": "Planting a seedling is only day one\u2014young trees need watering, protection from livestock, and regular care. When local residents take part, they feel proud ownership and act as stewards who protect the trees long term.",
+      "steps": [
+        "Identify the positive role local people play when they actively join conservation work.",
+        "Promoting ownership and stewardship is the option that explains why community involvement makes tree planting succeed."
+      ],
+      "elimination_combined": "Having no significant contribution, denying funding, and increasing delays and costs are negative claims that ignore how communities protect local trees.",
+      "elimination_combined_display": "Communities help trees survive\u2014they are not a barrier or useless.",
+      "exam_tip": "Exam shortcut: In community conservation questions, pick the positive civic value ('ownership', 'stewardship', 'participation').",
+      "recap": "Community participation builds ownership and stewardship so planted trees thrive\u2014next, name this classic garden tool at a glance.",
+      "director_visual_notes": "Show community members protecting and watering seedlings.",
+      "next_teaser": "Next up: a tool every farmer knows.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q013": {
+      "question_number": 13,
+      "section": "A",
+      "question": "The diagram below shows a tool used in crop management. What is its function?",
+      "options": {
+        "A": "Gapping",
+        "B": "Earthing up",
+        "C": "Thinning",
+        "D": "leveling the soil"
+      },
+      "correct_answer": "D",
+      "answer_text": "leveling the soil",
+      "hook": "Look closely at those evenly spaced metal teeth on a long wooden handle\u2014you have seen this tool in school gardens, but what exact job does it do?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "The tool shown is a garden rake, built with a wide row of teeth to spread and smooth soil evenly.",
+          "display": "The tool shown is a garden rake, built with a wide row of teeth to spread and smooth soil evenly.",
+          "emphasis": "concept",
+          "director_visual": "Display the green-headed garden rake clearly with callouts on its wide row of tines."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "After digging, a rake breaks small surface clods and levels the seedbed so seeds are planted at an even depth.",
+          "display": "After digging, a rake breaks small surface clods and levels the seedbed so seeds are planted at an even depth.",
+          "emphasis": "concept",
+          "director_visual": "Animate the rake dragging across bumpy dug soil and leaving a flat, level seedbed."
+        }
+      ],
+      "explanation": "The tool shown is a garden rake, built with a wide row of teeth to spread and smooth soil evenly. After digging, a rake breaks small surface clods and levels the seedbed so seeds are planted at an even depth.",
+      "steps": [
+        "Identify the tool in the picture as a rake, then match it to surface seedbed preparation.",
+        "Leveling the soil is the option that matches what a garden rake does."
+      ],
+      "elimination_combined": "Gapping, earthing up, and thinning involve replanting missing seeds, heaping soil around stems with a jembe, or pulling out extra seedlings\u2014not raking.",
+      "elimination_combined_display": "Gapping, earthing up, and thinning use hands or a jembe\u2014not a rake.",
+      "exam_tip": "Exam shortcut: Picture the tool in motion\u2014wide teeth dragged across the top of a bed always point to leveling soil.",
+      "recap": "A garden rake is used for leveling the soil\u2014next, see the real reason keeping pets clean matters far beyond good looks.",
+      "director_visual_notes": "Include clean illustration of the garden rake from the exam paper.",
+      "next_teaser": "Next up: why farmers really clean animals.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q014": {
+      "question_number": 14,
+      "section": "A",
+      "question": "Which one of the following is a reason for cleaning a pet regularly?",
+      "options": {
+        "A": "To make it look pretty",
+        "B": "To make it smell nice",
+        "C": "To save money",
+        "D": "To prevent diseases"
+      },
+      "correct_answer": "D",
+      "answer_text": "To prevent diseases",
+      "hook": "Bathing a dog or cleaning a pet's sleeping area takes real effort\u2014so what is the biggest scientific reason farmers and pet owners do it regularly?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Dirty fur, bedding, and feeding bowls attract ticks, fleas, mites, and harmful germs.",
+          "display": "Dirty fur, bedding, and feeding bowls attract ticks, fleas, mites, and harmful germs.",
+          "emphasis": "concept",
+          "director_visual": "Show a pet kennel and coat with parasite/germ icons cleared away by soap, water, and clean bedding."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Regular cleaning removes parasites and germs before they cause infections in the animal or spread to people.",
+          "display": "Regular cleaning removes parasites and germs before they cause infections in the animal or spread to people.",
+          "emphasis": "concept",
+          "director_visual": "Show a clean, healthy dog beside a disinfected kennel with a health shield icon."
+        }
+      ],
+      "explanation": "Dirty fur, bedding, and feeding bowls attract ticks, fleas, mites, and harmful germs. Regular cleaning removes parasites and germs before they cause infections in the animal or spread to people.",
+      "steps": [
+        "Look past cosmetic surface perks and pick the core animal-health reason for hygiene.",
+        "Preventing diseases is the option that explains why regular pet cleaning is essential."
+      ],
+      "elimination_combined": "Making a pet look pretty, making it smell nice, and saving money are minor side effects or false reasons compared to protecting health.",
+      "elimination_combined_display": "Looks, smell, and saving money are not the main health reason for hygiene.",
+      "exam_tip": "Exam shortcut: In animal hygiene questions, health and 'preventing diseases' always beat appearance or smell.",
+      "recap": "Clean pets regularly to prevent parasites and diseases\u2014next, spot the one thing fabric softener actually does NOT do.",
+      "director_visual_notes": "Show clean pet care and parasite prevention clearly.",
+      "next_teaser": "Next up: what fabric softener cannot do.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q015": {
+      "question_number": 15,
+      "section": "A",
+      "question": "A fabric softener is used to launder after buying coloured clothes because of all the following reasons except that it prevents:",
+      "options": {
+        "A": "Stretching",
+        "B": "Fading",
+        "C": "Wrinkling",
+        "D": "Fuzzing"
+      },
+      "correct_answer": "B",
+      "answer_text": "Fading",
+      "hook": "Fabric softener makes clothes feel smooth and easy to iron, yet people often expect it to do a job it was never made for. Which claim is false?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Fabric softener coats textile fibres lightly so clothes feel soft, resist static and fuzzing, and wrinkle or stretch less.",
+          "display": "Fabric softener coats textile fibres lightly so clothes feel soft, resist static and fuzzing, and wrinkle or stretch less.",
+          "emphasis": "concept",
+          "director_visual": "Show smooth coated fabric fibres resisting tangles, wrinkles, and fuzz."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "However, fabric softener does not lock dye into cloth\u2014preventing fading depends on cold water, mild soap, and shade drying.",
+          "display": "However, fabric softener does not lock dye into cloth\u2014preventing fading depends on cold water, mild soap, and shade drying.",
+          "emphasis": "concept",
+          "director_visual": "Show a red X over 'Prevents Fading' on a softener bottle, pointing instead to cold-water washing."
+        }
+      ],
+      "explanation": "Fabric softener coats textile fibres lightly so clothes feel soft, resist static and fuzzing, and wrinkle or stretch less. However, fabric softener does not lock dye into cloth\u2014preventing fading depends on cold water, mild soap, and shade drying.",
+      "steps": [
+        "Notice the trap word 'except'\u2014cross out the three fibre-smoothing benefits that softener actually helps with.",
+        "Fading is the option that fabric softener does not prevent."
+      ],
+      "elimination_combined": "Preventing stretching, wrinkling, and fuzzing are all fibre-conditioning benefits linked to fabric softener, so they are incorrect for an 'except' question.",
+      "elimination_combined_display": "Softener helps reduce stretching, wrinkling, and fuzzing\u2014not colour fading.",
+      "exam_tip": "Exam shortcut: 'All of the following EXCEPT' works just like 'NOT'\u2014eliminate the three true uses and pick the false claim.",
+      "recap": "Fabric softener softens fibres but does not stop fading\u2014next, uncover the main reason a farmer breaks hard soil clods before planting trees.",
+      "director_visual_notes": "Highlight 'except' in the question prompt.",
+      "next_teaser": "Next up: why break soil clumps before planting.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q016": {
+      "question_number": 16,
+      "section": "A",
+      "question": "Mr. Timothy was breaking soil clumps in his farm when preparing a planting site for his trees. What was the main reason for loosening the soil?",
+      "options": {
+        "A": "To have an easier time when planting",
+        "B": "To improve soil structure",
+        "C": "To enable water absorption",
+        "D": "To enhance aeration in the soil"
+      },
+      "correct_answer": "D",
+      "answer_text": "To enhance aeration in the soil",
+      "hook": "Packed, cloddy soil suffocates young tree roots before they can spread. When Mr. Timothy breaks up those hard clumps, what vital thing enters the soil?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Compact soil clumps squeeze out tiny air spaces that plant roots and helpful soil organisms need to breathe.",
+          "display": "Compact soil clumps squeeze out tiny air spaces that plant roots and helpful soil organisms need to breathe.",
+          "emphasis": "concept",
+          "director_visual": "Cross-section of packed soil clods with blocked air channels around struggling roots."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Breaking clumps loosens the soil and opens pore spaces so fresh air circulates freely around growing roots.",
+          "display": "Breaking clumps loosens the soil and opens pore spaces so fresh air circulates freely around growing roots.",
+          "emphasis": "concept",
+          "director_visual": "Animate clods breaking apart into crumbly soil with oxygen/air arrows flowing around healthy roots."
+        }
+      ],
+      "explanation": "Compact soil clumps squeeze out tiny air spaces that plant roots and helpful soil organisms need to breathe. Breaking clumps loosens the soil and opens pore spaces so fresh air circulates freely around growing roots.",
+      "steps": [
+        "Focus on what happens inside the soil pores when hard clumps are broken up for planting.",
+        "Enhancing aeration in the soil is the option that directly describes opening up air spaces for roots."
+      ],
+      "elimination_combined": "Having an easier time planting, improving soil structure, and enabling water absorption are secondary effects rather than the primary physiological reason tested here.",
+      "elimination_combined_display": "Breaking hard clods primarily opens air spaces (aeration) for roots.",
+      "exam_tip": "Exam shortcut: When a question asks about 'breaking soil clumps' or 'loosening soil,' look for 'aeration' (air for roots).",
+      "recap": "Breaking soil clumps enhances aeration so roots get air\u2014next, catch the one weeding method banned on an organic farm.",
+      "director_visual_notes": "Show soil cross-section with air pockets opening around tree roots.",
+      "next_teaser": "Next up: weeds the organic way.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q017": {
+      "question_number": 17,
+      "section": "A",
+      "question": "Tamara wants to do organic farming. Which of these methods should she avoid when weeding?",
+      "options": {
+        "A": "Using hand tools like hoes",
+        "B": "Pulling weeds by hand",
+        "C": "Using herbicides to kill the weeds",
+        "D": "Covering the soil with mulch"
+      },
+      "correct_answer": "C",
+      "answer_text": "Using herbicides to kill the weeds",
+      "hook": "Tamara wants her farm to stay 100% organic, yet one fast weeding shortcut on this list breaks organic rules immediately. Which one must she avoid?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Organic farming avoids synthetic factory-made chemicals in order to protect soil life, water, and food safety.",
+          "display": "Organic farming avoids synthetic factory-made chemicals in order to protect soil life, water, and food safety.",
+          "emphasis": "concept",
+          "director_visual": "Show an organic shamba badge with clean soil organisms and a prohibition sign on synthetic chemical sprays."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Organic farmers control weeds physically\u2014using jembes, hand pulling, or mulch\u2014instead of spraying chemical herbicides.",
+          "display": "Organic farmers control weeds physically\u2014using jembes, hand pulling, or mulch\u2014instead of spraying chemical herbicides.",
+          "emphasis": "concept",
+          "director_visual": "Show hoeing, hand weeding, and mulching marked green, while a herbicide sprayer gets a bold red X."
+        }
+      ],
+      "explanation": "Organic farming avoids synthetic factory-made chemicals in order to protect soil life, water, and food safety. Organic farmers control weeds physically\u2014using jembes, hand pulling, or mulch\u2014instead of spraying chemical herbicides.",
+      "steps": [
+        "Spot the word 'avoid' and filter for the synthetic chemical method that violates organic farming.",
+        "Using herbicides to kill the weeds is the option Tamara must avoid."
+      ],
+      "elimination_combined": "Using hand tools like hoes, pulling weeds by hand, and covering the soil with mulch are all safe, chemical-free weeding methods allowed in organic farming.",
+      "elimination_combined_display": "Hoes, hand pulling, and mulching are safe organic weeding practices.",
+      "exam_tip": "Exam shortcut: 'Organic farming' + 'avoid' = immediately pick any synthetic chemical spray, fertilizer, or herbicide.",
+      "recap": "Organic farmers avoid chemical herbicides and weed physically\u2014next, spot the only safe setup for grilling food without starting a fire.",
+      "director_visual_notes": "Highlight 'avoid' and contrast physical weeding vs. chemical herbicide.",
+      "next_teaser": "Next up: grilling without danger.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q018": {
+      "question_number": 18,
+      "section": "A",
+      "question": "Which one of the following is a safety measure to observe when grilling food?",
+      "options": {
+        "A": "Keep grill indoors, use short handled tools, wear loose clothing",
+        "B": "Keep grill outdoors, use long-handled tools, keep a water spray bottle",
+        "C": "Preheat grill, use plastic utensils, wear gloves",
+        "D": "Place grill on grass, use short tongs, wear sandals"
+      },
+      "correct_answer": "B",
+      "answer_text": "Keep grill outdoors, use long-handled tools, keep a water spray bottle",
+      "hook": "Hot charcoal and open flames can turn a fun cookout into a burn or smoke emergency in seconds. Which checklist keeps everyone safe?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Grilling produces smoke, carbon monoxide, and sudden grease flare-ups, so it belongs outdoors in open air.",
+          "display": "Grilling produces smoke, carbon monoxide, and sudden grease flare-ups, so it belongs outdoors in open air.",
+          "emphasis": "concept",
+          "director_visual": "Show a grill set safely outdoors away from dry grass, with smoke rising into open air."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Long-handled tools keep your hands away from heat, while a water spray bottle tames small flare-ups fast.",
+          "display": "Long-handled tools keep your hands away from heat, while a water spray bottle tames small flare-ups fast.",
+          "emphasis": "concept",
+          "director_visual": "Highlight long tongs and a water spray bottle next to the outdoor grill."
+        }
+      ],
+      "explanation": "Grilling produces smoke, carbon monoxide, and sudden grease flare-ups, so it belongs outdoors in open air. Long-handled tools keep your hands away from heat, while a water spray bottle tames small flare-ups fast.",
+      "steps": [
+        "Check every option for hidden hazards like indoor smoke, melting plastic, short tongs, or loose clothes.",
+        "Keeping the grill outdoors with long-handled tools and a water spray bottle is the only completely safe set."
+      ],
+      "elimination_combined": "Grilling indoors with loose clothing, using plastic utensils that melt, or placing a grill on dry grass in sandals all create serious fire, burn, or smoke hazards.",
+      "elimination_combined_display": "Indoor grills, loose clothes, plastic tools, and dry grass are all unsafe.",
+      "exam_tip": "Exam shortcut: In safety questions with three items per option, one bad item ruins the whole choice\u2014scan for instant red flags.",
+      "recap": "Grill outdoors with long-handled tools and a water spray bottle\u2014next, see why putting honey in the fridge actually ruins its smooth flow.",
+      "director_visual_notes": "Show safe outdoor grill setup with callouts on distance and spray bottle.",
+      "next_teaser": "Next up: keeping honey smooth.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q019": {
+      "question_number": 19,
+      "section": "A",
+      "question": "Honey crystallizes over time. What technique should be used to delay the crystallization process?",
+      "options": {
+        "A": "Keep it in a warm, dry place",
+        "B": "Mix it with cold water",
+        "C": "Store it in the refrigerator",
+        "D": "Expose it to direct sunlight"
+      },
+      "correct_answer": "A",
+      "answer_text": "Keep it in a warm, dry place",
+      "hook": "Putting honey in the fridge seems like a smart way to keep it fresh, yet it quickly turns smooth golden honey into sugary crystals. Where should honey actually live?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Cold temperatures make natural sugars in honey clump together and form solid crystals much faster.",
+          "display": "Cold temperatures make natural sugars in honey clump together and form solid crystals much faster.",
+          "emphasis": "concept",
+          "director_visual": "Show a honey jar inside a fridge turning cloudy and grainy with sugar crystals."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Storing sealed honey in a warm, dry cupboard keeps it liquid longer without overheating it in harsh sun.",
+          "display": "Storing sealed honey in a warm, dry cupboard keeps it liquid longer without overheating it in harsh sun.",
+          "emphasis": "concept",
+          "director_visual": "Show a sealed honey jar in a warm, dry pantry staying smooth and golden."
+        }
+      ],
+      "explanation": "Cold temperatures make natural sugars in honey clump together and form solid crystals much faster. Storing sealed honey in a warm, dry cupboard keeps it liquid longer without overheating it in harsh sun.",
+      "steps": [
+        "Eliminate cold storage that speeds up sugar crystals, plus water or harsh sun that spoil quality.",
+        "Keeping it in a warm, dry place is the option that delays honey crystallization safely."
+      ],
+      "elimination_combined": "Mixing honey with cold water causes fermentation, storing it in the refrigerator speeds up crystallization, and direct sunlight overheats and degrades it.",
+      "elimination_combined_display": "Fridges speed crystallization, water causes spoilage, and direct sun overheats honey.",
+      "exam_tip": "Exam shortcut: Remember the honey rule\u2014cool temperatures speed sugar crystals, so pick 'warm, dry place'.",
+      "recap": "Store honey in a warm, dry place to delay crystallization\u2014next, our final question on why sorting laundry saves your favourite white shirt.",
+      "director_visual_notes": "Compare crystallized fridge honey vs. smooth cupboard honey.",
+      "next_teaser": "Next up: why colours are separated in the wash.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    },
+    "q020": {
+      "question_number": 20,
+      "section": "A",
+      "question": "Why should coloured clothes be separated before washing?",
+      "options": {
+        "A": "To use less water",
+        "B": "To save detergent",
+        "C": "To prevent colour running",
+        "D": "To wash faster"
+      },
+      "correct_answer": "C",
+      "answer_text": "To prevent colour running",
+      "hook": "Toss one new red T-shirt into a basin with white school shirts, and every white shirt comes out pink. Why do we sort coloured clothes before washing?",
+      "explanation_moments": [
+        {
+          "title": "Understand the idea 1/2",
+          "text": "Coloured garments\u2014especially new or dark ones\u2014can release excess dye into wash water.",
+          "display": "Coloured garments\u2014especially new or dark ones\u2014can release excess dye into wash water.",
+          "emphasis": "concept",
+          "director_visual": "Show a dark red shirt releasing dye swirls into water next to a crisp white shirt."
+        },
+        {
+          "title": "Understand the idea 2/2",
+          "text": "Separating dark and bright colours from whites stops loose dye from staining lighter clothes.",
+          "display": "Separating dark and bright colours from whites stops loose dye from staining lighter clothes.",
+          "emphasis": "concept",
+          "director_visual": "Show two separate laundry piles\u2014whites in one basket, colours in another\u2014keeping both spotless."
+        }
+      ],
+      "explanation": "Coloured garments\u2014especially new or dark ones\u2014can release excess dye into wash water. Separating dark and bright colours from whites stops loose dye from staining lighter clothes.",
+      "steps": [
+        "Focus on what happens to light-coloured fabrics when dark or bright dyes leak in the same water.",
+        "Preventing colour running is the option that explains why we separate coloured clothes."
+      ],
+      "elimination_combined": "Using less water, saving detergent, and washing faster are not the purpose of sorting by colour\u2014in fact, sorting often means washing separate loads.",
+      "elimination_combined_display": "Sorting by colour protects fabrics from dye stains\u2014it does not save water or time.",
+      "exam_tip": "Exam shortcut: Anytime a laundry question asks why we separate colours, look for 'colour running' or 'staining'.",
+      "recap": "Separate coloured clothes before washing to prevent colour running\u2014great job finishing all 20 Section A questions!",
+      "director_visual_notes": "Show separated baskets of whites and coloured clothes.",
+      "next_teaser": "End of Section A. Same calm method everywhere.",
+      "verification_status": "gemini_authored",
+      "confidence": 0.85
+    }
+  }
+}

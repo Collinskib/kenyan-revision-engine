@@ -1,0 +1,353 @@
+"""Export encrypted production bundles for GitHub Actions remote rendering.
+
+The bundle contains only production inputs (script, local diagrams, metadata, SFX and
+thumbnail). It is symmetrically encrypted before being uploaded as a temporary release
+asset because the repository is public. Rendered videos are never uploaded back to
+GitHub; the workflow uploads them directly to YouTube and then deletes the input
+bundle asset. Result bundles contain only small JSON/text production records.
+"""
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+KEY_FILE = Path.home() / ".config" / "revision-youtube-ai" / "bundle-key"
+WORKFLOW = "remote-production.yml"
+
+
+def run(cmd, **kwargs):
+    return subprocess.run(cmd, check=True, text=True, capture_output=True, **kwargs)
+
+
+def bundle_key(create=True):
+    if KEY_FILE.exists():
+        return KEY_FILE
+    if not create:
+        raise RuntimeError(f"bundle key not found: {KEY_FILE}")
+    import secrets
+    KEY_FILE.parent.mkdir(parents=True, exist_ok=True)
+    KEY_FILE.write_text(secrets.token_urlsafe(48))
+    KEY_FILE.chmod(0o600)
+    return KEY_FILE
+
+
+def copy_rel(rel, staging: Path, required=False):
+    if not rel:
+        return False
+    rel = str(rel)
+    path = Path(rel)
+    if path.is_absolute() or ".." in path.parts:
+        raise RuntimeError(f"unsafe bundle path: {rel}")
+    src = ROOT / path
+    if not src.exists():
+        if required:
+            raise RuntimeError(f"required bundle input missing: {rel}")
+        return False
+    dst = staging / path
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst)
+    return True
+
+
+def validate_upload_metadata(meta):
+    missing = [key for key in ["title", "description", "tags", "privacy", "thumbnail_path"] if not meta.get(key)]
+    if missing:
+        raise RuntimeError(f"upload-metadata.json missing required field(s): {', '.join(missing)}")
+    if meta["privacy"] not in {"private", "unlisted", "public"}:
+        raise RuntimeError(f"invalid privacy value: {meta['privacy']}")
+    if not isinstance(meta["tags"], list):
+        raise RuntimeError("upload-metadata tags must be a list")
+
+
+def collect_inputs(workdir: Path, staging: Path):
+    script_path = workdir / "scenes-script.json"
+    meta_path = workdir / "upload-metadata.json"
+    if not script_path.exists():
+        raise RuntimeError(f"missing {script_path}")
+    if not meta_path.exists():
+        raise RuntimeError(f"missing {meta_path}; create title/description/tags metadata first")
+    script = json.loads(script_path.read_text())
+    copied = set()
+
+    def add(rel, required=False):
+        if copy_rel(rel, staging, required):
+            copied.add(str(rel))
+
+    add(script_path.relative_to(ROOT), required=True)
+    add(meta_path.relative_to(ROOT), required=True)
+    for optional in ["upload-description.txt", "chapters.txt", "pixabay-review-notes.json"]:
+        add((workdir / optional).relative_to(ROOT))
+
+    media = workdir / "media"
+    if media.exists():
+        for item in media.rglob("*"):
+            if item.is_file():
+                add(item.relative_to(ROOT))
+
+    # Narration audio is small compared with video clips. Carrying the hash-validated
+    # TTS cache forward avoids re-synthesizing the same approved voiceover inside the
+    # runner; rendered clips/frames are deliberately never bundled.
+    audio = workdir / "audio"
+    if audio.exists():
+        for item in audio.rglob("*"):
+            if item.is_file() and item.suffix in {".mp3", ".hash"}:
+                add(item.relative_to(ROOT))
+
+    for beat in script.get("beats", []):
+        visual = beat.get("visual") or {}
+        overlay = beat.get("overlay") or {}
+        if visual.get("kind") == "image":
+            add(visual.get("path"), required=True)
+        elif visual.get("kind") in {"pixabay", "pixabay_video"}:
+            query = visual.get("query", "")
+            hit_index = visual.get("hit_index", 0)
+            prefix = "video:" if visual.get("kind") == "pixabay_video" else ""
+            digest = hashlib.sha1(f"{prefix}{query}|hit{hit_index}".encode()).hexdigest()[:12]
+            suffixes = [".mp4", ".jpg"] if visual.get("kind") == "pixabay_video" else [".jpg"]
+            for suffix in suffixes:
+                cached = workdir / "pixabay_cache" / f"{digest}{suffix}"
+                if cached.exists():
+                    add(cached.relative_to(ROOT))
+        image = overlay.get("image")
+        if image:
+            add(image, required=True)
+        for key in ["sfx", "mix_sfx"]:
+            if beat.get(key):
+                add(beat[key], required=True)
+        if overlay.get("mix_sfx"):
+            add(overlay["mix_sfx"], required=True)
+
+    meta = json.loads(meta_path.read_text())
+    validate_upload_metadata(meta)
+    if meta.get("thumbnail_path"):
+        add(meta["thumbnail_path"], required=True)
+    return script, meta, sorted(copied)
+
+
+def scan_staging_for_credentials(staging: Path):
+    denied = [b"ya29.", b"\"refresh_token\"", b"\"client_secret\"", b"oauth2.googleapis.com/token"]
+    for item in staging.rglob("*"):
+        if not item.is_file() or item.stat().st_size > 2_000_000:
+            continue
+        data = item.read_bytes()
+        for marker in denied:
+            if marker in data:
+                raise RuntimeError(f"possible credential material in bundle input: {item.relative_to(staging)}")
+
+
+def make_tar_gz(staging: Path, output: Path):
+    with tarfile.open(output, "w:gz", compresslevel=6) as tar:
+        for item in sorted(staging.rglob("*")):
+            if item.is_file():
+                tar.add(item, arcname=item.relative_to(staging))
+
+
+def safe_extract_tar_gz(archive: Path, destination: Path):
+    destination = destination.resolve()
+    with tarfile.open(archive, "r:gz") as tar:
+        for member in tar.getmembers():
+            name = Path(member.name)
+            if name.is_absolute() or ".." in name.parts or member.issym() or member.islnk():
+                raise RuntimeError(f"unsafe result archive member: {member.name}")
+            target = (destination / name).resolve()
+            if destination not in target.parents and target != destination:
+                raise RuntimeError(f"result archive member escapes destination: {member.name}")
+        tar.extractall(destination)
+
+
+def gpg_encrypt(input_path: Path, output_path: Path):
+    run([
+        "gpg", "--batch", "--yes", "--cipher-algo", "AES256", "--compress-algo", "none",
+        "--passphrase-file", str(bundle_key()), "--output", str(output_path),
+        "--symmetric", str(input_path),
+    ])
+
+
+def gpg_decrypt(input_path: Path, output_path: Path):
+    run([
+        "gpg", "--batch", "--yes", "--passphrase-file", str(bundle_key()),
+        "--output", str(output_path), "--decrypt", str(input_path),
+    ])
+
+
+def release_exists(tag):
+    return subprocess.run(["gh", "release", "view", tag], text=True, capture_output=True).returncode == 0
+
+
+def export_bundle(args):
+    workdir = (ROOT / args.workdir).resolve() if not Path(args.workdir).is_absolute() else Path(args.workdir)
+    if not workdir.exists():
+        raise RuntimeError(f"production workdir missing: {workdir}")
+    production_key = workdir.name
+    tag = args.tag or f"remote-{production_key}-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    asset_name = args.asset_name
+    result_asset = f"result-{production_key}.tar.gz.gpg"
+    with tempfile.TemporaryDirectory(prefix="remote-bundle-") as td:
+        tmp = Path(td)
+        staging = tmp / "staging"
+        staging.mkdir()
+        script, meta, copied = collect_inputs(workdir, staging)
+        manifest = {
+            "production_key": production_key,
+            "created_at": datetime.now().isoformat(timespec="seconds"),
+            "title": meta.get("title"),
+            "files": copied,
+            "notes": "encrypted temporary input bundle for remote production; no source papers or rendered videos included",
+        }
+        (staging / "remote-bundle-manifest.json").write_text(json.dumps(manifest, indent=2))
+        plain = tmp / "bundle.tar.gz"
+        encrypted = tmp / asset_name
+        scan_staging_for_credentials(staging)
+        make_tar_gz(staging, plain)
+        gpg_encrypt(plain, encrypted)
+
+        if args.package_only:
+            dest = workdir / "remote-bundle-test.tar.gz.gpg"
+            shutil.copy2(encrypted, dest)
+            print(str(dest))
+            return
+
+        if not release_exists(tag):
+            run(["gh", "release", "create", tag, str(encrypted), "--title", tag,
+                 "--notes", "Encrypted temporary production bundle. Deleted automatically after successful remote upload."])
+        else:
+            run(["gh", "release", "upload", tag, str(encrypted), "--clobber"])
+
+        trigger_error = None
+        if not args.no_trigger:
+            cmd = [
+                "gh", "workflow", "run", WORKFLOW,
+                "-f", f"production_key={production_key}",
+                "-f", f"release_tag={tag}",
+                "-f", f"bundle_asset={asset_name}",
+                "-f", f"result_asset={result_asset}",
+                "-f", f"encode_workers={args.encode_workers}",
+            ]
+            proc = subprocess.run(cmd, text=True, capture_output=True)
+            if proc.returncode != 0:
+                trigger_error = (proc.stderr or proc.stdout).strip()[:1000]
+        record = {
+            "production_key": production_key,
+            "release_tag": tag,
+            "bundle_asset": asset_name,
+            "result_asset": result_asset,
+            "created_at": manifest["created_at"],
+            "files": copied,
+            "triggered": not args.no_trigger and trigger_error is None,
+            "trigger_error": trigger_error,
+        }
+        (workdir / "remote-run.json").write_text(json.dumps(record, indent=2))
+        print(json.dumps(record, indent=2))
+        if trigger_error:
+            raise RuntimeError(f"bundle uploaded but workflow trigger failed: {trigger_error}")
+
+
+def import_manifest(workdir: Path, result_dir: Path):
+    sys.path.insert(0, str(ROOT / "tools"))
+    import learning_db
+    import experiments
+    manifest_file = result_dir / "production-manifest.json"
+    if not manifest_file.exists():
+        return []
+    manifest = json.loads(manifest_file.read_text())
+    upload = json.loads((result_dir / "upload-result.json").read_text()) if (result_dir / "upload-result.json").exists() else {}
+    video_id = manifest.get("video_id") or upload.get("id")
+    if not video_id:
+        raise RuntimeError("remote result did not include a YouTube video id")
+    conn = learning_db.connect(ROOT / "data" / "learning.sqlite")
+    learning_db.upsert_video(conn, {
+        "video_id": video_id,
+        "production_key": manifest.get("production_key", workdir.name),
+        "title": manifest.get("title"),
+        "description": upload.get("description"),
+        "subject": manifest.get("subject"),
+        "grade": manifest.get("grade"),
+        "topic": "end term 2 revision",
+        "duration_s": manifest.get("duration_s"),
+        "published_at": upload.get("published_at") or upload.get("uploaded_at"),
+        "video_type": manifest.get("video_type"),
+        "thumbnail_path": manifest.get("thumbnail_path"),
+    })
+    cfg = manifest.get("production_config", {})
+    learning_db.upsert_production_version(conn, {
+        "video_id": video_id,
+        "production_key": manifest.get("production_key", workdir.name),
+        **{k: cfg.get(k) for k in ["script_version", "template_version", "hook_style", "question_presentation_style", "countdown_duration", "answer_reveal_style", "explanation_style", "narration_version", "editing_version", "thumbnail_version"]},
+        "agent_versions_json": json.dumps(cfg.get("agent_versions", {}), sort_keys=True),
+        "config_json": json.dumps(cfg, sort_keys=True),
+    })
+    learning_db.replace_scenes(conn, video_id, manifest.get("scenes", []))
+    assignments = experiments.auto_assign_video(conn, video_id, cfg)
+    conn.commit(); conn.close()
+    return assignments
+
+
+def collect_bundle(args):
+    workdir = (ROOT / args.workdir).resolve() if not Path(args.workdir).is_absolute() else Path(args.workdir)
+    production_key = workdir.name
+    tag = args.tag
+    result_asset = args.result_asset or f"result-{production_key}.tar.gz.gpg"
+    with tempfile.TemporaryDirectory(prefix="remote-result-") as td:
+        tmp = Path(td)
+        run(["gh", "release", "download", tag, "--pattern", result_asset, "--dir", str(tmp), "--clobber"])
+        encrypted = tmp / result_asset
+        plain = tmp / "result.tar.gz"
+        extract = tmp / "extract"
+        extract.mkdir()
+        gpg_decrypt(encrypted, plain)
+        safe_extract_tar_gz(plain, extract)
+        copied = []
+        for item in extract.rglob("*"):
+            if not item.is_file():
+                continue
+            dst = workdir / item.relative_to(extract)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(item, dst)
+            copied.append(dst.name)
+        assignments = import_manifest(workdir, extract)
+        record = {
+            "production_key": production_key,
+            "release_tag": tag,
+            "result_asset": result_asset,
+            "copied_files": sorted(copied),
+            "experiment_assignments": assignments,
+        }
+        if args.delete_release:
+            proc = subprocess.run(["gh", "release", "delete", tag, "--cleanup-tag", "--yes"], text=True, capture_output=True)
+            record["release_deleted"] = proc.returncode == 0
+            record["release_delete_error"] = (proc.stderr or proc.stdout).strip()[:500] if proc.returncode else ""
+        (workdir / "remote-collect.json").write_text(json.dumps(record, indent=2))
+        print(json.dumps(record, indent=2))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    exp = sub.add_parser("export")
+    exp.add_argument("workdir")
+    exp.add_argument("--tag")
+    exp.add_argument("--asset-name", default="production-bundle.tar.gz.gpg")
+    exp.add_argument("--encode-workers", default="4")
+    exp.add_argument("--no-trigger", action="store_true")
+    exp.add_argument("--package-only", action="store_true", help="validate packaging/encryption without creating a public release")
+    col = sub.add_parser("collect")
+    col.add_argument("workdir")
+    col.add_argument("--tag", required=True)
+    col.add_argument("--result-asset")
+    col.add_argument("--delete-release", action="store_true")
+    args = ap.parse_args()
+    if args.cmd == "export":
+        export_bundle(args)
+    else:
+        collect_bundle(args)
+
+
+if __name__ == "__main__":
+    main()

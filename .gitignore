@@ -26,3 +26,25 @@ data/kaggle_export/
 .pytest_cache/
 src/*.egg-info/
 *.log
+
+# Local production workspaces and bundled binaries
+data/g7kis/
+data/g8pretech/
+data/g9pretech/
+data/g9social/
+data/shorts/
+data/sfx/
+data/learning.sqlite*
+tools/bin/
+data/analytics/
+data/production-briefs/
+data/youtube-intelligence/
+
+# Keep generated production data out of the public repository. Small curated
+# answer/knowledge files below are the only intentional exceptions.
+data/*
+!data/answers/
+data/answers/*
+!data/answers/grade7-agriculture-end-t2-2026.json
+!data/lessons.jsonl
+!data/papers-registry.json

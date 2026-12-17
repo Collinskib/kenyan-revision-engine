@@ -6,6 +6,7 @@
 - Run pipeline validation: `.venv/bin/revision-engine validate`
 - Build the current sample: `.venv/bin/revision-engine build-sample --question q001`
 - Compile check: `.venv/bin/python -m compileall -q src/revision_engine`
+- Fast scene assembly smoke test: `.venv/bin/python tools/smoke_scene_build.py`
 
 ## Generated artifacts
 
@@ -16,8 +17,21 @@
 ## Credentials and publishing
 
 - Kaggle authentication is stored outside the repo in `~/.kaggle/access_token`; never copy or commit it.
-- YouTube upload/API integration is intentionally not configured yet.
+- YouTube OAuth client/token files live outside the repo in `/home/collins/Documents/youtube-uploader/`; never copy or commit them. GitHub Actions copies are stored only as private repository secrets.
 - Videos should remain private/unpublished until human review confirms question rights, answer accuracy, and narration quality.
+
+
+## Remote GitHub Actions production — installed 2026-12-17
+
+Use remote rendering when a full long-form production would consume too much local time. The repository is public, so the transfer bundle is encrypted and generated media must never be stored as GitHub artifacts.
+
+1. Prepare the production locally as usual: recreated `scenes-script.json`, reviewed local diagrams/media, generated thumbnail, chapters, and `upload-metadata.json` with title/description/tags/category/privacy/thumbnail path.
+2. Export and trigger with `python3 tools/remote_production.py export data/<production>`. The tool creates an AES256-GPG tar bundle containing only inputs (script, local media, needed Pixabay cache files, hash-validated TTS audio cache, SFX, metadata and thumbnail), uploads it as a temporary release asset, and dispatches `.github/workflows/remote-production.yml`.
+3. The workflow decrypts the bundle inside the runner, injects private secrets, renders with `tools/parallel_scene_build.py`, runs `tools/qa_gate.py` and an ffmpeg decode check, uploads privately to YouTube, sets the thumbnail, builds the production manifest/postmortem, uploads only a small encrypted JSON/text result bundle, then deletes the encrypted input bundle asset after successful YouTube upload.
+4. Collect records with `python3 tools/remote_production.py collect data/<production> --tag <release-tag> --delete-release` after confirming the workflow succeeded. This imports the manifest/scene map into `data/learning.sqlite` and deletes the temporary release/tag.
+5. Never use `actions/upload-artifact`, releases, commits, or GitHub-hosted storage for rendered MP4s or thumbnail images. Rendered video stays inside the ephemeral runner and goes directly to YouTube. The result bundle must stay small and metadata-only.
+6. Secrets are private GitHub repository secrets: `PIXABAY_API_KEY`, `YOUTUBE_CLIENT_SECRET_JSON`, `YOUTUBE_TOKEN_JSON`, and `PRODUCTION_BUNDLE_KEY`. Never print them in logs or commit them. The local bundle key is `~/.config/revision-youtube-ai/bundle-key`; protect it like a credential.
+7. If a workflow fails before upload, the encrypted input bundle may remain for debugging/retry. Delete the temporary release once it is no longer needed. Do not make the repository private just for this workflow; public repositories use free GitHub Actions minutes.
 
 ## Agent-driven production
 
@@ -33,7 +47,7 @@
 
 All critics are deterministic and free — no paid APIs. The design leaves a plug point where an open-source LLM (Kaggle GPU worker) can later supply judgement-level critique.
 
-Important: TTS audio caching is hash-based on (text, voice, rate) — editing script text automatically invalidates stale audio. Never rely on filename-only caching for generated speech.
+Important: TTS audio caching is hash-based on (text, voice, rate) — editing script text automatically invalidates stale audio. Never rely on filename-only caching for generated speech. Scene clip caching must also include the renderer/template version or source hash; after any visual-renderer code edit, verify a freshly rendered frame instead of trusting existing encoded clips.
 
 ## Pixabay API (graphics/illustrations)
 
@@ -53,8 +67,8 @@ Use the scene-based v3 format in `src/revision_engine/scenevideo.py` for structu
 - NO hooks per question — go straight into the content
 - Per question, 4-step loop: (1) real paper screenshot read aloud verbatim, (2) amber YOUR TURN attempt banner with rotating prompt variants, (3) teaching split into TWO beats each with a DIFFERENT Pixabay image so no visual stays on screen longer than ~5-7s, (4) answer reveal with question screenshot beside a green answer card
 - Question crops: extract per-question regions from source PDF at high zoom, hug content with snug cards (not full-height empty boxes)
-- Captions: sentence-level SRT burned in, bottom-safe
-- Compile with re-encode concat, never stream copy
+- Captions: sentence-level SRT burned in, bottom-safe; in the fast scene pipeline, burn the matching per-beat captions during beat encoding so final assembly can stream-copy uniform clips instead of re-encoding the whole video a second time
+- Compile with stream-copy concat only after validating uniform clip parameters and caption burn-in with `tools/smoke_scene_build.py`; never stream-copy mixed or uncaptioned clips
 - Verify all Pixabay picks by contact sheet BEFORE rendering; replace mismatches
 
 ## Sound effects — REQUIRED next production
@@ -109,6 +123,10 @@ Never reproduce source-paper questions verbatim anywhere in the videos — not i
 
 This applies to all future productions. Rationale: fair use / reproduction rights.
 
+### MCQ option-letter balance
+
+When recreating MCQs, shuffle the correct option position so the answer-letter distribution across the paper is roughly balanced (target ~25% per letter, no letter under 15%). Do not copy the source scheme's letter pattern, and do not let one letter dominate — the 2026-12-15 Kiswahili build shipped A:20 B:17 C:11 D:2, which is a quality defect to avoid in future generators.
+
 ## Production requirements for all future walkthroughs — user-directed 2026-12-14
 
 ### 1. Visible 5-second countdown on attempt beats (with sound)
@@ -123,7 +141,11 @@ Do not repeat the identical beat sequence for every question. Vary the structure
 - Layout C: Question Card -> attempt+countdown -> answer first -> then teaching reinforcement
 Assign layouts deterministically (e.g. rotate or match content type: diagram questions get the diagram-first layout). Purpose: YouTube automated review should see distinct crafted educational value per upload, not a repetitive template; also better retention. Within a layout keep the brand system consistent — variety is structural, not visual chaos.
 
-### 3. Human-sounding pacing in narration
+### 3. Countdown pause notice — user-directed 2026-12-17
+
+Every visible answer countdown must include a clear notice such as "PAUSE IF YOU NEED MORE TIME". The countdown is an active-recall prompt, not a hard time constraint. Keep openings concise: hook/prediction first, then only the minimum orientation needed before Question 1.
+
+### 4. Human-sounding pacing in narration
 
 Scripts must read like a sharp tutor, not a wall of text:
 - varied sentence lengths (mix short punches with longer explanations)
@@ -138,3 +160,63 @@ Scripts must read like a sharp tutor, not a wall of text:
 ## Sound effects resolution — updated 2026-12-14
 
 Pixabay's SFX library has NO usable API (endpoints are login/turnstile-walled; the official API serves only images/videos). Resolution: synthesize countdown/interface sounds with ffmpeg (tick, ding, whoosh in data/sfx/ — generated by one-liners, zero licensing issues). For richer future SFX needs use freesound.org with a registered API key.
+
+## Self-improving production system — installed 2026-12-15
+
+Four permanent tools close the loop. Use them in this order for every production:
+
+1. **PREPRODUCTION: `python3 tools/lessons.py preflight`** — prints the checklist of every past defect's prevention rule, grouped by stage. Read it BEFORE starting any production and obey every applicable line.
+2. **PRE-UPLOAD GATE: `python3 tools/qa_gate.py <workdir> <video-path>`** — automated pass/fail checks: MCQ letter balance, caption fragments and `||` leaks, countdown ordering, logic-table answer re-derivation, audio dead-air scan. A BLOCKED result means DO NOT UPLOAD — fix first. Add new checks here whenever a new defect class appears.
+3. **POST-PRODUCTION: `python3 tools/postmortem.py data/<dir> --video <final.mp4> --notes "..."`** — writes postmortem.json. Then record EVERY manual intervention you made during the production as a lesson: `python3 -c "import sys; sys.path.insert(0,'tools'); from lessons import add; add(type, stage, signature, fix, prevention, production)"`. Manual interventions are pipeline bugs — no exceptions, no matter how small.
+4. **WEEKLY/BIWEEKLY feedback: `python3 tools/analytics_report.py`** — pulls views, average view percentage, CTR per video into data/analytics/. Use it to update format rules with real audience evidence instead of guesses. Compare videos against each other; investigate any video whose retention or CTR diverges from the others.
+
+5. **COMPETITIVE INTELLIGENCE BRIEF: `python3 tools/production_brief.py --video-type longform --production-key <production>`** — mandatory before every long-form production; use `--video-type short` for Shorts. Obey the separation between automatic proven low-risk guidance, the single active controlled experiment, unproven candidates, strategic ideas requiring human approval, and rejected techniques. Apply at most one experimental production variable per comparable video. See `INTELLIGENCE.md`.
+
+6. **INTELLIGENCE REFRESH: `python3 tools/intelligence_cycle.py --max-videos 8`** — run after meaningful analytics checkpoints (24h/7d/28d) and before planning new formats. It refreshes active competitor channels, re-evaluates evidence, reviews experiments, and regenerates production briefs. It must never auto-copy competitor presentation or auto-adopt unproven techniques.
+
+## Closed-loop performance learning — installed 2026-12-16
+
+The production system now has a permanent performance-learning layer in `data/learning.sqlite`. Use it as evidence infrastructure, not as permission to make random format changes.
+
+1. **Production manifest is mandatory.** After final clips exist and after the upload video ID is known, run:
+   `python3 tools/production_manifest.py data/<production> --video data/<production>/<final>.mp4`
+   This writes `production-manifest.json` and upserts the video, production configuration, and timestamped scene/beat map into `data/learning.sqlite`. Future generators should build this capability into the production command rather than relying on the manual tool.
+2. **Analytics snapshots are evidence, not decoration.** Run `python3 tools/analytics_report.py --retention-video <youtube-id>` at meaningful intervals (24h, 7d, 28d). It stores period metrics in `performance_snapshots`, lifetime public counters under explicit `lifetime*` names, and scene-mapped retention points in `retention_segments`. Never fabricate unavailable metrics.
+3. **CTR/impressions fallback.** The YouTube Analytics query API currently rejects thumbnail impression/CTR metric names. If those values are needed, download a YouTube Studio CSV and import it with:
+   `python3 tools/import_studio_export.py <export.csv> --start <YYYY-MM-DD> --end <YYYY-MM-DD>`
+   The import is labeled `youtube_studio_csv`; do not mix it up with API period metrics.
+4. **Performance intelligence and weekly learning report.** Run `python3 tools/performance_intelligence.py` for structured findings with evidence/confidence/risks, then `python3 tools/learning_report.py`. It writes `data/analytics/learning-report-<date>.md/.json` and `data/analytics/dashboard.html`. Use the scorecard in preproduction so each video has explicit improvement objectives and quality requirements.
+5. **Controlled experiments only.** Use `python3 tools/experiments.py ...` to register hypotheses, assign comparable control/experimental videos, and evaluate evidence. One primary variable per experiment. Do not declare causation from one video or a handful of views; inconclusive results remain inconclusive. Educational accuracy, honest packaging, readability, and curriculum fit outrank watch-time optimization.
+6. **Scene-level interpretation is cautious.** A retention spike can mean replay, confusion, or skipping backwards, not necessarily excellence. Inspect the actual scene before proposing a format change.
+
+## YouTube Shorts pipeline — installed 2026-12-16
+
+Use the dedicated vertical pipeline in `src/revision_engine/shorts.py`; do not crop long-form videos. Read `SHORTS.md` before producing Shorts. Required sequence: research/select verified source question -> produce -> inspect frames -> pass `tools/shorts_qa.py` -> human approval -> optional `tools/upload_short.py`. Shorts must remain private unless explicitly approved otherwise. Register metrics through `tools/shorts_analytics.py`; Studio-only feed metrics must be imported via CSV rather than fabricated.
+
+## YouTube API access — upgraded 2026-12-15
+
+token.json now carries FOUR scopes: youtube.upload, youtube.readonly, youtube (full — description/title patches work), yt-analytics.readonly. Both YouTube Data API v3 and YouTube Analytics API are enabled in GCP project ckfilms-yt-upload-2240. Re-consent flow tooling lives in tools/oauth_reconsent.py if scopes ever need expanding again.
+
+## Browser automation capability
+
+Chrome runs with --remote-debugging-port=9222. tools/cdp.py is a working minimal CDP driver (Tab: go/js/shot/close; suppress_origin required for websocket). Use it for any web workflow that needs the user's logged-in sessions (Google, teacher.co.ke, YouTube Studio). Prefer gcloud CLI (authenticated as collinskibowen@gmail.com) over console UI automation when a CLI path exists.
+
+## Interactive revision format — user-directed 2026-12-16
+
+Future walkthroughs are participation challenges, not just papers read aloud. Apply these retention features in a restrained, learning-first way:
+
+1. Open with a concrete score challenge (for example a target score in the quick-fire section) and close with score bands plus a next-paper teaser.
+2. Show persistent question progress (`QUESTION n/total`). Add brief checkpoint/score-check beats at sensible milestones; they must be self-reported (`if you have...`) rather than pretending the video knows the learner's score.
+3. Keep visible timed attempts with tick audio, but make the countdown visually progressive (bar/segments/ring) and end with a distinct go/reveal cue.
+4. Make answer reveals feel like events: a clear correct-letter badge/card, a satisfying quiet cue, then the explanation. Do not add so much animation that it competes with learning.
+5. Rotate question experiences across the paper: quick-fire, think-like-an-examiner clue-first, and visual/diagram identification. Variety is structural; the brand system remains consistent.
+6. Include occasional surprise bonus challenges where they fit naturally. They must be original recreated questions and clearly labelled as bonus, not confused with source-paper numbering.
+7. Explanations must teach reasoning, not just state answers. Add examiner tips for structured questions: mark allocation, exact terminology, complete classification, showing working, and avoiding repeated points.
+8. Quality control must include subject accuracy, not only grammar/narration. For MCQs verify that the correct letter really points to the intended correct option after any shuffling. Manually audit changes in facts, examples, sequences, and terminology.
+9. For structured multi-part questions, prefer part-by-part attempts/reveals when runtime and complexity allow. If not used, still preserve clear part labels and examiner guidance.
+10. Measure these features with YouTube retention/CTR analytics rather than assuming they work. Add effects only where they reinforce anticipation, progress, or comprehension.
+
+## Supplemental media APIs — user-directed 2026-12-16
+
+- Soundza may be used for contextual sound effects. The key lives outside the repo at `~/.soundza/api_key`; never commit or print it. Search once per needed sound, download through the returned `download_url`, save attribution/license metadata under `data/sfx/soundza-attributions.json`, and mix sounds quietly under narration. Use contextual sounds sparingly (for example typing for keyboard beats, hammering for hammer beats); interface/countdown sounds can remain locally synthesized.
+- Kroki.io may be used for instructional diagrams when a diagram explains the concept better than stock imagery (for example input-process-output, data-processing cycles, or programming comparisons). Cache generated SVG/PNG assets locally and inspect them before rendering. Do not use diagrams as decoration.
