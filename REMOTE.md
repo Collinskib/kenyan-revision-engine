@@ -90,7 +90,7 @@ python3 tools/remote_production.py collect data/<production> \
 
 Use the `<release-tag>` recorded in `data/<production>/remote-run.json`.
 
-This copies metadata files such as `upload-result.json`, `production-manifest.json`, `postmortem.json`, QA output, captions, and logs back into the local production directory, imports the timestamped scene map into the learning database, and deletes the temporary release/tag.
+This copies metadata files such as `upload-result.json`, `production-manifest.json`, `postmortem.json`, QA output, captions, and logs back into the local production directory, imports the timestamped scene map into the learning database, and deletes the temporary release/tag. Collection and cleanup also fall back to longer-timeout authenticated REST calls if the GitHub CLI hits local TLS/API timeouts.
 
 ## Failure handling
 

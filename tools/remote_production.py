@@ -376,6 +376,46 @@ def export_bundle(args):
             raise RuntimeError(f"bundle uploaded but workflow trigger failed: {trigger_error}")
 
 
+
+def rest_download_release_asset(tag, asset_name, destination: Path):
+    """Download a release asset through authenticated REST when gh is too fragile."""
+    token = gh_auth_token()
+    repo = github_repo()
+    api = f"https://api.github.com/repos/{repo}"
+    response = github_rest("GET", f"{api}/releases/tags/{tag}", token)
+    if response.status_code != 200:
+        raise RuntimeError(f"REST release lookup failed: {response.status_code} {response.text[:500]}")
+    release = response.json()
+    asset = next((a for a in release.get("assets", []) if a.get("name") == asset_name), None)
+    if not asset:
+        raise RuntimeError(f"release {tag} does not contain asset {asset_name}")
+    response = github_rest("GET", f"{api}/releases/assets/{asset['id']}", token,
+                           headers={"Accept": "application/octet-stream"})
+    if response.status_code != 200:
+        raise RuntimeError(f"REST asset download failed: {response.status_code} {response.text[:500]}")
+    destination.write_bytes(response.content)
+    return {"release_id": release["id"], "asset_id": asset["id"], "method": "rest-fallback"}
+
+
+def rest_delete_release(tag, cleanup_tag=True):
+    token = gh_auth_token()
+    repo = github_repo()
+    api = f"https://api.github.com/repos/{repo}"
+    response = github_rest("GET", f"{api}/releases/tags/{tag}", token)
+    if response.status_code == 404:
+        return {"release_deleted": True, "already_absent": True, "method": "rest-fallback"}
+    if response.status_code != 200:
+        raise RuntimeError(f"REST release lookup failed: {response.status_code} {response.text[:500]}")
+    release_id = response.json()["id"]
+    response = github_rest("DELETE", f"{api}/releases/{release_id}", token)
+    if response.status_code not in (200, 204):
+        raise RuntimeError(f"REST release delete failed: {response.status_code} {response.text[:500]}")
+    tag_deleted = None
+    if cleanup_tag:
+        tag_response = github_rest("DELETE", f"{api}/git/refs/tags/{tag}", token)
+        tag_deleted = tag_response.status_code in (200, 204, 404)
+    return {"release_deleted": True, "tag_deleted": tag_deleted, "method": "rest-fallback"}
+
 def import_manifest(workdir: Path, result_dir: Path):
     sys.path.insert(0, str(ROOT / "tools"))
     import learning_db
@@ -423,8 +463,16 @@ def collect_bundle(args):
     result_asset = args.result_asset or f"result-{production_key}.tar.gz.gpg"
     with tempfile.TemporaryDirectory(prefix="remote-result-") as td:
         tmp = Path(td)
-        run(["gh", "release", "download", tag, "--pattern", result_asset, "--dir", str(tmp), "--clobber"])
         encrypted = tmp / result_asset
+        download_method = "gh"
+        download_error = None
+        try:
+            run(["gh", "release", "download", tag, "--pattern", result_asset, "--dir", str(tmp), "--clobber"])
+        except subprocess.CalledProcessError as exc:
+            download_method = "rest-fallback"
+            download_error = ((exc.stderr or exc.stdout or str(exc)).strip()[:500])
+            print(f"gh release download failed; retrying with REST fallback: {download_error}", flush=True)
+            rest_download_release_asset(tag, result_asset, encrypted)
         plain = tmp / "result.tar.gz"
         extract = tmp / "extract"
         extract.mkdir()
@@ -446,10 +494,23 @@ def collect_bundle(args):
             "copied_files": sorted(copied),
             "experiment_assignments": assignments,
         }
+        record["download_method"] = download_method
+        record["download_error_before_fallback"] = download_error
         if args.delete_release:
             proc = subprocess.run(["gh", "release", "delete", tag, "--cleanup-tag", "--yes"], text=True, capture_output=True)
             record["release_deleted"] = proc.returncode == 0
             record["release_delete_error"] = (proc.stderr or proc.stdout).strip()[:500] if proc.returncode else ""
+            record["release_delete_method"] = "gh"
+            if proc.returncode:
+                print(f"gh release delete failed; retrying with REST fallback: {record['release_delete_error']}", flush=True)
+                try:
+                    delete_result = rest_delete_release(tag, cleanup_tag=True)
+                    record["release_deleted"] = True
+                    record["release_delete_method"] = "rest-fallback"
+                    record["release_delete_error"] = ""
+                    record["release_delete_fallback"] = delete_result
+                except Exception as exc:
+                    record["release_delete_error"] = str(exc)[:500]
         (workdir / "remote-collect.json").write_text(json.dumps(record, indent=2))
         print(json.dumps(record, indent=2))
 

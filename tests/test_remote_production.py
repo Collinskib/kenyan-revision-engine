@@ -256,3 +256,52 @@ def test_rest_dispatch_workflow_sends_expected_inputs(monkeypatch):
     assert seen["inputs"]["production_key"] == "demo"
     assert seen["inputs"]["release_tag"] == "tag1"
     assert seen["inputs"]["encode_workers"] == "4"
+
+
+def test_rest_download_release_asset_writes_bytes(tmp_path, monkeypatch):
+    monkeypatch.setattr(remote_production, "gh_auth_token", lambda: "token-value")
+    monkeypatch.setattr(remote_production, "github_repo", lambda: "owner/repo")
+    class Response:
+        def __init__(self, status, payload=None, content=b""):
+            self.status_code = status
+            self._payload = payload or {}
+            self.content = content
+            self.text = json.dumps(self._payload)
+        def json(self):
+            return self._payload
+    def fake_request(method, url, headers=None, **kwargs):
+        if method == "GET" and url.endswith("/releases/tags/tag1"):
+            return Response(200, {"id": 12, "assets": [{"id": 99, "name": "result.tar.gz.gpg"}]})
+        if method == "GET" and url.endswith("/releases/assets/99"):
+            assert headers["Accept"] == "application/octet-stream"
+            return Response(200, content=b"encrypted-result")
+        raise AssertionError((method, url))
+    monkeypatch.setattr(remote_production.requests, "request", fake_request)
+    out = tmp_path / "result.tar.gz.gpg"
+    result = remote_production.rest_download_release_asset("tag1", "result.tar.gz.gpg", out)
+    assert out.read_bytes() == b"encrypted-result"
+    assert result["asset_id"] == 99
+
+
+def test_rest_delete_release_removes_release_and_tag(monkeypatch):
+    monkeypatch.setattr(remote_production, "gh_auth_token", lambda: "token-value")
+    monkeypatch.setattr(remote_production, "github_repo", lambda: "owner/repo")
+    calls = []
+    class Response:
+        def __init__(self, status, payload=None):
+            self.status_code = status
+            self._payload = payload or {}
+            self.text = ""
+        def json(self):
+            return self._payload
+    def fake_request(method, url, headers=None, **kwargs):
+        calls.append((method, url))
+        if method == "GET":
+            return Response(200, {"id": 12})
+        return Response(204)
+    monkeypatch.setattr(remote_production.requests, "request", fake_request)
+    result = remote_production.rest_delete_release("tag1", cleanup_tag=True)
+    assert result["release_deleted"] is True
+    assert result["tag_deleted"] is True
+    assert ("DELETE", "https://api.github.com/repos/owner/repo/releases/12") in calls
+    assert ("DELETE", "https://api.github.com/repos/owner/repo/git/refs/tags/tag1") in calls
