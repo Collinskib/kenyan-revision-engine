@@ -202,3 +202,57 @@ def test_bundle_staging_credential_scan_blocks_token_material(tmp_path):
     (staging / "upload-metadata.json").write_text('{"refresh_token": "secret"}')
     with pytest.raises(RuntimeError):
         remote_production.scan_staging_for_credentials(staging)
+
+
+def test_rest_release_fallback_uploads_asset_without_exposing_token(tmp_path, monkeypatch):
+    encrypted = tmp_path / "production-bundle.tar.gz.gpg"
+    encrypted.write_bytes(b"encrypted-bundle")
+    monkeypatch.setattr(remote_production, "gh_auth_token", lambda: "token-value")
+    monkeypatch.setattr(remote_production, "github_repo", lambda: "owner/repo")
+    calls = []
+
+    class Response:
+        def __init__(self, status, payload=None):
+            self.status_code = status
+            self._payload = payload or {}
+            self.text = json.dumps(self._payload)
+        def json(self):
+            return self._payload
+
+    def fake_request(method, url, headers=None, **kwargs):
+        calls.append((method, url, headers, kwargs))
+        if method == "GET" and url.endswith("/releases/tags/tag1"):
+            return Response(404)
+        if method == "POST" and url.endswith("/releases"):
+            return Response(201, {"id": 12, "upload_url": "https://uploads.github.com/repos/owner/repo/releases/12/assets{?name,label}"})
+        if method == "GET" and url.endswith("/releases/12/assets"):
+            return Response(200, [])
+        if method == "POST" and url.startswith("https://uploads.github.com/"):
+            return Response(201, {"id": 99})
+        raise AssertionError((method, url))
+
+    monkeypatch.setattr(remote_production.requests, "request", fake_request)
+    result = remote_production.rest_release_with_asset("tag1", encrypted, "notes")
+    assert result["asset_id"] == 99
+    assert result["method"] == "rest-fallback"
+    assert all("token-value" not in str(call[3]) for call in calls)
+    upload = calls[-1]
+    assert upload[3]["params"]["name"] == "production-bundle.tar.gz.gpg"
+
+
+def test_rest_dispatch_workflow_sends_expected_inputs(monkeypatch):
+    monkeypatch.setattr(remote_production, "gh_auth_token", lambda: "token-value")
+    monkeypatch.setattr(remote_production, "github_repo", lambda: "owner/repo")
+    seen = {}
+    class Response:
+        status_code = 204
+        text = ""
+    def fake_request(method, url, headers=None, **kwargs):
+        seen.update(kwargs.get("json", {}))
+        return Response()
+    monkeypatch.setattr(remote_production.requests, "request", fake_request)
+    assert remote_production.rest_dispatch_workflow("tag1", "demo", "bundle", "result", "4")["method"] == "rest-fallback"
+    assert seen["ref"] == "main"
+    assert seen["inputs"]["production_key"] == "demo"
+    assert seen["inputs"]["release_tag"] == "tag1"
+    assert seen["inputs"]["encode_workers"] == "4"

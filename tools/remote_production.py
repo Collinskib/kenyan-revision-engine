@@ -14,6 +14,9 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
+
+import requests
 from datetime import datetime
 from pathlib import Path
 
@@ -177,6 +180,110 @@ def gpg_decrypt(input_path: Path, output_path: Path):
     ])
 
 
+
+def gh_auth_token():
+    proc = subprocess.run(["gh", "auth", "token"], text=True, capture_output=True)
+    if proc.returncode or not proc.stdout.strip():
+        raise RuntimeError("could not read GitHub CLI token for REST fallback")
+    return proc.stdout.strip()
+
+
+def github_repo():
+    proc = subprocess.run(["gh", "repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"], text=True, capture_output=True)
+    if proc.returncode or "/" not in proc.stdout:
+        raise RuntimeError("could not determine GitHub repository for REST fallback")
+    return proc.stdout.strip()
+
+
+def github_rest(method, url, token, retries=4, **kwargs):
+    headers = kwargs.pop("headers", {})
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        **headers,
+    }
+    kwargs.setdefault("timeout", 120)
+    last_exc = None
+    response = None
+    for attempt in range(retries):
+        try:
+            response = requests.request(method, url, headers=headers, **kwargs)
+            if response.status_code < 500:
+                return response
+        except requests.RequestException as exc:
+            last_exc = exc
+        time.sleep(min(5 * (attempt + 1), 20))
+    if response is not None:
+        return response
+    raise RuntimeError(f"GitHub REST request failed after retries: {last_exc}")
+
+
+def rest_release_with_asset(tag, encrypted: Path, notes: str):
+    """Create/update a release and upload one asset using authenticated REST.
+
+    This fallback exists because gh's fixed short API timeout can fail on slow or
+    unstable residential connections even when ordinary HTTPS requests succeed.
+    It never prints the token or asset contents.
+    """
+    token = gh_auth_token()
+    repo = github_repo()
+    api = f"https://api.github.com/repos/{repo}"
+    response = github_rest("GET", f"{api}/releases/tags/{tag}", token)
+    if response.status_code == 200:
+        release = response.json()
+    elif response.status_code == 404:
+        response = github_rest("POST", f"{api}/releases", token, json={
+            "tag_name": tag,
+            "target_commitish": "main",
+            "name": tag,
+            "body": notes,
+            "draft": False,
+            "prerelease": False,
+        })
+        if response.status_code not in (200, 201):
+            raise RuntimeError(f"REST release create failed: {response.status_code} {response.text[:500]}")
+        release = response.json()
+    else:
+        raise RuntimeError(f"REST release lookup failed: {response.status_code} {response.text[:500]}")
+
+    asset_name = encrypted.name
+    release_id = release["id"]
+    response = github_rest("GET", f"{api}/releases/{release_id}/assets", token)
+    if response.status_code == 200:
+        for asset in response.json():
+            if asset.get("name") == asset_name:
+                delete = github_rest("DELETE", f"{api}/releases/assets/{asset['id']}", token)
+                if delete.status_code not in (200, 204):
+                    raise RuntimeError(f"REST existing asset delete failed: {delete.status_code} {delete.text[:300]}")
+    upload_url = release["upload_url"].split("{")[0]
+    with encrypted.open("rb") as fh:
+        response = github_rest("POST", upload_url, token,
+                               params={"name": asset_name, "label": asset_name},
+                               headers={"Content-Type": "application/octet-stream"}, data=fh)
+    if response.status_code not in (200, 201):
+        raise RuntimeError(f"REST asset upload failed: {response.status_code} {response.text[:500]}")
+    return {"release_id": release_id, "asset_id": response.json().get("id"), "method": "rest-fallback"}
+
+
+def rest_dispatch_workflow(tag, production_key, asset_name, result_asset, encode_workers):
+    token = gh_auth_token()
+    repo = github_repo()
+    api = f"https://api.github.com/repos/{repo}"
+    response = github_rest("POST", f"{api}/actions/workflows/{WORKFLOW}/dispatches", token, json={
+        "ref": "main",
+        "inputs": {
+            "production_key": production_key,
+            "release_tag": tag,
+            "bundle_asset": asset_name,
+            "result_asset": result_asset,
+            "encode_workers": str(encode_workers),
+        },
+    })
+    if response.status_code not in (200, 201, 204):
+        raise RuntimeError(f"REST workflow dispatch failed: {response.status_code} {response.text[:500]}")
+    return {"method": "rest-fallback"}
+
 def release_exists(tag):
     return subprocess.run(["gh", "release", "view", tag], text=True, capture_output=True).returncode == 0
 
@@ -214,13 +321,23 @@ def export_bundle(args):
             print(str(dest))
             return
 
-        if not release_exists(tag):
-            run(["gh", "release", "create", tag, str(encrypted), "--title", tag,
-                 "--notes", "Encrypted temporary production bundle. Deleted automatically after successful remote upload."])
-        else:
-            run(["gh", "release", "upload", tag, str(encrypted), "--clobber"])
+        upload_method = "gh"
+        upload_error = None
+        notes = "Encrypted temporary production bundle. Deleted automatically after successful remote upload."
+        try:
+            if not release_exists(tag):
+                run(["gh", "release", "create", tag, str(encrypted), "--title", tag,
+                     "--notes", notes])
+            else:
+                run(["gh", "release", "upload", tag, str(encrypted), "--clobber"])
+        except subprocess.CalledProcessError as exc:
+            upload_method = "rest-fallback"
+            upload_error = ((exc.stderr or exc.stdout or str(exc)).strip()[:500])
+            print(f"gh release upload failed; retrying with longer-timeout REST fallback: {upload_error}", flush=True)
+            rest_release_with_asset(tag, encrypted, notes)
 
         trigger_error = None
+        trigger_method = "gh"
         if not args.no_trigger:
             cmd = [
                 "gh", "workflow", "run", WORKFLOW,
@@ -233,6 +350,13 @@ def export_bundle(args):
             proc = subprocess.run(cmd, text=True, capture_output=True)
             if proc.returncode != 0:
                 trigger_error = (proc.stderr or proc.stdout).strip()[:1000]
+                print(f"gh workflow trigger failed; retrying with REST fallback: {trigger_error}", flush=True)
+                try:
+                    rest_dispatch_workflow(tag, production_key, asset_name, result_asset, args.encode_workers)
+                    trigger_method = "rest-fallback"
+                    trigger_error = None
+                except Exception as exc:
+                    trigger_error = str(exc)[:1000]
         record = {
             "production_key": production_key,
             "release_tag": tag,
@@ -242,6 +366,9 @@ def export_bundle(args):
             "files": copied,
             "triggered": not args.no_trigger and trigger_error is None,
             "trigger_error": trigger_error,
+            "upload_method": upload_method,
+            "upload_error_before_fallback": upload_error,
+            "trigger_method": trigger_method,
         }
         (workdir / "remote-run.json").write_text(json.dumps(record, indent=2))
         print(json.dumps(record, indent=2))

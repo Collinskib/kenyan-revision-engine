@@ -57,7 +57,7 @@ Example:
 python3 tools/remote_production.py export data/g9social
 ```
 
-The exporter writes `data/<production>/remote-run.json` containing the release tag, input asset name, result asset name, and trigger status.
+The exporter writes `data/<production>/remote-run.json` containing the release tag, input asset name, result asset name, and trigger status. If the GitHub CLI upload or workflow dispatch fails because of a short TLS/API timeout on a slow connection, the exporter automatically retries the same operation through authenticated GitHub REST calls with longer timeouts; the record shows whether `gh` or `rest-fallback` was used.
 
 Useful options:
 
