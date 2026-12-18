@@ -153,7 +153,9 @@ def patch_youtube_description(video_id, description, client_secret, token_path):
     verify = api_request("GET", API_VIDEOS, token, params={"part": "snippet", "id": video_id})
     verify.raise_for_status()
     actual = (verify.json().get("items") or [{}])[0].get("snippet", {}).get("description", "")
-    return actual == description, actual
+    # YouTube normalizes descriptions: trailing newlines are stripped server-side,
+    # so exact equality false-negatives on otherwise successful patches.
+    return actual.rstrip("\n") == description.rstrip("\n"), actual
 
 
 def update(workdir, video_id=None, client_secret=None, token_path=None, patch_api=True):
