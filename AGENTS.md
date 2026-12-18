@@ -233,3 +233,12 @@ Use `src/revision_engine/cartoonplay.py` for funny dialogue-driven revision play
 - Character consistency rule: prefer reusable character PNG/puppet layers and programmatic compositing over generating every scene independently. Full AI video generation is experimental, not the default production path.
 - Dialogue pacing rule: trim TTS leading/trailing silence before constructing the timeline. Do not accept ~1 second accidental gaps between comic dialogue lines.
 - Human review is still mandatory before any private upload is made public.
+
+## Remotion character-play renderer — installed 2026-12-18
+
+- The Remotion project lives in `remotion/`; the current proof composition is `SoilErosionValidation` (21s, 1280x720, 30fps).
+- Regenerate renderer inputs before local preview/render: `python3 tools/export_character_sprites.py` and `python3 tools/generate_remotion_validation_audio.py`. Generated `remotion/public/characters/` and `remotion/public/audio/` are intentionally gitignored.
+- Remotion verification: `cd remotion && npm run lint`. Preview with `npx remotion studio` and render with `npx remotion render SoilErosionValidation out/soil-erosion-validation.mp4 --license-key=free-license`.
+- Heavy MP4 rendering belongs in `.github/workflows/remotion-character-validation.yml` on GitHub Actions, not on the laptop. Do not commit or upload rendered MP4 artifacts; optional review copies go directly to private YouTube.
+- Remotion is free only for individuals/organizations up to 3 people; reassess licensing before larger commercial use.
+- `remotion.config.ts` deliberately uses webpack (`Config.setRspack(false)`) because npm's optional `@rspack/binding` install is fragile on some networks. Do not switch back without verifying a clean `npm ci` and render locally.

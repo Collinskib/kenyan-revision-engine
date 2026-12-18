@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore rendered output and generated media assets. The Python tools regenerate
+# character PNGs and validation audio before local or CI renders.
+out
+public/characters/
+public/audio/

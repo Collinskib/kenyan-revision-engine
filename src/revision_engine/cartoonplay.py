@@ -159,9 +159,15 @@ def draw_mama_soil(mouth=False, blink=False, emotion="neutral") -> Image.Image:
         d.ellipse((130,eye_y-6,143,eye_y+8), fill=INK+(255,))
         d.ellipse((215,eye_y-6,228,eye_y+8), fill=INK+(255,))
     d.arc((138,205,220,250), 15,165,fill=(66,34,24,255),width=5)
+    if emotion == "worried":
+        d.line((112,155,148,165), fill=(45,25,19,255), width=5)
+        d.line((243,155,207,165), fill=(45,25,19,255), width=5)
+        d.ellipse((254,140,267,157), fill=(130,205,235,210))
     if mouth:
         d.ellipse((158,218,203,251), fill=(91,31,35,255))
         d.ellipse((168,235,194,250), fill=(232,121,108,255))
+    elif emotion == "worried":
+        d.arc((153,219,208,260), 190,350,fill=(58,29,24,255),width=6)
     else:
         d.arc((153,210,208,247), 10,170,fill=(58,29,24,255),width=6)
     d.line((69,218,27,254), fill=(92,55,34,255), width=15)
@@ -221,7 +227,11 @@ def draw_kuku(mouth=False, blink=False, emotion="neutral") -> Image.Image:
     d.ellipse((188,29,207,64), fill=(213,48,48,255))
     d.ellipse((203,42,220,69), fill=(213,48,48,255))
     eye=(190,98)
-    if blink:
+    if emotion == "shocked":
+        d.ellipse((eye[0]-18,eye[1]-18,eye[0]+18,eye[1]+18), fill=WHITE+(255,), outline=(117,90,52,255), width=3)
+        d.ellipse((eye[0]-5,eye[1]-6,eye[0]+7,eye[1]+7), fill=INK+(255,))
+        d.ellipse((222,128,250,154), fill=(127,48,34,255), outline=(93,35,27,255), width=2)
+    elif blink:
         d.line((eye[0]-10,eye[1],eye[0]+10,eye[1]),fill=INK+(255,),width=4)
     else:
         d.ellipse((eye[0]-13,eye[1]-13,eye[0]+13,eye[1]+13), fill=WHITE+(255,))

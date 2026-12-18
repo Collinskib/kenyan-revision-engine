@@ -1,0 +1,41 @@
+{
+  "name": "revision-character-play-remotion",
+  "version": "1.0.0",
+  "description": "Remotion animation renderer for character-driven Kenyan revision videos",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Collinskib/kenyan-revision-engine.git",
+    "directory": "remotion"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "@remotion/media": "4.0.549"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.549",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "assets": "python3 ../tools/export_character_sprites.py && python3 ../tools/generate_remotion_validation_audio.py",
+    "render:validation": "remotion render SoilErosionValidation out/soil-erosion-validation.mp4 --license-key=free-license"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

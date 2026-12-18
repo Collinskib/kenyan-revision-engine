@@ -1,4 +1,4 @@
-from revision_engine.cartoonplay import SOIL_EROSION_BEATS, CHARACTER_META, build_timeline, srt_time
+from revision_engine.cartoonplay import SOIL_EROSION_BEATS, CHARACTER_META, build_timeline, draw_kuku, draw_mama_soil, srt_time
 
 
 def test_soil_play_has_multiple_characters_and_dialogue():
@@ -68,3 +68,8 @@ def test_soil_curriculum_gate_accepts_common_curriculum_inflections():
     for i in range(12):
         rows.append(Beat(f"b{i}",speakers[i%4],text,visuals[min(i//2,5)]))
     assert validate_soil_curriculum(rows)==[]
+
+
+def test_remotion_expression_variants_change_character_art():
+    assert draw_kuku(emotion="neutral").tobytes() != draw_kuku(emotion="shocked").tobytes()
+    assert draw_mama_soil(emotion="neutral").tobytes() != draw_mama_soil(emotion="worried").tobytes()
