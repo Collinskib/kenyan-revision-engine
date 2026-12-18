@@ -1,0 +1,20 @@
+{
+  "id": "unilife808/revision-character-play-script-worker",
+  "title": "Revision Character Play Script Worker",
+  "code_file": "character_play_script.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "keywords": [
+    "education",
+    "revision",
+    "kenya",
+    "qwen",
+    "character-play"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": []
+}

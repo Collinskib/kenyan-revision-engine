@@ -7,15 +7,19 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from revision_engine.cartoonplay import produce_soil_sample
+from revision_engine.cartoonplay import load_episode, produce_character_play, produce_soil_sample
 
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--out",default="data/soil-erosion-play")
     parser.add_argument("--force-tts",action="store_true")
+    parser.add_argument("--episode",help="optional validated episode JSON produced by the Kaggle script worker")
     args=parser.parse_args()
-    result=produce_soil_sample(Path(args.out),force_tts=args.force_tts)
+    if args.episode:
+        result=produce_character_play(load_episode(Path(args.episode)),Path(args.out),force_tts=args.force_tts)
+    else:
+        result=produce_soil_sample(Path(args.out),force_tts=args.force_tts)
     print(json.dumps({"final":result["final"],"duration":round(result["duration"],2),"srt":result["srt"]},indent=2))
 
 

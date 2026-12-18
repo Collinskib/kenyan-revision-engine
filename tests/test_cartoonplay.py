@@ -24,3 +24,27 @@ def test_srt_timestamp_format():
 
 def test_dialogue_pause_is_snappy_for_comic_timing():
     assert all(b.pause_after <= 0.35 for b in SOIL_EROSION_BEATS)
+
+
+def test_episode_json_loader_rejects_unknown_speaker(tmp_path):
+    import json
+    import pytest
+    from revision_engine.cartoonplay import load_episode
+    path=tmp_path/"bad.json"
+    path.write_text(json.dumps({"beats":[{"id":"x","speaker":"unknown","text":"one two three four","visual":"farm"}]}))
+    with pytest.raises(ValueError,match="unknown speaker"):
+        load_episode(path)
+
+
+def test_episode_json_loader_accepts_valid_episode(tmp_path):
+    import json
+    from revision_engine.cartoonplay import load_episode
+    rows=[]
+    speakers=["beka","mama_soil","professor_worm","kuku"]
+    for i in range(12):
+        rows.append({"id":f"b{i}","speaker":speakers[i%4],"text":"This is a short valid dialogue beat for testing.","visual":"farm"})
+    path=tmp_path/"episode.json"
+    path.write_text(json.dumps({"beats":rows}))
+    beats=load_episode(path)
+    assert len(beats)==12
+    assert beats[0].speaker=="beka"

@@ -220,3 +220,16 @@ Future walkthroughs are participation challenges, not just papers read aloud. Ap
 
 - Soundza may be used for contextual sound effects. The key lives outside the repo at `~/.soundza/api_key`; never commit or print it. Search once per needed sound, download through the returned `download_url`, save attribution/license metadata under `data/sfx/soundza-attributions.json`, and mix sounds quietly under narration. Use contextual sounds sparingly (for example typing for keyboard beats, hammering for hammer beats); interface/countdown sounds can remain locally synthesized.
 - Kroki.io may be used for instructional diagrams when a diagram explains the concept better than stock imagery (for example input-process-output, data-processing cycles, or programming comparisons). Cache generated SVG/PNG assets locally and inspect them before rendering. Do not use diagrams as decoration.
+
+## Character-play revision pipeline — installed 2026-12-18
+
+Use `src/revision_engine/cartoonplay.py` for funny dialogue-driven revision plays with recurring puppet-style characters. This is separate from the paper-walkthrough pipeline. The first approved sample topic is soil erosion.
+
+- Local sample: `.venv/bin/python tools/produce_soil_erosion_sample.py --out data/soil-erosion-play`
+- QA gate: `.venv/bin/python tools/qa_character_play.py data/soil-erosion-play`
+- Expected local sample output: `data/soil-erosion-play/soil-erosion-revision-play-sample.mp4`
+- Remote workflow: `.github/workflows/character-play-production.yml` (`workflow_dispatch`). It renders and validates on the public repository's free GitHub Actions minutes. Rendered MP4s/thumbnails must remain inside the ephemeral runner unless uploaded directly to YouTube as private; never store them as public artifacts.
+- Optional Kaggle script generation: set `use_kaggle_script=true`. The worker is `kaggle/script_worker/` and uses Qwen2.5-3B-Instruct to draft validated episode JSON; the renderer still validates the schema locally before synthesis. The GitHub secret is `KAGGLE_API_TOKEN` (already configured 2026-12-18). Only soil erosion currently has a validated curriculum/QA map.
+- Character consistency rule: prefer reusable character PNG/puppet layers and programmatic compositing over generating every scene independently. Full AI video generation is experimental, not the default production path.
+- Dialogue pacing rule: trim TTS leading/trailing silence before constructing the timeline. Do not accept ~1 second accidental gaps between comic dialogue lines.
+- Human review is still mandatory before any private upload is made public.

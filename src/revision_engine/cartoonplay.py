@@ -282,6 +282,46 @@ SOIL_EROSION_BEATS = [
     Beat("recap","professor_worm","Remember: erosion is removal plus transportation. Control it before small rills become giant gullies.","recap"),
 ]
 
+ALLOWED_VISUALS={"farm","rain","definition","runoff","wind","types","effects","control","recap"}
+
+
+def validate_beats(beats:list[Beat]) -> list[str]:
+    errors=[]
+    if not 10<=len(beats)<=30:
+        errors.append(f"expected 10-30 beats, got {len(beats)}")
+    seen=set()
+    for i,beat in enumerate(beats,1):
+        if beat.id in seen: errors.append(f"duplicate beat id {beat.id}")
+        seen.add(beat.id)
+        if beat.speaker not in CHARACTER_VOICES: errors.append(f"beat {i} unknown speaker {beat.speaker}")
+        if beat.visual not in ALLOWED_VISUALS: errors.append(f"beat {i} unknown visual {beat.visual}")
+        if not 4<=len(beat.text.split())<=42: errors.append(f"beat {i} text length outside 4-42 words")
+    speakers={b.speaker for b in beats}
+    if len(speakers)<3: errors.append("episode uses fewer than three speakers")
+    return errors
+
+
+def load_episode(path:Path) -> list[Beat]:
+    import json
+    data=json.loads(path.read_text(encoding="utf-8"))
+    rows=data.get("beats") if isinstance(data,dict) else data
+    if not isinstance(rows,list):
+        raise ValueError("episode JSON must contain a beats array")
+    beats=[]
+    for i,row in enumerate(rows,1):
+        beats.append(Beat(
+            id=str(row.get("id") or f"beat{i:02d}"),
+            speaker=str(row["speaker"]),
+            text=str(row["text"]).strip(),
+            visual=str(row.get("visual","farm")),
+            emotion=str(row.get("emotion","neutral")),
+        ))
+    errors=validate_beats(beats)
+    if errors:
+        raise ValueError("invalid episode JSON: "+"; ".join(errors))
+    return beats
+
+
 CHARACTER_VOICES = {
     "beka": {"voice":"en-KE-ChilembaNeural", "pitch":"+7Hz", "rate":"+14%"},
     "mama_soil": {"voice":"en-KE-AsiliaNeural", "pitch":"+0Hz", "rate":"+11%"},
@@ -311,13 +351,23 @@ async def synthesize_all(beats: list[Beat], out_dir: Path) -> list[Path]:
             last=None
             for attempt in range(4):
                 try:
-                    await synthesize_line(beat.text,cfg["voice"],cfg["rate"],cfg["pitch"],target)
+                    await asyncio.wait_for(synthesize_line(beat.text,cfg["voice"],cfg["rate"],cfg["pitch"],target),timeout=45)
+                    if not target.exists() or target.stat().st_size<=1000:
+                        raise RuntimeError("TTS produced an empty clip")
                     marker.write_text(key)
                     paths.append((i,target))
                     return
+                except asyncio.TimeoutError as exc:
+                    last=exc
+                    if target.exists() and target.stat().st_size>1000:
+                        marker.write_text(key)
+                        paths.append((i,target))
+                        return
                 except Exception as exc:
                     last=exc
-                    await asyncio.sleep(1+attempt)
+                if target.exists() and target.stat().st_size==0:
+                    target.unlink()
+                await asyncio.sleep(1+attempt)
             raise RuntimeError(f"TTS failed for {beat.id}: {last}")
     for i,beat in enumerate(beats,1):
         jobs.append(asyncio.create_task(one(i,beat)))
@@ -748,15 +798,18 @@ def write_upload_metadata(out_dir:Path,final:Path,thumbnail:Path,duration:float)
     return payload
 
 
-def produce_soil_sample(out_dir:Path,force_tts:bool=False) -> dict:
+def produce_character_play(beats:list[Beat],out_dir:Path,force_tts:bool=False) -> dict:
+    errors=validate_beats(beats)
+    if errors:
+        raise ValueError("invalid character-play beats: "+"; ".join(errors))
     out_dir.mkdir(parents=True,exist_ok=True)
     audio_dir=out_dir/"dialogue"
     if force_tts and audio_dir.exists():
         for p in audio_dir.glob("*"):
             p.unlink()
-    audio_paths=asyncio.run(synthesize_all(SOIL_EROSION_BEATS,audio_dir))
+    audio_paths=asyncio.run(synthesize_all(beats,audio_dir))
     dialogue_paths=trim_dialogue_audio(audio_paths,out_dir/"dialogue-trimmed")
-    timeline=build_timeline(SOIL_EROSION_BEATS,dialogue_paths)
+    timeline=build_timeline(beats,dialogue_paths)
     total=max(r["end"] for r in timeline)+0.55
     write_srt(timeline,out_dir/"soil-erosion-play.srt")
     silent=out_dir/"soil-erosion-play-video-only.mp4"
@@ -770,3 +823,7 @@ def produce_soil_sample(out_dir:Path,force_tts:bool=False) -> dict:
     write_thumbnail(timeline,thumbnail)
     metadata=write_upload_metadata(out_dir,final,thumbnail,total)
     return {"final":str(final),"duration":total,"manifest":manifest,"metadata":metadata,"thumbnail":str(thumbnail),"srt":str(out_dir/"soil-erosion-play.srt")}
+
+
+def produce_soil_sample(out_dir:Path,force_tts:bool=False) -> dict:
+    return produce_character_play(SOIL_EROSION_BEATS,out_dir,force_tts=force_tts)
