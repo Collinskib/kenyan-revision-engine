@@ -48,3 +48,23 @@ def test_episode_json_loader_accepts_valid_episode(tmp_path):
     beats=load_episode(path)
     assert len(beats)==12
     assert beats[0].speaker=="beka"
+
+
+def test_soil_curriculum_gate_rejects_incomplete_episode():
+    from revision_engine.cartoonplay import Beat, validate_soil_curriculum
+    beats=[Beat(f"b{i}","beka","This funny dialogue avoids the required science vocabulary.","farm") for i in range(12)]
+    errors=validate_soil_curriculum(beats)
+    assert any("missing soil curriculum term" in e for e in errors)
+    assert any("speaks fewer than twice" in e for e in errors)
+
+
+def test_soil_curriculum_gate_accepts_common_curriculum_inflections():
+    from revision_engine.cartoonplay import Beat, validate_soil_curriculum
+    text=("Soil erosion is removal and transportation of topsoil. Run-off and winds move it. "
+          "Sheets, rills and gullies form. Mulching, contouring and terracing control it.")
+    rows=[]
+    speakers=["beka","mama_soil","professor_worm","kuku"]
+    visuals=["definition","runoff","wind","types","effects","control"]
+    for i in range(12):
+        rows.append(Beat(f"b{i}",speakers[i%4],text,visuals[min(i//2,5)]))
+    assert validate_soil_curriculum(rows)==[]

@@ -301,6 +301,48 @@ def validate_beats(beats:list[Beat]) -> list[str]:
     return errors
 
 
+SOIL_REQUIRED_TERMS=[
+    "removal","transportation","topsoil","runoff","wind",
+    "sheet","rill","gully","mulch","contour","terrace",
+]
+
+
+def soil_term_present(corpus:str,term:str) -> bool:
+    import re
+    patterns={
+        "runoff":r"\brun-?off\b",
+        "wind":r"\bwinds?\b",
+        "sheet":r"\bsheets?\b",
+        "rill":r"\brills?\b",
+        "gully":r"\bgull(?:y|ies)\b",
+        "mulch":r"\bmulch(?:es|ing)?\b",
+        "contour":r"\bcontour(?:ing)?\b",
+        "terrace":r"\bterrac(?:e|es|ing)\b",
+    }
+    return re.search(patterns.get(term,r"\b"+re.escape(term)+r"\b"),corpus) is not None
+
+
+def validate_soil_curriculum(beats:list[Beat]) -> list[str]:
+    errors=[]
+    corpus=" ".join(b.text.lower() for b in beats)
+    for term in SOIL_REQUIRED_TERMS:
+        if not soil_term_present(corpus,term):
+            errors.append(f"missing soil curriculum term {term}")
+    counts={name:0 for name in CHARACTER_VOICES}
+    positions={}
+    for i,beat in enumerate(beats,1):
+        counts[beat.speaker]=counts.get(beat.speaker,0)+1
+        positions.setdefault(beat.visual,i)
+    for speaker in CHARACTER_VOICES:
+        if counts.get(speaker,0)<2:
+            errors.append(f"{speaker} speaks fewer than twice")
+    order=["definition","runoff","wind","types","effects","control","recap"]
+    visual_positions=[positions.get(v,999) for v in order]
+    if visual_positions != sorted(visual_positions):
+        errors.append("soil learning arc visuals are out of order")
+    return errors
+
+
 def load_episode(path:Path) -> list[Beat]:
     import json
     data=json.loads(path.read_text(encoding="utf-8"))

@@ -4,9 +4,9 @@
   "code_file": "character_play_script.py",
   "language": "python",
   "kernel_type": "script",
-  "is_private": true,
-  "enable_gpu": true,
-  "enable_internet": true,
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
   "keywords": [
     "education",
     "revision",
@@ -16,5 +16,8 @@
   ],
   "dataset_sources": [],
   "kernel_sources": [],
-  "competition_sources": []
+  "competition_sources": [],
+  "enable_tpu": "false",
+  "machine_shape": "NvidiaTeslaT4",
+  "model_sources": []
 }

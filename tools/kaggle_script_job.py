@@ -8,14 +8,22 @@ import shutil
 import time
 from pathlib import Path
 
+import requests
+
 ROOT=Path(__file__).resolve().parents[1]
 TEMPLATE=ROOT/"kaggle"/"script_worker"
+
+
+class KernelFailedError(RuntimeError):
+    pass
 
 
 def load_api():
     token=os.environ.get("KAGGLE_API_TOKEN")
     token_file=Path.home()/".kaggle"/"access_token"
-    if not token and token_file.exists():
+    if token:
+        os.environ["KAGGLE_API_TOKEN"]=token.strip()
+    elif token_file.exists():
         os.environ["KAGGLE_API_TOKEN"]=token_file.read_text().strip()
     if not os.environ.get("KAGGLE_API_TOKEN"):
         raise RuntimeError("KAGGLE_API_TOKEN is not set and ~/.kaggle/access_token is missing")
@@ -57,15 +65,25 @@ def push(topic:str,work:Path) -> str:
 def wait(slug:str,timeout_minutes:int,poll_seconds:int) -> str:
     api=load_api()
     deadline=time.time()+timeout_minutes*60
+    transport_errors=0
     while time.time()<deadline:
-        response=api.kernels_status(slug)
+        try:
+            response=api.kernels_status(slug)
+            transport_errors=0
+        except (requests.exceptions.ConnectionError,requests.exceptions.Timeout) as exc:
+            transport_errors+=1
+            print(f"status polling network error {transport_errors}/6: {exc}",flush=True)
+            if transport_errors>=6:
+                raise RuntimeError(f"could not poll Kaggle status reliably: {exc}") from exc
+            time.sleep(min(30,5*transport_errors))
+            continue
         status=str(response.status).split(".")[-1].upper()
-        failure=getattr(response,"failure_message","") or ""
+        failure=(getattr(response,"failure_message","") or getattr(response,"failureMessage","") or "")
         print(f"{slug}: {status}",flush=True)
         if status=="COMPLETE":
             return status
         if status in {"ERROR","CANCEL_REQUESTED","CANCEL_ACKNOWLEDGED"}:
-            raise RuntimeError(f"Kaggle kernel failed with {status}: {failure}")
+            raise KernelFailedError(f"Kaggle kernel failed with {status}: {failure}")
         time.sleep(poll_seconds)
     raise TimeoutError(f"Kaggle kernel did not complete within {timeout_minutes} minutes")
 
@@ -73,9 +91,17 @@ def wait(slug:str,timeout_minutes:int,poll_seconds:int) -> str:
 def download(slug:str,out_dir:Path) -> list[str]:
     api=load_api()
     out_dir.mkdir(parents=True,exist_ok=True)
-    files,status=api.kernels_output(slug,str(out_dir),force=True,quiet=False)
-    print(json.dumps({"downloaded":files,"status":status},indent=2))
-    return files
+    last=None
+    for attempt in range(1,4):
+        try:
+            files,status=api.kernels_output(slug,str(out_dir),force=True,quiet=False)
+            print(json.dumps({"downloaded":files,"status":status},indent=2))
+            return files
+        except Exception as exc:
+            last=exc
+            print(f"output download attempt {attempt} failed: {exc}",flush=True)
+            time.sleep(5*attempt)
+    raise RuntimeError(f"could not download Kaggle output after retries: {last}")
 
 
 def main():
@@ -105,7 +131,14 @@ def main():
         download(args.slug,Path(args.out))
     elif args.command=="run":
         slug=push(args.topic,Path(args.work))
-        wait(slug,args.timeout_minutes,45)
+        try:
+            wait(slug,args.timeout_minutes,45)
+        except KernelFailedError:
+            try:
+                download(slug,Path(args.out))
+            except Exception as download_error:
+                print(f"debug output download also failed: {download_error}",flush=True)
+            raise
         download(slug,Path(args.out))
         candidate=Path(args.out)/"episode.json"
         nested=Path(args.out)/"output"/"episode.json"
