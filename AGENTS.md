@@ -304,6 +304,22 @@ references position. Layout + rationale are recorded in script meta for the feed
 once analytics accumulate, compare retention/CTR per layout and promote winners.
 Tests: `tests/test_scene_director.py`.
 
+**Enrichment scenes** — the director also injects optional scene types so videos gain
+variety beyond reordering, seeded per topic+layout with a seeded COUNT (1-3, never all
+every time) and seeded positional variants:
+- `misconception_trap` — error-based learning: learner falls for the classic trap,
+  teacher corrects; red/green MisconceptionCard visual with strike-through reveal.
+  Requires authored `misconception_scene` in curriculum content. The wrong card's
+  explanatory note is hidden until the correction — never spoil the punchline.
+- `rapid_recap` — mid-video compression beat auto-derived from verified solution steps
+  (no extra authoring needed).
+- `learner_explains` — learner re-teaches in own words (active recall modeled);
+  requires authored `learner_summary`.
+Injection is budget-aware (target_duration_seconds in the topic record) and a repair
+pass guarantees recap/trap scenes never precede the solution they compress — layout
+reordering can move their anchors ahead of the teaching. Curriculum content authoring
+for new topics MUST include `misconception_scene` and `learner_summary` to unlock all three.
+
 Key rendering rules learned:
 - Characters must NOT freeze in one position — `STAGE_DIRECTIONS` in FormatVideo.tsx
   moves them per scene type with eased transitions (user feedback 2026-12-21).

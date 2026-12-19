@@ -7,7 +7,14 @@ export const scriptData = {
     "subject": "Mathematics",
     "format": "solve_with_me",
     "audience": "Learner",
-    "pillar": "subject_explainer"
+    "pillar": "subject_explainer",
+    "layout": "tip_early",
+    "layout_rationale": "tip_early: tip-first \u2014 the shortcut is the hook, the solution proves it \u2014 explicit override; enrichment ['misconception_trap', 'learner_explains', 'rapid_recap'] (3 of 3 eligible) seeded by topic+layout; est. total ~177s vs target 210s",
+    "enrichment": [
+      "misconception_trap",
+      "learner_explains",
+      "rapid_recap"
+    ]
   },
   "learning_objectives": [
     "Explain that percent means parts per hundred",
@@ -58,6 +65,25 @@ export const scriptData = {
         "context": "Shopping in town"
       },
       "progress_label": "The challenge",
+      "countdown_seconds": 0
+    },
+    {
+      "type": "exam_tip",
+      "lines": [
+        {
+          "speaker": "professor_worm",
+          "text": "Before we solve it, here is the examiner's secret weapon. Watch how it makes everything easier."
+        },
+        {
+          "speaker": "professor_worm",
+          "text": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten \u2014 use it to build twenty percent, thirty percent, any ten-multiple in seconds."
+        }
+      ],
+      "visual": {
+        "kind": "tip_card",
+        "tip": "Percent of a quantity = percent/100 x quantity. Shortcut: 10% = divide by 10, then build up."
+      },
+      "progress_label": "Exam tip",
       "countdown_seconds": 0
     },
     {
@@ -117,18 +143,54 @@ export const scriptData = {
       "countdown_seconds": 0
     },
     {
-      "type": "exam_tip",
+      "type": "rapid_recap",
       "lines": [
         {
           "speaker": "professor_worm",
-          "text": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten \u2014 use it to build twenty percent, thirty percent, any ten-multiple in seconds."
+          "text": "Lock it in, quickly. step 1: 20% = 20/100; step 2: 20/100 x 1500 = 300; step 3: 1500 - 300 = 1200."
         }
       ],
       "visual": {
-        "kind": "tip_card",
-        "tip": "Percent of a quantity = percent/100 x quantity. Shortcut: 10% = divide by 10, then build up."
+        "kind": "recap_points",
+        "points": [
+          "STEP 1: 20% = 20/100",
+          "STEP 2: 20/100 x 1500 = 300",
+          "STEP 3: 1500 - 300 = 1200"
+        ]
       },
-      "progress_label": "Exam tip",
+      "progress_label": "Lock it in",
+      "countdown_seconds": 0
+    },
+    {
+      "type": "misconception_trap",
+      "lines": [
+        {
+          "speaker": "professor_worm",
+          "text": "Now, most learners lose marks right here. Kuku, quick question \u2014 twenty percent off one thousand five hundred. What do many learners think they pay?"
+        },
+        {
+          "speaker": "kuku",
+          "text": "Easy! Twenty percent of one thousand five hundred is three hundred. So they pay three hundred shillings?"
+        },
+        {
+          "speaker": "professor_worm",
+          "text": "And that is exactly the trap! Three hundred is the discount \u2014 the amount you save, not what you pay. You subtract it from the price: you pay one thousand two hundred."
+        }
+      ],
+      "visual": {
+        "kind": "misconception_card",
+        "wrong": {
+          "title": "THE TRAP",
+          "body": "pay 20% x 1500 = KSh 300",
+          "note": "wrong \u2014 300 is the discount, not the price"
+        },
+        "right": {
+          "title": "THE TRUTH",
+          "body": "pay 1500 - 300 = KSh 1,200",
+          "note": "always subtract the discount"
+        }
+      },
+      "progress_label": "Avoid the trap",
       "countdown_seconds": 0
     },
     {
@@ -158,6 +220,29 @@ export const scriptData = {
       "countdown_seconds": 5
     },
     {
+      "type": "learner_explains",
+      "lines": [
+        {
+          "speaker": "kuku",
+          "text": "So basically \u2014 percent just means per hundred. Twenty percent is twenty out of every hundred. You multiply to get the discount, then subtract it from the price. That is what you actually pay."
+        },
+        {
+          "speaker": "professor_worm",
+          "text": "Exactly. You just taught it better than I did \u2014 that is how you know it has stuck."
+        }
+      ],
+      "visual": {
+        "kind": "recap_points",
+        "points": [
+          "percent = per hundred",
+          "multiply: percent/100 x price = discount",
+          "subtract: price - discount = you pay"
+        ]
+      },
+      "progress_label": "You teach it",
+      "countdown_seconds": 0
+    },
+    {
       "type": "recap",
       "lines": [
         {
@@ -180,8 +265,8 @@ export const scriptData = {
   ],
   "timing": {
     "fps": 30,
-    "total_seconds": 92.166,
-    "duration_frames": 2765,
+    "total_seconds": 173.122,
+    "duration_frames": 5194,
     "scenes": [
       {
         "index": 0,
@@ -201,41 +286,65 @@ export const scriptData = {
       },
       {
         "index": 2,
-        "type": "thinking_pause",
+        "type": "exam_tip",
         "start": 23.191,
-        "end": 37.045,
-        "countdown_start": 30.595,
-        "countdown_seconds": 5
-      },
-      {
-        "index": 3,
-        "type": "progressive_solution",
-        "start": 37.045,
-        "end": 46.011,
+        "end": 43.627,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
+        "index": 3,
+        "type": "thinking_pause",
+        "start": 43.627,
+        "end": 57.48,
+        "countdown_start": 51.03,
+        "countdown_seconds": 5
+      },
+      {
         "index": 4,
-        "type": "exam_tip",
-        "start": 46.011,
-        "end": 54.585,
+        "type": "progressive_solution",
+        "start": 57.48,
+        "end": 78.263,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 5,
-        "type": "knowledge_check",
-        "start": 54.585,
-        "end": 78.483,
-        "countdown_start": 63.15,
-        "countdown_seconds": 5
+        "type": "rapid_recap",
+        "start": 78.263,
+        "end": 92.464,
+        "countdown_start": null,
+        "countdown_seconds": 0
       },
       {
         "index": 6,
+        "type": "misconception_trap",
+        "start": 92.464,
+        "end": 117.901,
+        "countdown_start": null,
+        "countdown_seconds": 0
+      },
+      {
+        "index": 7,
+        "type": "knowledge_check",
+        "start": 117.901,
+        "end": 141.799,
+        "countdown_start": 126.465,
+        "countdown_seconds": 5
+      },
+      {
+        "index": 8,
+        "type": "learner_explains",
+        "start": 141.798,
+        "end": 159.438,
+        "countdown_start": null,
+        "countdown_seconds": 0
+      },
+      {
+        "index": 9,
         "type": "recap",
-        "start": 78.483,
-        "end": 91.366,
+        "start": 159.438,
+        "end": 172.322,
         "countdown_start": null,
         "countdown_seconds": 0
       }
@@ -275,81 +384,151 @@ export const scriptData = {
         "id": "s02-l00",
         "scene": 2,
         "speaker": "professor_worm",
-        "text": "Pause and try it yourself first. Twenty percent of one thousand five hundred \u2014 then subtract. You have five seconds.",
+        "text": "Before we solve it, here is the examiner's secret weapon. Watch how it makes everything easier.",
         "file": "audio/format/s02-l00.wav",
         "start": 23.191,
-        "duration": 7.104,
-        "end": 30.295
+        "duration": 5.209,
+        "end": 28.4
+      },
+      {
+        "id": "s02-l01",
+        "scene": 2,
+        "speaker": "professor_worm",
+        "text": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten \u2014 use it to build twenty percent, thirty percent, any ten-multiple in seconds.",
+        "file": "audio/format/s02-l01.wav",
+        "start": 28.85,
+        "duration": 13.876,
+        "end": 42.727
       },
       {
         "id": "s03-l00",
         "scene": 3,
         "speaker": "professor_worm",
-        "text": "Step one. Percent simply means per hundred. So twenty percent means twenty out of every hundred.",
+        "text": "Pause and try it yourself first. Twenty percent of one thousand five hundred \u2014 then subtract. You have five seconds.",
         "file": "audio/format/s03-l00.wav",
-        "start": 37.045,
-        "duration": 5.973,
-        "end": 43.018
-      },
-      {
-        "id": "s03-l01",
-        "scene": 3,
-        "speaker": "professor_worm",
-        "text": "Step two. Find the discount: twenty over one hundred, times one thousand five hundred. That is three hundred shillings off.",
-        "file": "audio/format/s03-l01.wav",
-        "start": 43.468,
-        "duration": 0.605,
-        "end": 44.073
-      },
-      {
-        "id": "s03-l02",
-        "scene": 3,
-        "speaker": "kuku",
-        "text": "So I subtract! One thousand five hundred minus three hundred \u2014 I pay one thousand two hundred!",
-        "file": "audio/format/s03-l02.wav",
-        "start": 44.523,
-        "duration": 0.588,
-        "end": 45.111
+        "start": 43.627,
+        "duration": 7.104,
+        "end": 50.73
       },
       {
         "id": "s04-l00",
         "scene": 4,
         "speaker": "professor_worm",
-        "text": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten \u2014 use it to build twenty percent, thirty percent, any ten-multiple in seconds.",
+        "text": "Step one. Percent simply means per hundred. So twenty percent means twenty out of every hundred.",
         "file": "audio/format/s04-l00.wav",
-        "start": 46.011,
-        "duration": 7.674,
-        "end": 53.685
+        "start": 57.48,
+        "duration": 5.973,
+        "end": 63.453
+      },
+      {
+        "id": "s04-l01",
+        "scene": 4,
+        "speaker": "professor_worm",
+        "text": "Step two. Find the discount: twenty over one hundred, times one thousand five hundred. That is three hundred shillings off.",
+        "file": "audio/format/s04-l01.wav",
+        "start": 63.903,
+        "duration": 7.506,
+        "end": 71.409
+      },
+      {
+        "id": "s04-l02",
+        "scene": 4,
+        "speaker": "kuku",
+        "text": "So I subtract! One thousand five hundred minus three hundred \u2014 I pay one thousand two hundred!",
+        "file": "audio/format/s04-l02.wav",
+        "start": 71.859,
+        "duration": 5.504,
+        "end": 77.363
       },
       {
         "id": "s05-l00",
         "scene": 5,
         "speaker": "professor_worm",
-        "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out.",
+        "text": "Lock it in, quickly. step 1: 20% = 20/100; step 2: 20/100 x 1500 = 300; step 3: 1500 - 300 = 1200.",
         "file": "audio/format/s05-l00.wav",
-        "start": 54.585,
-        "duration": 8.264,
-        "end": 62.85
-      },
-      {
-        "id": "s05-l01",
-        "scene": 5,
-        "speaker": "professor_worm",
-        "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it.",
-        "file": "audio/format/s05-l01.wav",
-        "start": 69.15,
-        "duration": 8.433,
-        "end": 77.583
+        "start": 78.263,
+        "duration": 13.301,
+        "end": 91.564
       },
       {
         "id": "s06-l00",
         "scene": 6,
         "speaker": "professor_worm",
-        "text": "Remember: percent means per hundred. Write it over one hundred, multiply by the quantity, and for discounts, subtract what you save. That small percentage just saved you three hundred shillings \u2014 never ignore it again.",
+        "text": "Now, most learners lose marks right here. Kuku, quick question \u2014 twenty percent off one thousand five hundred. What do many learners think they pay?",
         "file": "audio/format/s06-l00.wav",
-        "start": 78.483,
+        "start": 92.464,
+        "duration": 8.532,
+        "end": 100.996
+      },
+      {
+        "id": "s06-l01",
+        "scene": 6,
+        "speaker": "kuku",
+        "text": "Easy! Twenty percent of one thousand five hundred is three hundred. So they pay three hundred shillings?",
+        "file": "audio/format/s06-l01.wav",
+        "start": 101.446,
+        "duration": 6.297,
+        "end": 107.743
+      },
+      {
+        "id": "s06-l02",
+        "scene": 6,
+        "speaker": "professor_worm",
+        "text": "And that is exactly the trap! Three hundred is the discount \u2014 the amount you save, not what you pay. You subtract it from the price: you pay one thousand two hundred.",
+        "file": "audio/format/s06-l02.wav",
+        "start": 108.193,
+        "duration": 8.809,
+        "end": 117.001
+      },
+      {
+        "id": "s07-l00",
+        "scene": 7,
+        "speaker": "professor_worm",
+        "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out.",
+        "file": "audio/format/s07-l00.wav",
+        "start": 117.901,
+        "duration": 8.264,
+        "end": 126.165
+      },
+      {
+        "id": "s07-l01",
+        "scene": 7,
+        "speaker": "professor_worm",
+        "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it.",
+        "file": "audio/format/s07-l01.wav",
+        "start": 132.465,
+        "duration": 8.433,
+        "end": 140.898
+      },
+      {
+        "id": "s08-l00",
+        "scene": 8,
+        "speaker": "kuku",
+        "text": "So basically \u2014 percent just means per hundred. Twenty percent is twenty out of every hundred. You multiply to get the discount, then subtract it from the price. That is what you actually pay.",
+        "file": "audio/format/s08-l00.wav",
+        "start": 141.798,
+        "duration": 11.888,
+        "end": 153.686
+      },
+      {
+        "id": "s08-l01",
+        "scene": 8,
+        "speaker": "professor_worm",
+        "text": "Exactly. You just taught it better than I did \u2014 that is how you know it has stuck.",
+        "file": "audio/format/s08-l01.wav",
+        "start": 154.136,
+        "duration": 4.402,
+        "end": 158.538
+      },
+      {
+        "id": "s09-l00",
+        "scene": 9,
+        "speaker": "professor_worm",
+        "text": "Remember: percent means per hundred. Write it over one hundred, multiply by the quantity, and for discounts, subtract what you save. That small percentage just saved you three hundred shillings \u2014 never ignore it again.",
+        "file": "audio/format/s09-l00.wav",
+        "start": 159.438,
         "duration": 11.983,
-        "end": 90.466
+        "end": 171.422
       }
     ]
   }

@@ -74,3 +74,57 @@ def test_no_content_scene_is_ever_dropped():
         assert "recap" in types(script)
         if "knowledge_check" in content:
             assert "knowledge_check" in types(script)
+
+
+# --- enrichment scenes --------------------------------------------------------------
+
+
+def test_enrichment_injected_and_coherent_in_every_layout():
+    record, content = load()
+    for name in SOLVE_WITH_ME_LAYOUTS:
+        script = build_script(record, content, plan_layout(record, content, layout_override=name))
+        order = types(script)
+        sol = order.index("progressive_solution")
+        # at least one enrichment present (content supports all three)
+        enrichment = script["meta"]["enrichment"]
+        assert len(enrichment) >= 1
+        # ordering invariant: recap/trap never before the solution they compress
+        for dep in ("rapid_recap", "misconception_trap"):
+            if dep in order:
+                assert order.index(dep) > sol, f"{name}: {dep} precedes solution"
+
+
+def test_enrichment_scenes_have_real_content():
+    record, content = load()
+    plan = plan_layout(record, content, layout_override="tip_early")
+    script = build_script(record, content, plan)
+    by_type = {s["type"]: s for s in script["scenes"]}
+    if "misconception_trap" in by_type:
+        trap = by_type["misconception_trap"]
+        assert len(trap["lines"]) == 3  # setup, trap, correction
+        speakers = [l["speaker"] for l in trap["lines"]]
+        assert speakers[1] != speakers[0]  # learner voices the trap
+        assert trap["visual"]["kind"] == "misconception_card"
+    if "rapid_recap" in by_type:
+        assert "lock it in" in by_type["rapid_recap"]["lines"][0]["text"].lower()
+    if "learner_explains" in by_type:
+        first = by_type["learner_explains"]["lines"][0]
+        assert first["speaker"] != "professor_worm"  # learner speaks first
+
+
+def test_enrichment_gracefully_absent_without_content():
+    record, content = load()
+    stripped = {k: v for k, v in content.items() if k not in ("misconception_scene", "learner_summary")}
+    script = build_script(record, stripped, plan_layout(record, stripped, layout_override="classic"))
+    assert "misconception_trap" not in types(script)
+    assert "learner_explains" not in types(script)
+
+
+def test_enrichment_count_varies_across_layouts():
+    # not every video may carry all three — that would be a new static template
+    record, content = load()
+    counts = set()
+    for name in SOLVE_WITH_ME_LAYOUTS:
+        script = build_script(record, content, plan_layout(record, content, layout_override=name))
+        counts.add(len(script["meta"]["enrichment"]))
+    assert len(counts) > 1 or max(counts) < 3, "enrichment count never varies — static template risk"

@@ -60,7 +60,7 @@ class Scene:
     countdown_seconds: int = 0  # >0 renders a visible timed attempt with ticks
 
 
-from revision_engine.scene_director import ScenePlan, plan_layout
+from revision_engine.scene_director import ScenePlan, plan_layout, select_anchors, select_enrichment
 
 
 def load_topic_record(path: Path) -> dict:
@@ -197,7 +197,148 @@ def build_solve_with_me(content: dict, plan: ScenePlan | None = None) -> list[Sc
     for s in scenes:
         if s not in assembled and s.type not in intentional_drops:
             assembled.append(s)
+    if plan.enrichment:
+        anchors = plan.extra.get("anchors") or select_anchors(plan.enrichment, {"topic_key": content.get("topic", "")}, plan.layout)
+        assembled = inject_enrichment(assembled, content, plan.enrichment, anchors)
+        assembled = repair_enrichment_order(assembled)
     return assembled
+
+
+def repair_enrichment_order(scenes: list[Scene]) -> list[Scene]:
+    """Layout reordering can move an enrichment's anchor ahead of the content it depends
+    on (e.g. tip_early puts exam_tip before the solution, so a rapid_recap anchored to
+    the tip would recap steps not yet taught). Post-injection invariant: recap-type and
+    trap-type scenes NEVER precede the solution they compress. Violators are relocated
+    to just after the solution."""
+    sol_idx = next((i for i, s in enumerate(scenes) if s.type == "progressive_solution"), None)
+    if sol_idx is None:
+        return scenes
+    result = list(scenes)
+    for dependent in ("rapid_recap", "misconception_trap"):
+        idx = next((i for i, s in enumerate(result) if s.type == dependent), None)
+        if idx is not None and idx < sol_idx:
+            scene = result.pop(idx)
+            sol_idx = next(i for i, s in enumerate(result) if s.type == "progressive_solution")
+            result.insert(sol_idx + 1, scene)
+    return result
+
+
+
+# --- enrichment scenes ------------------------------------------------------------
+# Optional scene types the director injects for structural variety. Each is eligible
+# only when its content exists; rapid_recap is auto-derived from verified solution
+# steps, the other two are authored curriculum content.
+
+
+def build_rapid_recap(content: dict) -> Scene | None:
+    """Mid-video compression beat: teacher rapid-fires the steps just learned.
+    Auto-derived from verified worked-example steps — no new authored content needed."""
+    ex = content.get("examples", {}).get("worked", [{}])[0]
+    steps = ex.get("steps", [])
+    if len(steps) < 2:
+        return None
+    teacher = content["characters"]["teacher"]
+    compressed = "; ".join(f"{s['card']['title'].lower()}: {s['card']['body']}" for s in steps[:3])
+    line = f"Lock it in, quickly. {compressed}."
+    return Scene(
+        type="rapid_recap",
+        lines=_lines([(teacher, line)]),
+        visual={"kind": "recap_points", "points": [f"{s['card']['title']}: {s['card']['body']}" for s in steps], "header": "LOCK IT IN"},
+        progress_label="Lock it in",
+    )
+
+
+def build_misconception_trap(content: dict) -> Scene | None:
+    """Error-based learning: the learner falls for the classic trap, teacher corrects.
+    Highest-retention beat available — error contrast is memorable and creates drama."""
+    mc = content.get("misconception_scene")
+    if not mc:
+        return None
+    teacher, learner = content["characters"]["teacher"], content["characters"]["learner"]
+    return Scene(
+        type="misconception_trap",
+        lines=_lines([
+            (teacher, mc["setup_line"]),
+            (learner, mc["trap_line"]),
+            (teacher, mc["correction_line"]),
+        ]),
+        visual={"kind": "misconception_card", "wrong": mc["wrong_card"], "right": mc["right_card"]},
+        progress_label="Avoid the trap",
+    )
+
+
+def build_learner_explains(content: dict) -> Scene | None:
+    """Learner re-teaches the concept in their own words — active recall modeled on
+    screen, and the learner character finally carries real dialogue."""
+    ls = content.get("learner_summary")
+    if not ls:
+        return None
+    teacher, learner = content["characters"]["teacher"], content["characters"]["learner"]
+    return Scene(
+        type="learner_explains",
+        lines=_lines([
+            (learner, ls["line"]),
+            (teacher, ls.get("affirmation_line", "Exactly — that is how you know it has stuck.")),
+        ]),
+        visual={"kind": "recap_points", "points": ls.get("points", []), "header": "IN YOUR OWN WORDS"},
+        progress_label="You teach it",
+    )
+
+
+ENRICHMENT_BUILDERS = {
+    "rapid_recap": build_rapid_recap,
+    "misconception_trap": build_misconception_trap,
+    "learner_explains": build_learner_explains,
+}
+
+
+def inject_enrichment(scenes: list[Scene], content: dict, enrichment: list[str],
+                      anchor_overrides: dict | None = None) -> list[Scene]:
+    """Insert director-chosen enrichment scenes at their pedagogical anchors.
+    Anchors are defined relative to base scene types so insertion works across
+    every layout without layout-specific code."""
+    anchors = {
+        "rapid_recap": ("progressive_solution", "after"),
+        "misconception_trap": ("progressive_solution", "after"),
+        "learner_explains": ("recap", "before"),
+    }
+    result = list(scenes)
+    # build all first so ordering among multiple enrichments at the same anchor is stable:
+    # misconception_trap before rapid_recap (trap contrasts the just-locked method)
+    built = {}
+    for name in enrichment:
+        builder = ENRICHMENT_BUILDERS.get(name)
+        if builder:
+            scene = builder(content)
+            if scene is not None:
+                built[name] = scene
+    order_at_anchor = ["misconception_trap", "rapid_recap"]
+    if anchor_overrides:
+        anchors.update(anchor_overrides)
+    for name, scene in built.items():
+        anchor_type, side = anchors.get(name, ("recap", "before"))
+        idx = next((i for i, s in enumerate(result) if s.type == anchor_type), None)
+        if idx is None:
+            result.append(scene)
+            continue
+        pos = idx + 1 if side == "after" else idx
+        # if several share an anchor, keep their canonical order
+        while pos < len(result) and result[pos].type in order_at_anchor and order_at_anchor.index(result[pos].type) < order_at_anchor.index(name):
+            pos += 1
+        result.insert(pos, scene)
+    return result
+
+
+def estimate_seconds(scenes: list[Scene]) -> float:
+    """Rough duration estimate for budget decisions — the audio pipeline measures real
+    durations later; this only guides which enrichments fit."""
+    total = 0.0
+    for s in scenes:
+        words = sum(len(l.text.split()) for l in s.lines)
+        total += words / 2.6 + 1.2  # speech + scene breathing room
+        if s.countdown_seconds:
+            total += s.countdown_seconds
+    return total
 
 
 def build_visual_explainer(content: dict) -> list[Scene]:
@@ -300,6 +441,13 @@ def build_script(record: dict, content: dict, plan: ScenePlan | None = None) -> 
     fmt = record.get("video_format", "visual_explainer")
     if plan is None:
         plan = plan_layout(record, content)
+    if fmt == "solve_with_me" and not plan.enrichment:
+        base = build_solve_with_me(content, ScenePlan(layout=plan.layout, scene_order=plan.scene_order,
+                                                      countdown_seconds=plan.countdown_seconds, cold_open=plan.cold_open,
+                                                      exam_tip_position=plan.exam_tip_position, quiz_position=plan.quiz_position))
+        chosen, why = select_enrichment(record, content, estimate_seconds(base), seed_layout=plan.layout)
+        plan.enrichment = chosen
+        plan.rationale += "; " + why
     if fmt == "solve_with_me":
         scenes = build_solve_with_me(content, plan)
     elif fmt == "visual_explainer":
@@ -337,6 +485,7 @@ def build_script(record: dict, content: dict, plan: ScenePlan | None = None) -> 
             "pillar": record.get("pillar", "subject_explainer"),
             "layout": plan.layout,
             "layout_rationale": plan.rationale,
+            "enrichment": plan.enrichment,
         },
         "learning_objectives": content["learning_objectives"],
         "characters": content["characters"],

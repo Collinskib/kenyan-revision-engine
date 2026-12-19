@@ -1,5 +1,5 @@
 import type React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { highlightPulse, popIn, riseIn, useSpringIn } from "./motion";
 
 export const FONT_CSS = (staticFile: (p: string) => string) => `
@@ -414,6 +414,83 @@ export const Caption: React.FC<{
     >
       <span style={{ fontFamily: DISPLAY, color, fontSize: 21, marginRight: 12 }}>{label}</span>
       <span style={{ fontFamily: BODY, color: "#ffffff", fontSize: 24 }}>{text}</span>
+    </div>
+  );
+};
+
+/** Misconception trap visual: the wrong approach in red (struck through once corrected)
+ * beside the correct approach in green, which enters when the correction is spoken. */
+export const MisconceptionCard: React.FC<{
+  readonly wrong: { title: string; body: string; note?: string };
+  readonly right: { title: string; body: string; note?: string };
+  readonly corrected: boolean;
+}> = ({ wrong, right, corrected }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const strike = spring({ frame: Math.max(0, frame - 6), fps, config: { damping: 16, stiffness: 140 } });
+  const rightIn = spring({ frame: Math.max(0, frame - 14), fps, config: { damping: 18, stiffness: 120 } });
+  const cardStyle = (border: string, bg: string): React.CSSProperties => ({
+    width: 400,
+    borderRadius: 18,
+    border: `4px solid ${border}`,
+    background: bg,
+    padding: "22px 26px",
+    position: "relative",
+  });
+  return (
+    <div style={{ display: "flex", gap: 44, alignItems: "center" }}>
+      <div style={{ ...cardStyle("#e8533f", "rgba(90,18,12,0.55)"), opacity: corrected ? 0.92 : 1 }}>
+        <div style={{ fontFamily: DISPLAY, color: "#ff8a76", fontSize: 34, letterSpacing: 2, marginBottom: 12 }}>{wrong.title}</div>
+        <div style={{ fontFamily: BODY, color: "#ffffff", fontSize: 30, fontWeight: 700, position: "relative" }}>
+          {wrong.body}
+          {corrected ? (
+            <div
+              style={{
+                position: "absolute",
+                left: -8,
+                right: -8,
+                top: "50%",
+                height: 7,
+                borderRadius: 4,
+                background: "#e8533f",
+                transform: `scaleX(${strike}) rotate(-2deg)`,
+                transformOrigin: "left center",
+              }}
+            />
+          ) : null}
+        </div>
+        {wrong.note && corrected ? <div style={{ fontFamily: BODY, color: "#ffb3a6", fontSize: 22, marginTop: 12 }}>{wrong.note}</div> : null}
+        {corrected ? (
+          <div
+            style={{
+              position: "absolute",
+              top: -26,
+              right: -26,
+              width: 64,
+              height: 64,
+              borderRadius: 32,
+              background: "#e8533f",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontFamily: DISPLAY,
+              color: "#fff",
+              fontSize: 40,
+              transform: `scale(${strike})`,
+              boxShadow: "0 4px 18px rgba(0,0,0,0.5)",
+            }}
+          >
+            X
+          </div>
+        ) : null}
+      </div>
+      {corrected ? (
+        <div style={{ ...cardStyle("#16a34a", "rgba(10,60,28,0.6)"), transform: `translateX(${(1 - rightIn) * 120}px) scale(${0.85 + 0.15 * rightIn})`, opacity: rightIn }}>
+          <div style={{ fontFamily: DISPLAY, color: "#4ade80", fontSize: 34, letterSpacing: 2, marginBottom: 12 }}>{right.title}</div>
+          <div style={{ fontFamily: BODY, color: "#ffffff", fontSize: 30, fontWeight: 700 }}>{right.body}</div>
+          {right.note ? <div style={{ fontFamily: BODY, color: "#a7f3c7", fontSize: 22, marginTop: 12 }}>{right.note}</div> : null}
+        </div>
+      ) : null}
     </div>
   );
 };

@@ -4,7 +4,7 @@
   "subject": "Mathematics",
   "strand": "Numbers",
   "sub_strand": "Fractions, Decimals and Percentages",
-  "verified_against": "CBC Grade 6 Mathematics curriculum design — percentages as per-hundred fractions; percentage of a quantity",
+  "verified_against": "CBC Grade 6 Mathematics curriculum design \u2014 percentages as per-hundred fractions; percentage of a quantity",
   "learning_objectives": [
     "Explain that percent means parts per hundred",
     "Calculate the percentage of a quantity",
@@ -16,8 +16,11 @@
     "10% of a quantity is the quantity divided by 10",
     "A discount reduces the price by the discount amount"
   ],
-  "misconception": "A small percentage is never worth caring about — in fact 20% of a large price is a large amount of money",
-  "characters": {"teacher": "professor_worm", "learner": "kuku"},
+  "misconception": "A small percentage is never worth caring about \u2014 in fact 20% of a large price is a large amount of money",
+  "characters": {
+    "teacher": "professor_worm",
+    "learner": "kuku"
+  },
   "hook": {
     "teacher_line": "A shop in town is shouting twenty percent off everything. Kuku, is that worth rushing for, or is it just noise?",
     "learner_line": "Twenty percent? That sounds tiny. Why is everyone running there?",
@@ -29,22 +32,34 @@
         "context": "Shopping in town",
         "problem": "A football costs KSh 1,500. The shop gives 20% off. How much do you pay?",
         "setup_line": "Here is a real one. A football costs one thousand five hundred shillings. The shop gives twenty percent off. How much do you actually pay?",
-        "attempt_prompt": "Pause and try it yourself first. Twenty percent of one thousand five hundred — then subtract. You have five seconds.",
+        "attempt_prompt": "Pause and try it yourself first. Twenty percent of one thousand five hundred \u2014 then subtract. You have five seconds.",
         "steps": [
           {
             "speaker": "teacher",
             "line": "Step one. Percent simply means per hundred. So twenty percent means twenty out of every hundred.",
-            "card": {"title": "STEP 1", "body": "20% = 20/100", "note": "percent means per hundred"}
+            "card": {
+              "title": "STEP 1",
+              "body": "20% = 20/100",
+              "note": "percent means per hundred"
+            }
           },
           {
             "speaker": "teacher",
             "line": "Step two. Find the discount: twenty over one hundred, times one thousand five hundred. That is three hundred shillings off.",
-            "card": {"title": "STEP 2", "body": "20/100 x 1500 = 300", "note": "the discount is KSh 300"}
+            "card": {
+              "title": "STEP 2",
+              "body": "20/100 x 1500 = 300",
+              "note": "the discount is KSh 300"
+            }
           },
           {
             "speaker": "learner",
-            "line": "So I subtract! One thousand five hundred minus three hundred — I pay one thousand two hundred!",
-            "card": {"title": "STEP 3", "body": "1500 - 300 = 1200", "note": "you pay KSh 1,200"}
+            "line": "So I subtract! One thousand five hundred minus three hundred \u2014 I pay one thousand two hundred!",
+            "card": {
+              "title": "STEP 3",
+              "body": "1500 - 300 = 1200",
+              "note": "you pay KSh 1,200"
+            }
           }
         ],
         "answer": "KSh 1,200"
@@ -52,17 +67,22 @@
     ]
   },
   "exam_tip": {
-    "line": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten — use it to build twenty percent, thirty percent, any ten-multiple in seconds.",
+    "line": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten \u2014 use it to build twenty percent, thirty percent, any ten-multiple in seconds.",
     "card": "Percent of a quantity = percent/100 x quantity. Shortcut: 10% = divide by 10, then build up."
   },
   "knowledge_check": {
     "prompt_line": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out.",
-    "answer_line": "Ten percent of eight hundred is eighty — divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it.",
+    "answer_line": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it.",
     "question": "A bag costs KSh 800 with 10% off. What do you pay?",
-    "options": ["KSh 720", "KSh 790", "KSh 700", "KSh 880"],
+    "options": [
+      "KSh 720",
+      "KSh 790",
+      "KSh 700",
+      "KSh 880"
+    ],
     "answer": "KSh 720"
   },
-  "recap_line": "Remember: percent means per hundred. Write it over one hundred, multiply by the quantity, and for discounts, subtract what you save. That small percentage just saved you three hundred shillings — never ignore it again.",
+  "recap_line": "Remember: percent means per hundred. Write it over one hundred, multiply by the quantity, and for discounts, subtract what you save. That small percentage just saved you three hundred shillings \u2014 never ignore it again.",
   "recap_points": [
     "Percent means per hundred",
     "Discount = percent/100 x price",
@@ -74,5 +94,29 @@
     "Find the discount",
     "Calculate what you pay",
     "Exam shortcut"
-  ]
+  ],
+  "misconception_scene": {
+    "setup_line": "Now, most learners lose marks right here. Kuku, quick question \u2014 twenty percent off one thousand five hundred. What do many learners think they pay?",
+    "trap_line": "Easy! Twenty percent of one thousand five hundred is three hundred. So they pay three hundred shillings?",
+    "correction_line": "And that is exactly the trap! Three hundred is the discount \u2014 the amount you save, not what you pay. You subtract it from the price: you pay one thousand two hundred.",
+    "wrong_card": {
+      "title": "THE TRAP",
+      "body": "pay 20% x 1500 = KSh 300",
+      "note": "wrong \u2014 300 is the discount, not the price"
+    },
+    "right_card": {
+      "title": "THE TRUTH",
+      "body": "pay 1500 - 300 = KSh 1,200",
+      "note": "always subtract the discount"
+    }
+  },
+  "learner_summary": {
+    "line": "So basically \u2014 percent just means per hundred. Twenty percent is twenty out of every hundred. You multiply to get the discount, then subtract it from the price. That is what you actually pay.",
+    "affirmation_line": "Exactly. You just taught it better than I did \u2014 that is how you know it has stuck.",
+    "points": [
+      "percent = per hundred",
+      "multiply: percent/100 x price = discount",
+      "subtract: price - discount = you pay"
+    ]
+  }
 }

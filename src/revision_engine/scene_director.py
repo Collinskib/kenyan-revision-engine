@@ -35,6 +35,7 @@ class ScenePlan:
     exam_tip_position: str = "after_solution"   # or "before_solution"
     quiz_position: str = "after_tip"            # or "before_teaching" or "end"
     rationale: str = ""
+    enrichment: list[str] = field(default_factory=list)   # optional scene types to inject
     extra: dict = field(default_factory=dict)
 
 
@@ -154,3 +155,70 @@ def plan_layout(record: dict, content: dict, layout_override: str | None = None,
         quiz_position=spec.get("quiz_position", "after_tip"),
         rationale=f"{chosen}: {spec.get('rationale', '')} — {reason}",
     )
+
+
+# --- enrichment scenes --------------------------------------------------------------
+# The next level of variation: optional scene types injected into any layout.
+# Eligibility is content-driven; selection is seeded + duration-budgeted.
+
+ENRICHMENT_REQUIREMENTS = {
+    "rapid_recap": lambda content: len(content.get("examples", {}).get("worked", [{}])[0].get("steps", [])) >= 2,
+    "misconception_trap": lambda content: bool(content.get("misconception_scene")),
+    "learner_explains": lambda content: bool(content.get("learner_summary")),
+}
+
+# rough per-scene cost in seconds, for budget fitting (speech + breathing room)
+ENRICHMENT_COSTS = {
+    "rapid_recap": 12.0,
+    "misconception_trap": 22.0,
+    "learner_explains": 18.0,
+}
+
+
+def select_enrichment(record: dict, content: dict, base_seconds: float,
+                      seed_layout: str = "") -> tuple[list[str], str]:
+    """Pick which enrichment scenes to inject, seeded so different topics diverge.
+
+    Budget-aware: enrichments are added in seeded priority order while the estimated
+    total stays under the topic's target duration — but at least one is always included
+    when eligible, because structural variety is the entire point.
+    """
+    eligible = [n for n, ok in ENRICHMENT_REQUIREMENTS.items() if ok(content)]
+    if not eligible:
+        return [], "no enrichment content available"
+
+    seed_key = (record.get("topic_key") or "") + "|" + seed_layout
+    seed = int(hashlib.sha256(seed_key.encode()).hexdigest()[:8], 16)
+    # seeded priority order — deterministic shuffle
+    ordered = sorted(eligible, key=lambda n: hashlib.sha256(f"{seed}|{n}".encode()).hexdigest())
+
+    # seeded COUNT: taking everything every time is just a new static template —
+    # most videos get 1-2 enrichment scenes, only some get all
+    max_count = min(len(ordered), 1 + seed % len(ordered))
+
+    target = float(record.get("target_duration_seconds") or 210)
+    chosen: list[str] = []
+    total = base_seconds
+    for name in ordered[:max_count]:
+        cost = ENRICHMENT_COSTS[name]
+        if not chosen or total + cost <= target:
+            chosen.append(name)
+            total += cost
+    return chosen, f"enrichment {chosen} ({len(chosen)} of {len(eligible)} eligible) seeded by topic+layout; est. total ~{total:.0f}s vs target {target:.0f}s"
+
+
+def select_anchors(enrichment: list[str], record: dict, layout: str) -> dict[str, tuple[str, str]]:
+    """Seeded positional variants — even the same enrichment scene lands in different
+    spots across videos. Positions are pedagogically safe alternates only."""
+    seed = int(hashlib.sha256(((record.get("topic_key") or "") + "|anchors|" + layout).encode()).hexdigest()[:8], 16)
+    anchors: dict[str, tuple[str, str]] = {}
+    variants = {
+        "misconception_trap": [("progressive_solution", "after"), ("knowledge_check", "before")],
+        "rapid_recap": [("progressive_solution", "after"), ("exam_tip", "before")],
+        "learner_explains": [("recap", "before"), ("exam_tip", "after")],
+    }
+    for i, name in enumerate(enrichment):
+        options = variants.get(name)
+        if options:
+            anchors[name] = options[(seed + i) % len(options)]
+    return anchors

@@ -9,6 +9,7 @@ import {
   BODY,
   Caption,
   CountdownRing,
+  MisconceptionCard,
   DISPLAY,
   FONT_CSS,
   ProblemCard,
@@ -113,6 +114,9 @@ const SceneVisual: React.FC<{
     options?: readonly string[];
     cards?: readonly { title?: string; body: string; note?: string }[];
     text?: string;
+    wrong?: { title: string; body: string; note?: string };
+    right?: { title: string; body: string; note?: string };
+    header?: string;
   };
 
   if (v.kind === "big_question" && v.question) {
@@ -167,6 +171,18 @@ const SceneVisual: React.FC<{
     );
   }
 
+  if (v.kind === "misconception_card" && v.wrong && v.right) {
+    // correction line (last of setup/trap/correction) triggers strike + right-card entry
+    const sceneLines = allLines.filter((l) => l.scene === timing.index);
+    const correction = sceneLines[sceneLines.length - 1];
+    const corrected = correction ? nowAbs >= correction.start - 0.1 : false;
+    return (
+      <div style={{ position: "absolute", left: "50%", top: "42%", transform: "translate(-50%,-50%)", zIndex: 30 }}>
+        <MisconceptionCard wrong={v.wrong} right={v.right} corrected={corrected} />
+      </div>
+    );
+  }
+
   if (v.kind === "tip_card" && v.tip) {
     return <TipCard tip={v.tip} />;
   }
@@ -175,7 +191,7 @@ const SceneVisual: React.FC<{
     return (
       <div style={{ position: "absolute", left: "50%", top: "42%", transform: "translate(-50%,-50%)", zIndex: 30 }}>
         <div style={{ fontFamily: DISPLAY, color: "#f5b139", fontSize: 40, marginBottom: 22, letterSpacing: 2 }}>
-          REMEMBER THIS
+          {v.header ?? "REMEMBER THIS"}
         </div>
         <RecapPoints points={v.points} />
       </div>
@@ -295,6 +311,21 @@ const STAGE_DIRECTIONS: Record<string, { teacher: Pose; learner: Pose }> = {
   disagreement: {
     teacher: { x: 100, y: 395, scale: 1.0 },
     learner: { x: 850, y: 395, scale: 1.0 },
+  },
+  rapid_recap: {
+    // energy beat — teacher front and big, rapid-fire delivery
+    teacher: { x: 90, y: 380, scale: 1.1 },
+    learner: { x: 950, y: 425, scale: 0.82 },
+  },
+  misconception_trap: {
+    // learner steps forward into the trap; teacher watches from the side
+    teacher: { x: -20, y: 415, scale: 0.86 },
+    learner: { x: 870, y: 390, scale: 1.06 },
+  },
+  learner_explains: {
+    // the learner's classroom takeover — center-front, teacher retreats small
+    teacher: { x: -50, y: 430, scale: 0.72 },
+    learner: { x: 820, y: 385, scale: 1.12 },
   },
   default: {
     teacher: { x: 80, y: 395, scale: 1.0 },
