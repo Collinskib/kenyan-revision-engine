@@ -1,0 +1,54 @@
+{
+  "description": "CBC/CBE education-hub YouTube research query library, grouped by audience intent (per the 2026-12-19 ChatGPT strategy). Add queries as new pillars emerge.",
+  "groups": {
+    "curriculum_subject": [
+      "CBC Grade 4 Science Kenya",
+      "CBC Grade 5 Mathematics Kenya",
+      "CBC Grade 6 Agriculture Kenya",
+      "Grade 7 Integrated Science Kenya",
+      "Grade 7 Agriculture CBC",
+      "Grade 8 Social Studies CBC Kenya",
+      "Grade 9 Mathematics CBE Kenya",
+      "Grade 9 Integrated Science Kenya"
+    ],
+    "notes_resources": [
+      "Grade 7 Agriculture notes Kenya",
+      "Grade 8 Mathematics notes CBC",
+      "Grade 9 Integrated Science notes",
+      "CBC Grade 6 Science revision",
+      "Grade 5 English notes Kenya",
+      "Grade 7 Social Studies notes PDF"
+    ],
+    "learning_difficulties": [
+      "How to calculate area Grade 7 Kenya",
+      "How to solve fractions Grade 6 CBC",
+      "How to calculate percentages Grade 7",
+      "Photosynthesis explained for Grade 7",
+      "Soil erosion Grade 7 Agriculture",
+      "Types of soil Grade 5 Science"
+    ],
+    "assessment_exam": [
+      "KJSEA Agriculture questions",
+      "Grade 9 Mathematics questions and answers",
+      "Grade 8 Integrated Science assessment",
+      "CBC Grade 7 end term questions",
+      "Grade 6 English revision Kenya",
+      "KJSEA revision questions explained"
+    ],
+    "parent_teacher": [
+      "How CBC grading works in Kenya",
+      "How to calculate CBC assessment scores",
+      "How to select senior school Kenya",
+      "CBC career pathways explained",
+      "How to prepare learners for KJSEA",
+      "How to write CBC lesson plans Kenya"
+    ],
+    "career_pathways": [
+      "CBC senior school pathways Kenya",
+      "STEM pathway explained Kenya",
+      "Social Sciences pathway CBC",
+      "Arts and Sports Science pathway Kenya",
+      "Careers after Grade 9 Kenya"
+    ]
+  }
+}

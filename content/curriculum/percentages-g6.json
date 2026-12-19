@@ -1,0 +1,78 @@
+{
+  "topic": "Percentages in Everyday Shopping",
+  "grade": "Grade 6",
+  "subject": "Mathematics",
+  "strand": "Numbers",
+  "sub_strand": "Fractions, Decimals and Percentages",
+  "verified_against": "CBC Grade 6 Mathematics curriculum design — percentages as per-hundred fractions; percentage of a quantity",
+  "learning_objectives": [
+    "Explain that percent means parts per hundred",
+    "Calculate the percentage of a quantity",
+    "Apply percentages to shopping discounts"
+  ],
+  "facts": [
+    "Percent means per hundred: 20% = 20/100",
+    "Percentage of a quantity = (percent/100) x quantity",
+    "10% of a quantity is the quantity divided by 10",
+    "A discount reduces the price by the discount amount"
+  ],
+  "misconception": "A small percentage is never worth caring about — in fact 20% of a large price is a large amount of money",
+  "characters": {"teacher": "professor_worm", "learner": "kuku"},
+  "hook": {
+    "teacher_line": "A shop in town is shouting twenty percent off everything. Kuku, is that worth rushing for, or is it just noise?",
+    "learner_line": "Twenty percent? That sounds tiny. Why is everyone running there?",
+    "question_card": "Is 20% off really worth it?"
+  },
+  "examples": {
+    "worked": [
+      {
+        "context": "Shopping in town",
+        "problem": "A football costs KSh 1,500. The shop gives 20% off. How much do you pay?",
+        "setup_line": "Here is a real one. A football costs one thousand five hundred shillings. The shop gives twenty percent off. How much do you actually pay?",
+        "attempt_prompt": "Pause and try it yourself first. Twenty percent of one thousand five hundred — then subtract. You have five seconds.",
+        "steps": [
+          {
+            "speaker": "teacher",
+            "line": "Step one. Percent simply means per hundred. So twenty percent means twenty out of every hundred.",
+            "card": {"title": "STEP 1", "body": "20% = 20/100", "note": "percent means per hundred"}
+          },
+          {
+            "speaker": "teacher",
+            "line": "Step two. Find the discount: twenty over one hundred, times one thousand five hundred. That is three hundred shillings off.",
+            "card": {"title": "STEP 2", "body": "20/100 x 1500 = 300", "note": "the discount is KSh 300"}
+          },
+          {
+            "speaker": "learner",
+            "line": "So I subtract! One thousand five hundred minus three hundred — I pay one thousand two hundred!",
+            "card": {"title": "STEP 3", "body": "1500 - 300 = 1200", "note": "you pay KSh 1,200"}
+          }
+        ],
+        "answer": "KSh 1,200"
+      }
+    ]
+  },
+  "exam_tip": {
+    "line": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten — use it to build twenty percent, thirty percent, any ten-multiple in seconds.",
+    "card": "Percent of a quantity = percent/100 x quantity. Shortcut: 10% = divide by 10, then build up."
+  },
+  "knowledge_check": {
+    "prompt_line": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out.",
+    "answer_line": "Ten percent of eight hundred is eighty — divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it.",
+    "question": "A bag costs KSh 800 with 10% off. What do you pay?",
+    "options": ["KSh 720", "KSh 790", "KSh 700", "KSh 880"],
+    "answer": "KSh 720"
+  },
+  "recap_line": "Remember: percent means per hundred. Write it over one hundred, multiply by the quantity, and for discounts, subtract what you save. That small percentage just saved you three hundred shillings — never ignore it again.",
+  "recap_points": [
+    "Percent means per hundred",
+    "Discount = percent/100 x price",
+    "You pay: price minus discount",
+    "Shortcut: 10% = divide by 10"
+  ],
+  "progress_items": [
+    "What percent means",
+    "Find the discount",
+    "Calculate what you pay",
+    "Exam shortcut"
+  ]
+}

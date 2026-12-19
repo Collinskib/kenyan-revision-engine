@@ -1,0 +1,14 @@
+{
+  "topic": "Percentages in Everyday Shopping",
+  "topic_key": "percentages shopping",
+  "grade": "Grade 6",
+  "subject": "Mathematics",
+  "strand": "Numbers",
+  "sub_strand": "Fractions, Decimals and Percentages",
+  "audience": "Learner",
+  "video_format": "solve_with_me",
+  "pillar": "subject_explainer",
+  "target_duration_seconds": 210,
+  "scores": {"total_opportunity": 62, "search_demand": 45, "youtube_outlier": 74},
+  "status": "approved_for_scripting"
+}

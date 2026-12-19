@@ -1,0 +1,363 @@
+import React from "react";
+import { Audio } from "@remotion/media";
+import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { scriptData } from "./generated/format-script";
+import { CharacterSprite, speakerColors, speakerLabels } from "./components/Characters";
+import {
+  AnswerBadge,
+  BigQuestionCard,
+  BODY,
+  Caption,
+  CountdownRing,
+  DISPLAY,
+  FONT_CSS,
+  ProblemCard,
+  ProgressTracker,
+  QuizCard,
+  RecapPoints,
+  StepCard,
+  TipCard,
+} from "./components/cards";
+import { cameraPush, riseIn, slowDrift, useSpringIn } from "./components/motion";
+
+const FontFaces = () => <style>{FONT_CSS(staticFile)}</style>;
+
+type SceneTiming = {
+  index: number;
+  type: string;
+  start: number;
+  end: number;
+  countdown_start: number | null;
+  countdown_seconds: number;
+};
+
+const teacher = scriptData.characters.teacher;
+const learner = scriptData.characters.learner;
+const allLines = scriptData.timing.lines;
+
+/** Warm classroom-style gradient backdrop that never sits fully still. */
+const Backdrop: React.FC<{ readonly variant?: string }> = ({ variant = "default" }) => {
+  const frame = useCurrentFrame();
+  const drift = slowDrift(frame, 10, 300);
+  const palettes: Record<string, [string, string, string]> = {
+    default: ["#123e66", "#0c2a49", "#081c33"],
+    challenge: ["#1a3d2b", "#0f2c1e", "#0a2015"],
+    countdown: ["#3a2350", "#291839", "#1b1027"],
+    solution: ["#123e66", "#0e3255", "#0a2440"],
+    tip: ["#4a3a10", "#332908", "#241c05"],
+    recap: ["#14424c", "#0e3138", "#0a2429"],
+  };
+  const [c1, c2, c3] = palettes[variant] ?? palettes.default;
+  return (
+    <AbsoluteFill>
+      <div
+        style={{
+          position: "absolute",
+          inset: -40,
+          background: `linear-gradient(160deg,${c1} 0%,${c2} 55%,${c3} 100%)`,
+          transform: `translate(${drift * 0.4}px,${drift * 0.25}px)`,
+        }}
+      />
+      <svg width="1320" height="760" viewBox="0 0 1280 720" style={{ position: "absolute", inset: 0, opacity: 0.5 }}>
+        {Array.from({ length: 7 }, (_, i) => (
+          <circle
+            key={i}
+            cx={140 + i * 190 + slowDrift(frame + i * 40, 14, 340)}
+            cy={90 + (i % 3) * 240}
+            r={60 + (i % 3) * 40}
+            fill="rgba(255,255,255,0.045)"
+          />
+        ))}
+      </svg>
+      {/* floor shadow strip grounding the characters */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 150,
+          background: "linear-gradient(180deg,transparent,rgba(0,0,0,0.34))",
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+const backdropFor = (type: string): string => {
+  if (type === "challenge") return "challenge";
+  if (type === "thinking_pause") return "countdown";
+  if (type === "progressive_solution") return "solution";
+  if (type === "exam_tip") return "tip";
+  if (type === "recap") return "recap";
+  return "default";
+};
+
+/** Per-scene visual content, driven by scene.visual.kind. */
+const SceneVisual: React.FC<{
+  readonly scene: (typeof scriptData.scenes)[number];
+  readonly timing: SceneTiming;
+}> = ({ scene, timing }) => {
+  const frame = useCurrentFrame(); // scene-local inside the Sequence
+  const { fps } = useVideoConfig();
+  const nowAbs = timing.start + frame / fps;
+  const v = scene.visual as {
+    kind: string;
+    question?: string;
+    problem?: string;
+    context?: string;
+    steps?: readonly { title: string; body: string; note?: string }[];
+    answer?: string;
+    tip?: string;
+    points?: readonly string[];
+    options?: readonly string[];
+    cards?: readonly { title?: string; body: string; note?: string }[];
+    text?: string;
+  };
+
+  if (v.kind === "big_question" && v.question) {
+    return <BigQuestionCard question={v.question} />;
+  }
+
+  if (v.kind === "problem_card" && v.problem) {
+    return <ProblemCard problem={v.problem} context={v.context} />;
+  }
+
+  if (v.kind === "countdown" && v.problem) {
+    return (
+      <>
+        <ProblemCard problem={v.problem} compact />
+        {timing.countdown_start != null ? (
+          <CountdownRing secondsTotal={timing.countdown_seconds} startSec={(timing.countdown_start ?? 0) - timing.start} />
+        ) : null}
+      </>
+    );
+  }
+
+  if (v.kind === "solution_steps" && v.steps) {
+    // step i appears when its narration line starts; answer badge after the last line ends
+    const sceneLines = allLines.filter((l) => l.scene === timing.index);
+    const now = nowAbs;
+    const zoom = cameraPush(frame, fps, 0, timing.end - timing.start, 1, 1.05);
+    return (
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "44%",
+          transform: `translate(-50%,-50%) scale(${zoom})`,
+          width: 920,
+          zIndex: 30,
+        }}
+      >
+        {v.steps.map((step, i) => {
+          const line = sceneLines[i];
+          const visible = line ? now >= line.start - 0.15 : false;
+          if (!visible) return null;
+          return <StepCard key={step.title} title={step.title} body={step.body} note={step.note} index={i} />;
+        })}
+        {v.answer && sceneLines.length > 0 && now >= sceneLines[sceneLines.length - 1].end + 0.15 ? (
+          <div style={{ textAlign: "center", marginTop: 10 }}>
+            <AnswerBadge answer={`YOU PAY ${v.answer}`} />
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+  if (v.kind === "tip_card" && v.tip) {
+    return <TipCard tip={v.tip} />;
+  }
+
+  if (v.kind === "recap_points" && v.points) {
+    return (
+      <div style={{ position: "absolute", left: "50%", top: "42%", transform: "translate(-50%,-50%)", zIndex: 30 }}>
+        <div style={{ fontFamily: DISPLAY, color: "#f5b139", fontSize: 40, marginBottom: 22, letterSpacing: 2 }}>
+          REMEMBER THIS
+        </div>
+        <RecapPoints points={v.points} />
+      </div>
+    );
+  }
+
+  if (v.kind === "quiz_card" && v.question) {
+    const now = nowAbs;
+    const reveal = timing.countdown_start != null && now >= timing.countdown_start + timing.countdown_seconds + 0.4;
+    return (
+      <div style={{ position: "absolute", left: "50%", top: "42%", transform: "translate(-50%,-50%)", zIndex: 30 }}>
+        <QuizCard question={v.question} options={v.options ?? []} answer={v.answer ?? ""} reveal={reveal} />
+        {timing.countdown_start != null ? (
+          <CountdownRing secondsTotal={timing.countdown_seconds} startSec={(timing.countdown_start ?? 0) - timing.start} size={200} />
+        ) : null}
+      </div>
+    );
+  }
+
+  if (v.kind === "concept_cards" && v.cards) {
+    return (
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "42%",
+          transform: "translate(-50%,-50%)",
+          zIndex: 30,
+          display: "flex",
+          flexDirection: "column",
+          gap: 18,
+          width: 880,
+        }}
+      >
+        {v.cards.map((card, i) => (
+          <ConceptCard key={card.body} title={card.title} body={card.body} note={card.note} delay={0.2 + i * 0.7} />
+        ))}
+      </div>
+    );
+  }
+
+  if (v.kind === "scenario_card" && v.text) {
+    return <ProblemCard problem={v.text} context="real life" />;
+  }
+
+  return null;
+};
+
+const ConceptCard: React.FC<{ readonly title?: string; readonly body: string; readonly note?: string; readonly delay: number }> = ({
+  title,
+  body,
+  note,
+  delay,
+}) => {
+  const progress = useSpringIn(delay);
+  return (
+    <div
+      style={{
+        ...riseIn(progress, 40),
+        background: "rgba(8,31,52,0.94)",
+        border: "3px solid #3f7fc4",
+        borderRadius: 18,
+        padding: "18px 28px",
+      }}
+    >
+      {title ? <div style={{ fontFamily: DISPLAY, color: "#f5b139", fontSize: 22, marginBottom: 6 }}>{title}</div> : null}
+      <div style={{ fontFamily: BODY, color: "#ffffff", fontSize: 30 }}>{body}</div>
+      {note ? <div style={{ fontFamily: BODY, color: "#9fc7ef", fontSize: 22, marginTop: 4 }}>{note}</div> : null}
+    </div>
+  );
+};
+
+/** Characters staged per scene: teacher left, learner right, dimmed when silent for a whole scene. */
+const Stage: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const now = frame / fps;
+  const scene = scriptData.timing.scenes.find((s) => now >= s.start && now < s.end);
+  const sceneSpeakers = scene ? scriptData.scenes[scene.index].lines.map((l) => l.speaker) : [];
+  const teacherInScene = sceneSpeakers.includes(teacher);
+  const learnerInScene = sceneSpeakers.includes(learner);
+  const teacherOpacity = scene ? (teacherInScene ? 1 : 0.4) : 1;
+  const learnerOpacity = scene ? (learnerInScene ? 1 : 0.4) : 1;
+  return (
+    <>
+      <CharacterSprite character={teacher} seconds={now} lines={allLines} x={36} y={390} width={310} height={310} opacity={teacherOpacity} />
+      <CharacterSprite character={learner} seconds={now} lines={allLines} x={920} y={400} width={300} height={300} flip opacity={learnerOpacity} />
+    </>
+  );
+};
+
+const Captions: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const now = frame / fps;
+  const active = allLines.find((l) => now >= l.start && now <= l.end + 0.25);
+  if (!active) return null;
+  return (
+    <Caption
+      text={active.text}
+      speaker={active.speaker}
+      color={speakerColors[active.speaker] ?? "#ffffff"}
+      label={speakerLabels[active.speaker] ?? active.speaker.toUpperCase()}
+    />
+  );
+};
+
+/** Progress index derived from distinct scene progress labels in order. */
+const progressIndexAt = (now: number): number => {
+  const labels: string[] = [];
+  for (const s of scriptData.scenes) {
+    const label = s.progress_label;
+    if (label && !labels.includes(label)) labels.push(label);
+  }
+  const scene = scriptData.timing.scenes.find((s) => now >= s.start && now < s.end);
+  if (!scene) return 0;
+  const label = scriptData.scenes[scene.index].progress_label;
+  const idx = labels.indexOf(label ?? "");
+  const items = scriptData.progress_items.length;
+  return Math.min(items - 1, Math.max(0, Math.round((idx / Math.max(1, labels.length - 1)) * (items - 1))));
+};
+
+const ProgressHud: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const now = frame / fps;
+  // hide during the hook so the opening frame is clean
+  if (now < scriptData.timing.scenes[0].end - 0.5) return null;
+  return <ProgressTracker items={scriptData.progress_items} currentIndex={progressIndexAt(now)} />;
+};
+
+export const FormatVideo: React.FC = () => {
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ background: "#081c33" }}>
+      <FontFaces />
+      {scriptData.timing.scenes.map((timing) => {
+        const scene = scriptData.scenes[timing.index];
+        const from = Math.round(timing.start * fps);
+        const duration = Math.max(1, Math.round((timing.end - timing.start) * fps));
+        return (
+          <Sequence key={timing.index} from={from} durationInFrames={duration}>
+            <Backdrop variant={backdropFor(timing.type)} />
+            <SceneVisual scene={scene} timing={timing} />
+          </Sequence>
+        );
+      })}
+      <Stage />
+      <ProgressHud />
+      <Captions />
+      {allLines.map((line) => (
+        <Sequence key={line.id} from={Math.round(line.start * fps)} durationInFrames={Math.max(1, Math.ceil(line.duration * fps))}>
+          <Audio src={staticFile(line.file)} />
+        </Sequence>
+      ))}
+      <CountdownAudio />
+    </AbsoluteFill>
+  );
+};
+
+
+
+
+const CountdownAudio: React.FC = () => {
+  const { fps } = useVideoConfig();
+  return (
+    <>
+      {scriptData.timing.scenes
+        .filter((s) => s.countdown_start != null)
+        .map((s) => {
+          const start = s.countdown_start ?? 0;
+          return (
+            <React.Fragment key={`cd-${s.index}`}>
+              {Array.from({ length: s.countdown_seconds }, (_, i) => (
+                <Sequence key={i} from={Math.round((start + i) * fps)} durationInFrames={Math.round(0.2 * fps)}>
+                  <Audio src={staticFile("audio/format/tick.wav")} volume={0.7} />
+                </Sequence>
+              ))}
+              <Sequence from={Math.round((start + s.countdown_seconds) * fps)} durationInFrames={Math.round(0.6 * fps)}>
+                <Audio src={staticFile("audio/format/ding.wav")} volume={0.8} />
+              </Sequence>
+            </React.Fragment>
+          );
+        })}
+    </>
+  );
+};

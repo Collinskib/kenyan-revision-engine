@@ -242,3 +242,28 @@ Use `src/revision_engine/cartoonplay.py` for funny dialogue-driven revision play
 - Heavy MP4 rendering belongs in `.github/workflows/remotion-character-validation.yml` on GitHub Actions, not on the laptop. Do not commit or upload rendered MP4 artifacts; optional review copies go directly to private YouTube.
 - Remotion is free only for individuals/organizations up to 3 people; reassess licensing before larger commercial use.
 - `remotion.config.ts` deliberately uses webpack (`Config.setRspack(false)`) because npm's optional `@rspack/binding` install is fragile on some networks. Do not switch back without verifying a clean `npm ci` and render locally.
+
+## CBC education-hub intelligence engine — installed 2026-12-19
+
+Strategy source: ChatGPT consultation (visible-CDP session, transcript-driven). The channel expands from exam-revision-only into a broader CBC/CBE educational hub. Architecture rule: **intelligence decides WHAT to teach, the creative engine decides HOW, production just executes** — keep them separate.
+
+### Tools (all use `data/research.sqlite`, independent of learning.sqlite)
+
+1. `tools/outlier_research.py` — yt-dlp YouTube outlier research:
+   - `discover` — searches the query library `research-queries.json` (groups: curriculum_subject, notes_resources, learning_difficulties, assessment_exam, parent_teacher, career_pathways) via `ytsearchN:` flat-playlist, commits per query.
+   - `enrich` — full metadata per video (views, subs, chapters, tags, description) + snapshots for velocity. Never overwrite stats — snapshots power view-velocity.
+   - `score` — composite percentile score: 0.35·P(channel-relative ratio) + 0.25·P(views/sub) + 0.20·P(views/day) + 0.10·P(engagement) + 0.10·Kenya-relevance. >90th percentile = investigate, >95th = production candidate.
+   - `transcripts` — pulls auto/creator captions for top outliers. Use them for audience questions/gaps, NEVER to copy scripts.
+   - `report` — ranked table + `data/research/outlier-report.json`.
+2. `tools/gsc_mining.py` — mwalimuease.com Search Console mining (service account at `~/.config/claude-seo/google-api.json`, read-only, never copy creds into repo): `pull` (paginated, query dimension), `classify` (intent groups, grade, subject, audience), `report` (top queries, high-imp-low-CTR opportunities, demand by subject/audience). Needs PyJWT + cryptography in the venv.
+3. `tools/topic_opportunities.py` — cross-references GSC demand with YouTube outlier evidence: T = 0.25·GSC + 0.25·YouTube + 0.15·Freshness + 0.15·Curriculum + 0.10·Kenya + 0.10·Production. Bands: 80+ priority, 65-79 queue, 50-64 research, <50 defer. GSC-strong+YouTube-weak = underserved bonus.
+4. `tools/topic_record.py` — generates the topic-record contract JSON in `data/topic-records/`: grade/subject/audience/scores/video_format/format_beats/learning_objectives (empty until curriculum research fills them — scriptwriters must NOT invent them). Six formats: visual_explainer, character_debate, solve_with_me, story_driven, pathway_guide, teacher_parent_guide.
+5. `tools/research_cycle.py` — runs the whole pipeline (discover → enrich → score → transcripts → gsc → opportunities → reports). Weekly for the full cycle; enrich/score can run more often.
+
+### Key data caveat (verified 2026-12-19)
+
+mwalimuease GSC demand is overwhelmingly transactional (KJSEA results/placement, ~900k impressions) NOT curriculum-content — the site barely ranks for learning-content queries yet. Treat GSC as one signal, never the sole topic source; maintain an independent curriculum-coverage list so the algorithm doesn't just echo what the site already ranks for.
+
+### ChatGPT consultation channel
+
+ChatGPT is drivable in the user's visible Chrome tab: `tools/chatgpt_driver.py` (ask/read/status) — uses `tools/cdp.py`, NEVER closes the user's tabs (`detach()` not `close()`). The composer is a ProseMirror `.ProseMirror[contenteditable]` div (no `#prompt-textarea` id in the new UI); insert via `document.execCommand('insertText')` after focus, send via `button[data-testid="send-button"]` or aria-label Send. Response completion = stop-button gone + assistant text stable across polls. Full strategy transcript: the consultation covered outlier research, GSC mining, non-boring scripts/Remotion, content pillars, and a 4-week roadmap (weeks 2-4: creative engine, Remotion motion vocabulary, feedback engine — still to implement).

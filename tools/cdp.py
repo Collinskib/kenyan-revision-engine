@@ -57,11 +57,16 @@ class Tab:
         with open(path, "wb") as f:
             f.write(base64.b64decode(r["data"]))
 
-    def close(self):
+    def detach(self):
+        """Detach from the tab WITHOUT closing it in the browser."""
         try:
             self.ws.close()
         except Exception:
             pass
+
+    def close(self):
+        """Close the actual browser tab — only use for tabs you created."""
+        self.detach()
         urllib.request.urlopen(f"{DEBUG}/json/close/{self.id}", timeout=5)
 
 if __name__ == "__main__":
