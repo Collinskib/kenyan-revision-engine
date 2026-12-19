@@ -267,3 +267,35 @@ mwalimuease GSC demand is overwhelmingly transactional (KJSEA results/placement,
 ### ChatGPT consultation channel
 
 ChatGPT is drivable in the user's visible Chrome tab: `tools/chatgpt_driver.py` (ask/read/status) — uses `tools/cdp.py`, NEVER closes the user's tabs (`detach()` not `close()`). The composer is a ProseMirror `.ProseMirror[contenteditable]` div (no `#prompt-textarea` id in the new UI); insert via `document.execCommand('insertText')` after focus, send via `button[data-testid="send-button"]` or aria-label Send. Response completion = stop-button gone + assistant text stable across polls. Full strategy transcript: the consultation covered outlier research, GSC mining, non-boring scripts/Remotion, content pillars, and a 4-week roadmap (weeks 2-4: creative engine, Remotion motion vocabulary, feedback engine — still to implement).
+
+## CBC education-hub format-video pipeline — installed 2026-12-21
+
+The channel pivots from pure revision to a CBC curriculum education hub. Architecture
+(research → scripting → rendering) follows the ChatGPT consultation saved in
+`data/chatgpt-*` — separate intelligence, creative, and production engines:
+
+1. **Intelligence**: `tools/outlier_research.py` (yt-dlp niche discovery + composite
+   outlier scoring), `tools/gsc_mining.py` (mwalimuease Search Console demand),
+   `tools/topic_opportunities.py` (cross-referenced topic scoring),
+   `tools/topic_record.py` (topic-record contract JSON linking research to scripting).
+   `tools/research_cycle.py` runs the whole chain weekly. Data in `data/research.sqlite`.
+2. **Creative**: `src/revision_engine/creative.py` — six script-format generators
+   (solve_with_me, visual_explainer, pathway_guide, character_debate, story_driven,
+   teacher_parent_guide) producing scene JSON. `tools/build_format_script.py` builds a
+   production script from topic record + curriculum content.
+3. **Production**: GitHub Actions `.github/workflows/format-video-production.yml` —
+   audio via `tools/generate_format_audio.py` (measured durations drive scene timing,
+   never guess), Remotion renders `remotion/src/FormatVideo.tsx`, QA frames +
+   contact sheet, branded thumbnail via `tools/format_thumbnail.py` (same winner
+   rules as the thumbnail workflow — the workflow applies to format videos too),
+   private YouTube upload with thumbnail set.
+4. **Feedback**: `tools/register_format_video.py` registers videos in learning.sqlite
+   with format/pillar/audience/topic metadata so analytics can compare formats.
+
+Key rendering rules learned:
+- Characters must NOT freeze in one position — `STAGE_DIRECTIONS` in FormatVideo.tsx
+  moves them per scene type with eased transitions (user feedback 2026-12-21).
+- CountdownRing is position-neutral; callers control placement. In quiz scenes the
+  ring sits beside the options grid, never on top of it (lesson: overlap defect in
+  the first production shipped to public).
+- User's internet is slow: all heavy rendering/uploads run on GitHub Actions, never locally.

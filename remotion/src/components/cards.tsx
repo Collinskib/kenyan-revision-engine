@@ -109,7 +109,7 @@ export const CountdownRing: React.FC<{
   const r = size / 2 - 18;
   const circumference = 2 * Math.PI * r;
   return (
-    <div style={{ position: "absolute", left: "50%", top: "56%", transform: "translate(-50%,-50%)", zIndex: 32 }}>
+    <div style={{ position: "relative", zIndex: 32 }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
         <circle cx={size / 2} cy={size / 2} r={r} fill="rgba(7,25,44,0.82)" stroke="#234a75" strokeWidth={10} />
         <circle
@@ -130,7 +130,7 @@ export const CountdownRing: React.FC<{
           dominantBaseline="middle"
           textAnchor="middle"
           fontFamily={DISPLAY}
-          fontSize={110}
+          fontSize={Math.round(size * 0.39)}
           fill="#ffffff"
         >
           {displayNumber > 0 ? displayNumber : "GO"}
@@ -142,7 +142,7 @@ export const CountdownRing: React.FC<{
           textAlign: "center",
           fontFamily: BODY,
           color: "#ffe9ad",
-          fontSize: 21,
+          fontSize: Math.max(15, Math.round(size * 0.075)),
           letterSpacing: 2.5,
           background: "rgba(7,25,44,0.75)",
           borderRadius: 12,

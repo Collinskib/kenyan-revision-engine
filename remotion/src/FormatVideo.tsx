@@ -128,7 +128,9 @@ const SceneVisual: React.FC<{
       <>
         <ProblemCard problem={v.problem} compact />
         {timing.countdown_start != null ? (
-          <CountdownRing secondsTotal={timing.countdown_seconds} startSec={(timing.countdown_start ?? 0) - timing.start} />
+          <div style={{ position: "absolute", left: "50%", top: "56%", transform: "translate(-50%,-50%)", zIndex: 32 }}>
+            <CountdownRing secondsTotal={timing.countdown_seconds} startSec={(timing.countdown_start ?? 0) - timing.start} />
+          </div>
         ) : null}
       </>
     );
@@ -184,12 +186,16 @@ const SceneVisual: React.FC<{
     const now = nowAbs;
     const reveal = timing.countdown_start != null && now >= timing.countdown_start + timing.countdown_seconds + 0.4;
     return (
-      <div style={{ position: "absolute", left: "50%", top: "42%", transform: "translate(-50%,-50%)", zIndex: 30 }}>
-        <QuizCard question={v.question} options={v.options ?? []} answer={v.answer ?? ""} reveal={reveal} />
+      <>
+        <div style={{ position: "absolute", left: "44%", top: "42%", transform: "translate(-50%,-50%)", zIndex: 30 }}>
+          <QuizCard question={v.question} options={v.options ?? []} answer={v.answer ?? ""} reveal={reveal} />
+        </div>
         {timing.countdown_start != null ? (
-          <CountdownRing secondsTotal={timing.countdown_seconds} startSec={(timing.countdown_start ?? 0) - timing.start} size={200} />
+          <div style={{ position: "absolute", right: 70, top: "50%", transform: "translateY(-50%)", zIndex: 34, width: 190 }}>
+            <CountdownRing secondsTotal={timing.countdown_seconds} startSec={(timing.countdown_start ?? 0) - timing.start} size={190} />
+          </div>
         ) : null}
-      </div>
+      </>
     );
   }
 
@@ -246,21 +252,93 @@ const ConceptCard: React.FC<{ readonly title?: string; readonly body: string; re
   );
 };
 
-/** Characters staged per scene: teacher left, learner right, dimmed when silent for a whole scene. */
+type Pose = { x: number; y: number; scale: number };
+
+/**
+ * Stage directions per scene type — characters must not freeze in one place all video.
+ * Positions are for 1280x720 with ~300px sprites; scale adds depth. Transitions between
+ * poses are eased over the first 0.8s of each scene, so movement reads as intentional
+ * blocking rather than jump cuts.
+ */
+const STAGE_DIRECTIONS: Record<string, { teacher: Pose; learner: Pose }> = {
+  hook: {
+    teacher: { x: 120, y: 390, scale: 1.0 },
+    learner: { x: 830, y: 400, scale: 1.0 },
+  },
+  challenge: {
+    teacher: { x: 40, y: 395, scale: 0.94 },
+    learner: { x: 950, y: 405, scale: 1.0 },
+  },
+  thinking_pause: {
+    // learner's moment — spotlight center stage, teacher steps back
+    teacher: { x: -40, y: 430, scale: 0.78 },
+    learner: { x: 880, y: 395, scale: 1.08 },
+  },
+  progressive_solution: {
+    // teacher presents the steps front-left, learner watches from right
+    teacher: { x: 60, y: 385, scale: 1.04 },
+    learner: { x: 965, y: 425, scale: 0.88 },
+  },
+  exam_tip: {
+    teacher: { x: 100, y: 395, scale: 0.96 },
+    learner: { x: 900, y: 420, scale: 0.9 },
+  },
+  knowledge_check: {
+    // learner faces the quiz, teacher retreats to the side
+    teacher: { x: -30, y: 420, scale: 0.82 },
+    learner: { x: 940, y: 395, scale: 1.04 },
+  },
+  recap: {
+    teacher: { x: 130, y: 390, scale: 0.98 },
+    learner: { x: 850, y: 400, scale: 0.98 },
+  },
+  disagreement: {
+    teacher: { x: 100, y: 395, scale: 1.0 },
+    learner: { x: 850, y: 395, scale: 1.0 },
+  },
+  default: {
+    teacher: { x: 80, y: 395, scale: 1.0 },
+    learner: { x: 900, y: 400, scale: 1.0 },
+  },
+};
+
+const TRANSITION_SEC = 0.8;
+
+const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+
+const lerpPose = (a: Pose, b: Pose, t: number): Pose => ({
+  x: a.x + (b.x - a.x) * t,
+  y: a.y + (b.y - a.y) * t,
+  scale: a.scale + (b.scale - a.scale) * t,
+});
+
+/** Characters move to per-scene positions with eased transitions; dimmed when silent all scene. */
 const Stage: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const now = frame / fps;
-  const scene = scriptData.timing.scenes.find((s) => now >= s.start && now < s.end);
-  const sceneSpeakers = scene ? scriptData.scenes[scene.index].lines.map((l) => l.speaker) : [];
+  const scenes = scriptData.timing.scenes;
+  const idx = scenes.findIndex((s) => now >= s.start && now < s.end);
+  const scene = idx >= 0 ? scenes[idx] : null;
+  if (!scene) return null;
+  const type = scriptData.scenes[scene.index].type;
+  const target = STAGE_DIRECTIONS[type] ?? STAGE_DIRECTIONS.default;
+  // pose of the previous scene (or initial) to glide from
+  const prevType = idx > 0 ? scriptData.scenes[scenes[idx - 1].index].type : "default";
+  const prev = STAGE_DIRECTIONS[prevType] ?? STAGE_DIRECTIONS.default;
+  const intoScene = now - scene.start;
+  const t = ease(Math.min(1, intoScene / TRANSITION_SEC));
+  const teacherPose = lerpPose(prev.teacher, target.teacher, t);
+  const learnerPose = lerpPose(prev.learner, target.learner, t);
+  const sceneSpeakers = scriptData.scenes[scene.index].lines.map((l) => l.speaker);
   const teacherInScene = sceneSpeakers.includes(teacher);
   const learnerInScene = sceneSpeakers.includes(learner);
-  const teacherOpacity = scene ? (teacherInScene ? 1 : 0.4) : 1;
-  const learnerOpacity = scene ? (learnerInScene ? 1 : 0.4) : 1;
+  const teacherOpacity = teacherInScene ? 1 : 0.4;
+  const learnerOpacity = learnerInScene ? 1 : 0.4;
   return (
     <>
-      <CharacterSprite character={teacher} seconds={now} lines={allLines} x={36} y={390} width={310} height={310} opacity={teacherOpacity} />
-      <CharacterSprite character={learner} seconds={now} lines={allLines} x={920} y={400} width={300} height={300} flip opacity={learnerOpacity} />
+      <CharacterSprite character={teacher} seconds={now} lines={allLines} x={teacherPose.x} y={teacherPose.y} scale={teacherPose.scale} width={310} height={310} opacity={teacherOpacity} />
+      <CharacterSprite character={learner} seconds={now} lines={allLines} x={learnerPose.x} y={learnerPose.y} scale={learnerPose.scale} width={300} height={300} flip opacity={learnerOpacity} />
     </>
   );
 };

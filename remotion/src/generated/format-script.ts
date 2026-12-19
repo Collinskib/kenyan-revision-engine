@@ -132,6 +132,32 @@ export const scriptData = {
       "countdown_seconds": 0
     },
     {
+      "type": "knowledge_check",
+      "lines": [
+        {
+          "speaker": "professor_worm",
+          "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out."
+        },
+        {
+          "speaker": "professor_worm",
+          "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it."
+        }
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "question": "A bag costs KSh 800 with 10% off. What do you pay?",
+        "options": [
+          "KSh 720",
+          "KSh 790",
+          "KSh 700",
+          "KSh 880"
+        ],
+        "answer": "KSh 720"
+      },
+      "progress_label": "Check yourself",
+      "countdown_seconds": 5
+    },
+    {
       "type": "recap",
       "lines": [
         {
@@ -154,8 +180,8 @@ export const scriptData = {
   ],
   "timing": {
     "fps": 30,
-    "total_seconds": 68.269,
-    "duration_frames": 2048,
+    "total_seconds": 92.166,
+    "duration_frames": 2765,
     "scenes": [
       {
         "index": 0,
@@ -199,9 +225,17 @@ export const scriptData = {
       },
       {
         "index": 5,
-        "type": "recap",
+        "type": "knowledge_check",
         "start": 54.585,
-        "end": 67.469,
+        "end": 78.483,
+        "countdown_start": 63.15,
+        "countdown_seconds": 5
+      },
+      {
+        "index": 6,
+        "type": "recap",
+        "start": 78.483,
+        "end": 91.366,
         "countdown_start": null,
         "countdown_seconds": 0
       }
@@ -291,11 +325,31 @@ export const scriptData = {
         "id": "s05-l00",
         "scene": 5,
         "speaker": "professor_worm",
-        "text": "Remember: percent means per hundred. Write it over one hundred, multiply by the quantity, and for discounts, subtract what you save. That small percentage just saved you three hundred shillings \u2014 never ignore it again.",
+        "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out.",
         "file": "audio/format/s05-l00.wav",
         "start": 54.585,
+        "duration": 8.264,
+        "end": 62.85
+      },
+      {
+        "id": "s05-l01",
+        "scene": 5,
+        "speaker": "professor_worm",
+        "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it.",
+        "file": "audio/format/s05-l01.wav",
+        "start": 69.15,
+        "duration": 8.433,
+        "end": 77.583
+      },
+      {
+        "id": "s06-l00",
+        "scene": 6,
+        "speaker": "professor_worm",
+        "text": "Remember: percent means per hundred. Write it over one hundred, multiply by the quantity, and for discounts, subtract what you save. That small percentage just saved you three hundred shillings \u2014 never ignore it again.",
+        "file": "audio/format/s06-l00.wav",
+        "start": 78.483,
         "duration": 11.983,
-        "end": 66.569
+        "end": 90.466
       }
     ]
   }

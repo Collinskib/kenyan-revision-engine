@@ -20,6 +20,10 @@ on:
         required: true
         default: true
         type: boolean
+      thumbnail_hook:
+        description: Short curiosity text for the thumbnail price-tag (e.g. "20% OFF!"); empty for none
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -135,6 +139,15 @@ jobs:
               print('contact sheet:',sheet.size)
           PY
 
+      - name: Generate branded thumbnail
+        run: |
+          HOOK="${{ inputs.thumbnail_hook }}"
+          if [ -n "$HOOK" ]; then
+            python tools/format_thumbnail.py "data/${{ inputs.production_key }}/scenes-script.json"               --out "data/${{ inputs.production_key }}/thumbnail.png" --hook "$HOOK"
+          else
+            python tools/format_thumbnail.py "data/${{ inputs.production_key }}/scenes-script.json"               --out "data/${{ inputs.production_key }}/thumbnail.png"
+          fi
+
       - name: Write private-upload metadata
         working-directory: remotion
         run: |
@@ -156,6 +169,7 @@ jobs:
             'category_id':'27',
             'privacy':'private',
             'production_key':'${{ inputs.production_key }}',
+            'thumbnail_path':'data/${{ inputs.production_key }}/thumbnail.png',
           }
           with open('../data/${{ inputs.production_key }}/upload-metadata.json','w') as fh:
             json.dump(payload,fh,indent=2)
