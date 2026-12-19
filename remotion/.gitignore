@@ -8,3 +8,13 @@ dist
 # OpenMoji sprites cannot be regenerated without their network sources).
 out
 public/audio/
+# SFX are committed source assets (synthesized once, cannot regenerate without the recipe)
+!public/audio/format/pop.wav
+!public/audio/format/boing.wav
+!public/audio/format/chime.wav
+!public/audio/format/success.wav
+!public/audio/format/whoosh.wav
+!public/audio/format/pencil-loop.wav
+!public/audio/format/pencil-writing.wav
+!public/audio/format/tick.wav
+!public/audio/format/ding.wav
