@@ -73,21 +73,16 @@ jobs:
       - name: Build scene script from topic record + curriculum
         run: |
           LAYOUT="${{ inputs.layout }}"
+          CAST_ARGS=""
+          [ -n "${{ inputs.teacher }}" ] && CAST_ARGS="$CAST_ARGS --teacher ${{ inputs.teacher }}"
+          [ -n "${{ inputs.learner }}" ] && CAST_ARGS="$CAST_ARGS --learner ${{ inputs.learner }}"
           if [ -n "$LAYOUT" ]; then
-            python tools/build_format_script.py \
-              "${{ inputs.topic_record }}" \
-              "${{ inputs.curriculum }}" \
-              "data/${{ inputs.production_key }}/scenes-script.json" \
-              --layout "$LAYOUT"
-          else
-            CAST_ARGS=""
-            [ -n "${{ inputs.teacher }}" ] && CAST_ARGS="$CAST_ARGS --teacher ${{ inputs.teacher }}"
-            [ -n "${{ inputs.learner }}" ] && CAST_ARGS="$CAST_ARGS --learner ${{ inputs.learner }}"
-            python tools/build_format_script.py \
-              "${{ inputs.topic_record }}" \
-              "${{ inputs.curriculum }}" \
-              "data/${{ inputs.production_key }}/scenes-script.json" $CAST_ARGS
+            CAST_ARGS="$CAST_ARGS --layout $LAYOUT"
           fi
+          python tools/build_format_script.py \
+            "${{ inputs.topic_record }}" \
+            "${{ inputs.curriculum }}" \
+            "data/${{ inputs.production_key }}/scenes-script.json" $CAST_ARGS
 
       - name: Generate character sprites
         run: python tools/export_character_sprites.py
