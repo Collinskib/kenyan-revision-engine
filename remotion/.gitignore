@@ -3,8 +3,8 @@ dist
 .DS_Store
 .env
 
-# Ignore rendered output and generated media assets. The Python tools regenerate
-# character PNGs and validation audio before local or CI renders.
+# Ignore rendered output and generated media assets. Validation audio regenerates
+# before local or CI renders; character PNGs are committed source assets (the forged
+# OpenMoji sprites cannot be regenerated without their network sources).
 out
-public/characters/
 public/audio/
