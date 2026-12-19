@@ -208,14 +208,16 @@ def direct(record: dict, content: dict, script: dict) -> dict:
         if any(s["type"] == stype for s in scenes):
             closeups.append({"scene_type": stype, "focus": focus, "when": "reaction"})
 
-    # dramatized shopkeeper — market worlds get a third cast member behind the
-    # counter during hook/challenge, so the shopping context is acted, not just told
+    # dramatized shopkeeper — whoever the creative engine cast as the third voice
+    # (lines whose speaker is neither teacher nor learner). deriving it from the
+    # script guarantees the on-screen sprite and the voice are the same character.
     shopkeeper = None
     if environment == "market":
         cast = meta.get("cast") or {}
-        pool = [c for c in ("lion", "goat", "turtle", "owl", "rabbit", "chick") if c not in (cast.get("teacher"), cast.get("learner"))]
-        if pool:
-            shopkeeper = {"character": pool[_seed(seed_key, "shopkeeper") % len(pool)], "scenes": ["hook", "challenge"]}
+        mains = {cast.get("teacher"), cast.get("learner")}
+        extras = sorted({l["speaker"] for s in scenes for l in s["lines"]} - mains)
+        if extras:
+            shopkeeper = {"character": extras[0], "scenes": ["hook", "challenge"]}
 
     # recompute closeups for leaner_explains regardless of reactions
 

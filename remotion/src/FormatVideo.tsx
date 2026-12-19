@@ -491,6 +491,14 @@ export const FormatVideo: React.FC = () => {
                     ? direction.shopkeeper.character
                     : null
                 }
+                shopkeeperLines={
+                  direction?.shopkeeper
+                    ? allLines
+                        .filter((l) => l.scene === timing.index && l.speaker === direction.shopkeeper!.character)
+                        .map((l) => ({ start: l.start, end: l.end }))
+                    : []
+                }
+                sceneStart={timing.start}
               />
             ) : (
               <Backdrop variant={backdropFor(timing.type)} />

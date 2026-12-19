@@ -1,5 +1,5 @@
 import React from "react";
-import { Img, staticFile, useCurrentFrame } from "remotion";
+import { Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 
 /**
  * Illustrated flat-vector environments — the anti-void. Each environment is a
@@ -148,11 +148,17 @@ export const Environment: React.FC<{
   palette?: string; // key into PALETTES
   foreground?: boolean; // render only foreground depth layer
   shopkeeper?: string | null; // character name — stands behind the market counter
-}> = ({ env, palette = "day", foreground = false, shopkeeper = null }) => {
+  shopkeeperLines?: readonly { start: number; end: number }[]; // composition-seconds for talk sync
+  sceneStart?: number;
+}> = ({ env, palette = "day", foreground = false, shopkeeper = null, shopkeeperLines = [], sceneStart = 0 }) => {
   const frame = useCurrentFrame();
   const p = PALETTES[palette] ?? PALETTES.day;
   const drift = Math.sin(frame / 90) * 14;
   const bob = Math.sin(frame / 18) * 2.5;
+  const { fps } = useVideoConfig();
+  const nowSec = sceneStart + frame / fps;
+  const skTalking = shopkeeperLines.some((l) => nowSec >= l.start && nowSec <= l.end);
+  const skPulse = skTalking ? 1 + Math.abs(Math.sin(frame / 4.5)) * 0.05 : 1;
 
   // foreground depth layer — rendered separately above characters
   if (foreground) {
@@ -252,7 +258,7 @@ export const Environment: React.FC<{
           }}
         >
           <Img
-            src={staticFile(`characters/${shopkeeper}-neutral.png`)}
+            src={staticFile(`characters/${shopkeeper}-${skTalking ? "talk" : "neutral"}.png`)}
             style={{
               position: "absolute",
               left: -12,
@@ -260,6 +266,8 @@ export const Environment: React.FC<{
               width: 190,
               height: 190,
               objectFit: "cover",
+              transform: `scale(${skPulse})`,
+              transformOrigin: "50% 100%",
             }}
           />
         </div>

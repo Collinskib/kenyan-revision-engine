@@ -26,7 +26,8 @@ export const scriptData = {
   ],
   "characters": {
     "teacher": "professor_worm",
-    "learner": "chick"
+    "learner": "chick",
+    "shopkeeper": "goat"
   },
   "progress_items": [
     "What percent means",
@@ -39,11 +40,15 @@ export const scriptData = {
       "type": "hook",
       "lines": [
         {
+          "speaker": "goat",
+          "text": "Selling cheap! Twenty percent off everything in my shop today \u2014 come and buy before the stock finishes!"
+        },
+        {
           "speaker": "professor_worm",
           "text": "A shop in town is shouting twenty percent off everything. Kifaranga, is that worth rushing for, or is it just noise?"
         },
         {
-          "speaker": "kuku",
+          "speaker": "chick",
           "text": "Twenty percent? That sounds tiny. Why is everyone running there?"
         }
       ],
@@ -90,6 +95,10 @@ export const scriptData = {
         {
           "speaker": "professor_worm",
           "text": "Here is a real one. A football costs one thousand five hundred shillings. The shop gives twenty percent off. How much do you actually pay?"
+        },
+        {
+          "speaker": "goat",
+          "text": "The price is fair, customer. The discount is real \u2014 but only for those who know what it means!"
         }
       ],
       "visual": {
@@ -127,7 +136,7 @@ export const scriptData = {
           "text": "Step two. Find the discount: twenty over one hundred, times one thousand five hundred. That is three hundred shillings off."
         },
         {
-          "speaker": "kuku",
+          "speaker": "chick",
           "text": "So I subtract! One thousand five hundred minus three hundred \u2014 I pay one thousand two hundred!"
         }
       ],
@@ -175,7 +184,7 @@ export const scriptData = {
       "type": "learner_explains",
       "lines": [
         {
-          "speaker": "kuku",
+          "speaker": "chick",
           "text": "So basically \u2014 percent just means per hundred. Twenty percent is twenty out of every hundred. You multiply to get the discount, then subtract it from the price. That is what you actually pay."
         },
         {
@@ -218,70 +227,70 @@ export const scriptData = {
   ],
   "timing": {
     "fps": 30,
-    "total_seconds": 136.107,
-    "duration_frames": 4083,
+    "total_seconds": 146.804,
+    "duration_frames": 4404,
     "scenes": [
       {
         "index": 0,
         "type": "hook",
         "start": 1.2,
-        "end": 13.668,
+        "end": 19.244,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 1,
         "type": "knowledge_check",
-        "start": 13.668,
-        "end": 44.627,
-        "countdown_start": 19.58,
+        "start": 19.244,
+        "end": 50.204,
+        "countdown_start": 25.157,
         "countdown_seconds": 6
       },
       {
         "index": 2,
         "type": "challenge",
-        "start": 44.627,
-        "end": 54.371,
+        "start": 50.204,
+        "end": 65.348,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 3,
         "type": "thinking_pause",
-        "start": 54.371,
-        "end": 69.225,
-        "countdown_start": 61.775,
+        "start": 65.348,
+        "end": 80.202,
+        "countdown_start": 72.752,
         "countdown_seconds": 6
       },
       {
         "index": 4,
         "type": "progressive_solution",
-        "start": 69.225,
-        "end": 90.008,
+        "start": 80.202,
+        "end": 100.894,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 5,
         "type": "exam_tip",
-        "start": 90.008,
-        "end": 104.784,
+        "start": 100.894,
+        "end": 115.671,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 6,
         "type": "learner_explains",
-        "start": 104.784,
-        "end": 122.424,
+        "start": 115.671,
+        "end": 133.12,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 7,
         "type": "recap",
-        "start": 122.424,
-        "end": 135.307,
+        "start": 133.12,
+        "end": 146.004,
         "countdown_start": null,
         "countdown_seconds": 0
       }
@@ -290,22 +299,32 @@ export const scriptData = {
       {
         "id": "s00-l00",
         "scene": 0,
-        "speaker": "professor_worm",
-        "text": "A shop in town is shouting twenty percent off everything. Kifaranga, is that worth rushing for, or is it just noise?",
+        "speaker": "goat",
+        "text": "Selling cheap! Twenty percent off everything in my shop today \u2014 come and buy before the stock finishes!",
         "file": "audio/format/s00-l00.wav",
         "start": 1.2,
-        "duration": 6.497,
-        "end": 7.697
+        "duration": 5.2,
+        "end": 6.4
       },
       {
         "id": "s00-l01",
         "scene": 0,
-        "speaker": "kuku",
-        "text": "Twenty percent? That sounds tiny. Why is everyone running there?",
+        "speaker": "professor_worm",
+        "text": "A shop in town is shouting twenty percent off everything. Kifaranga, is that worth rushing for, or is it just noise?",
         "file": "audio/format/s00-l01.wav",
-        "start": 8.147,
-        "duration": 4.621,
-        "end": 12.768
+        "start": 6.85,
+        "duration": 6.497,
+        "end": 13.347
+      },
+      {
+        "id": "s00-l02",
+        "scene": 0,
+        "speaker": "chick",
+        "text": "Twenty percent? That sounds tiny. Why is everyone running there?",
+        "file": "audio/format/s00-l02.wav",
+        "start": 13.797,
+        "duration": 4.547,
+        "end": 18.344
       },
       {
         "id": "s01-l00",
@@ -313,9 +332,9 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Before I teach you anything, test yourself. No pressure \u2014 I just want to see what you already know.",
         "file": "audio/format/s01-l00.wav",
-        "start": 13.668,
+        "start": 19.244,
         "duration": 5.612,
-        "end": 19.28
+        "end": 24.857
       },
       {
         "id": "s01-l01",
@@ -323,9 +342,9 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out.",
         "file": "audio/format/s01-l01.wav",
-        "start": 26.58,
+        "start": 32.157,
         "duration": 8.264,
-        "end": 34.844
+        "end": 40.421
       },
       {
         "id": "s01-l02",
@@ -333,9 +352,9 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it.",
         "file": "audio/format/s01-l02.wav",
-        "start": 35.294,
+        "start": 40.871,
         "duration": 8.433,
-        "end": 43.727
+        "end": 49.304
       },
       {
         "id": "s02-l00",
@@ -343,9 +362,19 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Here is a real one. A football costs one thousand five hundred shillings. The shop gives twenty percent off. How much do you actually pay?",
         "file": "audio/format/s02-l00.wav",
-        "start": 44.627,
+        "start": 50.204,
         "duration": 8.844,
-        "end": 53.471
+        "end": 59.048
+      },
+      {
+        "id": "s02-l01",
+        "scene": 2,
+        "speaker": "goat",
+        "text": "The price is fair, customer. The discount is real \u2014 but only for those who know what it means!",
+        "file": "audio/format/s02-l01.wav",
+        "start": 59.498,
+        "duration": 4.95,
+        "end": 64.448
       },
       {
         "id": "s03-l00",
@@ -353,9 +382,9 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Pause and try it yourself first. Twenty percent of one thousand five hundred \u2014 then subtract. You have five seconds.",
         "file": "audio/format/s03-l00.wav",
-        "start": 54.371,
+        "start": 65.348,
         "duration": 7.104,
-        "end": 61.475
+        "end": 72.452
       },
       {
         "id": "s04-l00",
@@ -363,9 +392,9 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Step one. Percent simply means per hundred. So twenty percent means twenty out of every hundred.",
         "file": "audio/format/s04-l00.wav",
-        "start": 69.225,
+        "start": 80.202,
         "duration": 5.973,
-        "end": 75.198
+        "end": 86.175
       },
       {
         "id": "s04-l01",
@@ -373,19 +402,19 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Step two. Find the discount: twenty over one hundred, times one thousand five hundred. That is three hundred shillings off.",
         "file": "audio/format/s04-l01.wav",
-        "start": 75.648,
+        "start": 86.625,
         "duration": 7.506,
-        "end": 83.153
+        "end": 94.13
       },
       {
         "id": "s04-l02",
         "scene": 4,
-        "speaker": "kuku",
+        "speaker": "chick",
         "text": "So I subtract! One thousand five hundred minus three hundred \u2014 I pay one thousand two hundred!",
         "file": "audio/format/s04-l02.wav",
-        "start": 83.603,
-        "duration": 5.504,
-        "end": 89.108
+        "start": 94.58,
+        "duration": 5.414,
+        "end": 99.994
       },
       {
         "id": "s05-l00",
@@ -393,19 +422,19 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten \u2014 use it to build twenty percent, thirty percent, any ten-multiple in seconds.",
         "file": "audio/format/s05-l00.wav",
-        "start": 90.008,
+        "start": 100.894,
         "duration": 13.876,
-        "end": 103.884
+        "end": 114.771
       },
       {
         "id": "s06-l00",
         "scene": 6,
-        "speaker": "kuku",
+        "speaker": "chick",
         "text": "So basically \u2014 percent just means per hundred. Twenty percent is twenty out of every hundred. You multiply to get the discount, then subtract it from the price. That is what you actually pay.",
         "file": "audio/format/s06-l00.wav",
-        "start": 104.784,
-        "duration": 11.888,
-        "end": 116.672
+        "start": 115.671,
+        "duration": 11.697,
+        "end": 127.368
       },
       {
         "id": "s06-l01",
@@ -413,9 +442,9 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Exactly. You just taught it better than I did \u2014 that is how you know it has stuck.",
         "file": "audio/format/s06-l01.wav",
-        "start": 117.122,
+        "start": 127.818,
         "duration": 4.402,
-        "end": 121.524
+        "end": 132.22
       },
       {
         "id": "s07-l00",
@@ -423,9 +452,9 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Remember: percent means per hundred. Write it over one hundred, multiply by the quantity, and for discounts, subtract what you save. That small percentage just saved you three hundred shillings \u2014 never ignore it again.",
         "file": "audio/format/s07-l00.wav",
-        "start": 122.424,
+        "start": 133.12,
         "duration": 11.983,
-        "end": 134.407
+        "end": 145.104
       }
     ]
   },
@@ -699,7 +728,7 @@ export const scriptData = {
       }
     ],
     "shopkeeper": {
-      "character": "lion",
+      "character": "goat",
       "scenes": [
         "hook",
         "challenge"

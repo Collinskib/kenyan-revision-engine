@@ -346,3 +346,7 @@ Key rendering rules learned:
 ## Format-video samples: YouTube upload paused — user-directed 2026-12-19
 
 While the format pipeline is being sharpened, do NOT upload format videos to YouTube. Dispatch `format-video-production.yml` with `upload_youtube=false`; the workflow uploads the MP4 + thumbnail + QA contact sheet + direction.json as run artifacts instead (14-day retention). Download locally with `gh run download <run-id> -n <artifact-name>`. Re-enable uploads only when the user explicitly says to continue. This user direction overrides the older no-artifacts media policy for format-video samples only (not the longform encrypted pipeline).
+
+## Shopkeeper dramatization — installed 2026-12-19
+
+Shopping-context content (shop/market/discount/price keywords) automatically gets a third cast voice: the shopkeeper shouts the offer in the hook and defends the price in the challenge, rendered behind the market-kiosk counter. Curriculum may override the generated lines with `shopkeeper_hook_line` / `shopkeeper_challenge_line` keys. NOTE: cast speaker ids ARE remapped in build_script (fixed 2026-12-19) — lines carry the cast character ids, not the curriculum defaults, so voices and talk-sync follow the cast.

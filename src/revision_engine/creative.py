@@ -486,8 +486,21 @@ def build_script(record: dict, content: dict, plan: ScenePlan | None = None) -> 
     # learner-name mentions in authored lines are rewritten to the cast learner
     cast = plan.extra.get("cast") or select_cast(record, seed_layout=plan.layout)
     characters = dict(content["characters"])
+    default_teacher = characters.get("teacher")
     default_learner = characters.get("learner")
     characters.update(cast)
+    # remap speaker ids to the cast — without this the cast sprites never talk-sync
+    # and the voices stay the default characters' regardless of who is on stage
+    speaker_remap = {}
+    if cast.get("teacher") and default_teacher and cast["teacher"] != default_teacher:
+        speaker_remap[default_teacher] = cast["teacher"]
+    if cast.get("learner") and default_learner and cast["learner"] != default_learner:
+        speaker_remap[default_learner] = cast["learner"]
+    if speaker_remap:
+        for scene in scenes:
+            for line in scene.lines:
+                if line.speaker in speaker_remap:
+                    line.speaker = speaker_remap[line.speaker]
     if cast.get("learner") != default_learner:
         old_name = CAST_DISPLAY_NAMES.get(default_learner, "")
         new_name = CAST_DISPLAY_NAMES.get(cast["learner"], "")
@@ -495,6 +508,34 @@ def build_script(record: dict, content: dict, plan: ScenePlan | None = None) -> 
             for scene in scenes:
                 for line in scene.lines:
                     line.text = line.text.replace(old_name, new_name)
+
+    # dramatized shopkeeper: shopping-context content gets a third voice — the
+    # shopkeeper shouts the offer in the hook and defends the price in the challenge.
+    # curriculum may override both lines; fallback derives the discount percent.
+    corpus = json.dumps(content).lower()
+    if any(k in corpus for k in ("shop", "market", "discount", "price", "shilling")):
+        pool = [c for c in ("lion", "goat", "turtle", "owl", "rabbit") if c not in (cast.get("teacher"), cast.get("learner"))]
+        if pool:
+            import hashlib as _hl
+            seed = int(_hl.sha256(("shopkeeper|" + (record.get("topic_key") or "")).encode()).hexdigest()[:8], 16)
+            shopkeeper = pool[seed % len(pool)]
+            import re as _re
+            pcts = _re.findall(r"(?<!\d)(\d{1,2})\s*%", json.dumps(content))
+            pct = pcts[0] if pcts else "twenty"
+            pct_words = {str(n): w for n, w in {"10": "ten", "15": "fifteen", "20": "twenty", "25": "twenty-five", "30": "thirty", "40": "forty", "50": "fifty"}.items()}.get(pct, pct)
+            hook_line = content.get("shopkeeper_hook_line") or (
+                f"Selling cheap! {pct_words.capitalize()} percent off everything in my shop today — "
+                f"come and buy before the stock finishes!"
+            )
+            challenge_line = content.get("shopkeeper_challenge_line") or (
+                "The price is fair, customer. The discount is real — but only for those who know what it means!"
+            )
+            characters["shopkeeper"] = shopkeeper
+            for scene in scenes:
+                if scene.type == "hook":
+                    scene.lines.insert(0, Line(speaker=shopkeeper, text=hook_line))
+                elif scene.type == "challenge":
+                    scene.lines.append(Line(speaker=shopkeeper, text=challenge_line))
 
     return {
         "meta": {
