@@ -8,13 +8,16 @@ export const scriptData = {
     "format": "solve_with_me",
     "audience": "Learner",
     "pillar": "subject_explainer",
-    "layout": "tip_early",
-    "layout_rationale": "tip_early: tip-first \u2014 the shortcut is the hook, the solution proves it \u2014 explicit override; enrichment ['misconception_trap', 'learner_explains', 'rapid_recap'] (3 of 3 eligible) seeded by topic+layout; est. total ~177s vs target 210s",
+    "layout": "quiz_first",
+    "layout_rationale": "quiz_first: prediction-first \u2014 viewers commit to an answer before the teaching \u2014 topic-seeded rotation (index 3 of 5 eligible); enrichment ['learner_explains'] (1 of 3 eligible) seeded by topic+layout; est. total ~146s vs target 210s",
     "enrichment": [
-      "misconception_trap",
-      "learner_explains",
-      "rapid_recap"
-    ]
+      "learner_explains"
+    ],
+    "cast": {
+      "teacher": "professor_worm",
+      "learner": "chick"
+    },
+    "solution_style": "sketch"
   },
   "learning_objectives": [
     "Explain that percent means parts per hundred",
@@ -23,7 +26,7 @@ export const scriptData = {
   ],
   "characters": {
     "teacher": "professor_worm",
-    "learner": "kuku"
+    "learner": "chick"
   },
   "progress_items": [
     "What percent means",
@@ -37,7 +40,7 @@ export const scriptData = {
       "lines": [
         {
           "speaker": "professor_worm",
-          "text": "A shop in town is shouting twenty percent off everything. Kuku, is that worth rushing for, or is it just noise?"
+          "text": "A shop in town is shouting twenty percent off everything. Kifaranga, is that worth rushing for, or is it just noise?"
         },
         {
           "speaker": "kuku",
@@ -50,6 +53,36 @@ export const scriptData = {
       },
       "progress_label": "The challenge",
       "countdown_seconds": 0
+    },
+    {
+      "type": "knowledge_check",
+      "lines": [
+        {
+          "speaker": "professor_worm",
+          "text": "Before I teach you anything, test yourself. No pressure \u2014 I just want to see what you already know."
+        },
+        {
+          "speaker": "professor_worm",
+          "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out."
+        },
+        {
+          "speaker": "professor_worm",
+          "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it."
+        }
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "question": "A bag costs KSh 800 with 10% off. What do you pay?",
+        "options": [
+          "KSh 720",
+          "KSh 790",
+          "KSh 700",
+          "KSh 880"
+        ],
+        "answer": "KSh 720"
+      },
+      "progress_label": "Check yourself",
+      "countdown_seconds": 6
     },
     {
       "type": "challenge",
@@ -68,25 +101,6 @@ export const scriptData = {
       "countdown_seconds": 0
     },
     {
-      "type": "exam_tip",
-      "lines": [
-        {
-          "speaker": "professor_worm",
-          "text": "Before we solve it, here is the examiner's secret weapon. Watch how it makes everything easier."
-        },
-        {
-          "speaker": "professor_worm",
-          "text": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten \u2014 use it to build twenty percent, thirty percent, any ten-multiple in seconds."
-        }
-      ],
-      "visual": {
-        "kind": "tip_card",
-        "tip": "Percent of a quantity = percent/100 x quantity. Shortcut: 10% = divide by 10, then build up."
-      },
-      "progress_label": "Exam tip",
-      "countdown_seconds": 0
-    },
-    {
       "type": "thinking_pause",
       "lines": [
         {
@@ -99,7 +113,7 @@ export const scriptData = {
         "problem": "A football costs KSh 1,500. The shop gives 20% off. How much do you pay?"
       },
       "progress_label": "Your turn",
-      "countdown_seconds": 5
+      "countdown_seconds": 6
     },
     {
       "type": "progressive_solution",
@@ -118,7 +132,7 @@ export const scriptData = {
         }
       ],
       "visual": {
-        "kind": "solution_steps",
+        "kind": "sketch_steps",
         "problem": "A football costs KSh 1,500. The shop gives 20% off. How much do you pay?",
         "steps": [
           {
@@ -143,81 +157,19 @@ export const scriptData = {
       "countdown_seconds": 0
     },
     {
-      "type": "rapid_recap",
+      "type": "exam_tip",
       "lines": [
         {
           "speaker": "professor_worm",
-          "text": "Lock it in, quickly. step 1: 20% = 20/100; step 2: 20/100 x 1500 = 300; step 3: 1500 - 300 = 1200."
+          "text": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten \u2014 use it to build twenty percent, thirty percent, any ten-multiple in seconds."
         }
       ],
       "visual": {
-        "kind": "recap_points",
-        "points": [
-          "STEP 1: 20% = 20/100",
-          "STEP 2: 20/100 x 1500 = 300",
-          "STEP 3: 1500 - 300 = 1200"
-        ]
+        "kind": "tip_card",
+        "tip": "Percent of a quantity = percent/100 x quantity. Shortcut: 10% = divide by 10, then build up."
       },
-      "progress_label": "Lock it in",
+      "progress_label": "Exam tip",
       "countdown_seconds": 0
-    },
-    {
-      "type": "misconception_trap",
-      "lines": [
-        {
-          "speaker": "professor_worm",
-          "text": "Now, most learners lose marks right here. Kuku, quick question \u2014 twenty percent off one thousand five hundred. What do many learners think they pay?"
-        },
-        {
-          "speaker": "kuku",
-          "text": "Easy! Twenty percent of one thousand five hundred is three hundred. So they pay three hundred shillings?"
-        },
-        {
-          "speaker": "professor_worm",
-          "text": "And that is exactly the trap! Three hundred is the discount \u2014 the amount you save, not what you pay. You subtract it from the price: you pay one thousand two hundred."
-        }
-      ],
-      "visual": {
-        "kind": "misconception_card",
-        "wrong": {
-          "title": "THE TRAP",
-          "body": "pay 20% x 1500 = KSh 300",
-          "note": "wrong \u2014 300 is the discount, not the price"
-        },
-        "right": {
-          "title": "THE TRUTH",
-          "body": "pay 1500 - 300 = KSh 1,200",
-          "note": "always subtract the discount"
-        }
-      },
-      "progress_label": "Avoid the trap",
-      "countdown_seconds": 0
-    },
-    {
-      "type": "knowledge_check",
-      "lines": [
-        {
-          "speaker": "professor_worm",
-          "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out."
-        },
-        {
-          "speaker": "professor_worm",
-          "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it."
-        }
-      ],
-      "visual": {
-        "kind": "quiz_card",
-        "question": "A bag costs KSh 800 with 10% off. What do you pay?",
-        "options": [
-          "KSh 720",
-          "KSh 790",
-          "KSh 700",
-          "KSh 880"
-        ],
-        "answer": "KSh 720"
-      },
-      "progress_label": "Check yourself",
-      "countdown_seconds": 5
     },
     {
       "type": "learner_explains",
@@ -237,7 +189,8 @@ export const scriptData = {
           "percent = per hundred",
           "multiply: percent/100 x price = discount",
           "subtract: price - discount = you pay"
-        ]
+        ],
+        "header": "IN YOUR OWN WORDS"
       },
       "progress_label": "You teach it",
       "countdown_seconds": 0
@@ -265,86 +218,70 @@ export const scriptData = {
   ],
   "timing": {
     "fps": 30,
-    "total_seconds": 173.122,
-    "duration_frames": 5194,
+    "total_seconds": 136.107,
+    "duration_frames": 4083,
     "scenes": [
       {
         "index": 0,
         "type": "hook",
         "start": 1.2,
-        "end": 13.447,
+        "end": 13.668,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 1,
-        "type": "challenge",
-        "start": 13.447,
-        "end": 23.191,
-        "countdown_start": null,
-        "countdown_seconds": 0
+        "type": "knowledge_check",
+        "start": 13.668,
+        "end": 44.627,
+        "countdown_start": 19.58,
+        "countdown_seconds": 6
       },
       {
         "index": 2,
-        "type": "exam_tip",
-        "start": 23.191,
-        "end": 43.627,
+        "type": "challenge",
+        "start": 44.627,
+        "end": 54.371,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 3,
         "type": "thinking_pause",
-        "start": 43.627,
-        "end": 57.48,
-        "countdown_start": 51.03,
-        "countdown_seconds": 5
+        "start": 54.371,
+        "end": 69.225,
+        "countdown_start": 61.775,
+        "countdown_seconds": 6
       },
       {
         "index": 4,
         "type": "progressive_solution",
-        "start": 57.48,
-        "end": 78.263,
+        "start": 69.225,
+        "end": 90.008,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 5,
-        "type": "rapid_recap",
-        "start": 78.263,
-        "end": 92.464,
+        "type": "exam_tip",
+        "start": 90.008,
+        "end": 104.784,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 6,
-        "type": "misconception_trap",
-        "start": 92.464,
-        "end": 117.901,
+        "type": "learner_explains",
+        "start": 104.784,
+        "end": 122.424,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 7,
-        "type": "knowledge_check",
-        "start": 117.901,
-        "end": 141.799,
-        "countdown_start": 126.465,
-        "countdown_seconds": 5
-      },
-      {
-        "index": 8,
-        "type": "learner_explains",
-        "start": 141.798,
-        "end": 159.438,
-        "countdown_start": null,
-        "countdown_seconds": 0
-      },
-      {
-        "index": 9,
         "type": "recap",
-        "start": 159.438,
-        "end": 172.322,
+        "start": 122.424,
+        "end": 135.307,
         "countdown_start": null,
         "countdown_seconds": 0
       }
@@ -354,11 +291,11 @@ export const scriptData = {
         "id": "s00-l00",
         "scene": 0,
         "speaker": "professor_worm",
-        "text": "A shop in town is shouting twenty percent off everything. Kuku, is that worth rushing for, or is it just noise?",
+        "text": "A shop in town is shouting twenty percent off everything. Kifaranga, is that worth rushing for, or is it just noise?",
         "file": "audio/format/s00-l00.wav",
         "start": 1.2,
-        "duration": 6.277,
-        "end": 7.477
+        "duration": 6.497,
+        "end": 7.697
       },
       {
         "id": "s00-l01",
@@ -366,39 +303,49 @@ export const scriptData = {
         "speaker": "kuku",
         "text": "Twenty percent? That sounds tiny. Why is everyone running there?",
         "file": "audio/format/s00-l01.wav",
-        "start": 7.927,
+        "start": 8.147,
         "duration": 4.621,
-        "end": 12.547
+        "end": 12.768
       },
       {
         "id": "s01-l00",
         "scene": 1,
         "speaker": "professor_worm",
-        "text": "Here is a real one. A football costs one thousand five hundred shillings. The shop gives twenty percent off. How much do you actually pay?",
+        "text": "Before I teach you anything, test yourself. No pressure \u2014 I just want to see what you already know.",
         "file": "audio/format/s01-l00.wav",
-        "start": 13.447,
-        "duration": 8.844,
-        "end": 22.291
+        "start": 13.668,
+        "duration": 5.612,
+        "end": 19.28
+      },
+      {
+        "id": "s01-l01",
+        "scene": 1,
+        "speaker": "professor_worm",
+        "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out.",
+        "file": "audio/format/s01-l01.wav",
+        "start": 26.58,
+        "duration": 8.264,
+        "end": 34.844
+      },
+      {
+        "id": "s01-l02",
+        "scene": 1,
+        "speaker": "professor_worm",
+        "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it.",
+        "file": "audio/format/s01-l02.wav",
+        "start": 35.294,
+        "duration": 8.433,
+        "end": 43.727
       },
       {
         "id": "s02-l00",
         "scene": 2,
         "speaker": "professor_worm",
-        "text": "Before we solve it, here is the examiner's secret weapon. Watch how it makes everything easier.",
+        "text": "Here is a real one. A football costs one thousand five hundred shillings. The shop gives twenty percent off. How much do you actually pay?",
         "file": "audio/format/s02-l00.wav",
-        "start": 23.191,
-        "duration": 5.209,
-        "end": 28.4
-      },
-      {
-        "id": "s02-l01",
-        "scene": 2,
-        "speaker": "professor_worm",
-        "text": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten \u2014 use it to build twenty percent, thirty percent, any ten-multiple in seconds.",
-        "file": "audio/format/s02-l01.wav",
-        "start": 28.85,
-        "duration": 13.876,
-        "end": 42.727
+        "start": 44.627,
+        "duration": 8.844,
+        "end": 53.471
       },
       {
         "id": "s03-l00",
@@ -406,9 +353,9 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Pause and try it yourself first. Twenty percent of one thousand five hundred \u2014 then subtract. You have five seconds.",
         "file": "audio/format/s03-l00.wav",
-        "start": 43.627,
+        "start": 54.371,
         "duration": 7.104,
-        "end": 50.73
+        "end": 61.475
       },
       {
         "id": "s04-l00",
@@ -416,9 +363,9 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Step one. Percent simply means per hundred. So twenty percent means twenty out of every hundred.",
         "file": "audio/format/s04-l00.wav",
-        "start": 57.48,
+        "start": 69.225,
         "duration": 5.973,
-        "end": 63.453
+        "end": 75.198
       },
       {
         "id": "s04-l01",
@@ -426,9 +373,9 @@ export const scriptData = {
         "speaker": "professor_worm",
         "text": "Step two. Find the discount: twenty over one hundred, times one thousand five hundred. That is three hundred shillings off.",
         "file": "audio/format/s04-l01.wav",
-        "start": 63.903,
+        "start": 75.648,
         "duration": 7.506,
-        "end": 71.409
+        "end": 83.153
       },
       {
         "id": "s04-l02",
@@ -436,100 +383,340 @@ export const scriptData = {
         "speaker": "kuku",
         "text": "So I subtract! One thousand five hundred minus three hundred \u2014 I pay one thousand two hundred!",
         "file": "audio/format/s04-l02.wav",
-        "start": 71.859,
+        "start": 83.603,
         "duration": 5.504,
-        "end": 77.363
+        "end": 89.108
       },
       {
         "id": "s05-l00",
         "scene": 5,
         "speaker": "professor_worm",
-        "text": "Lock it in, quickly. step 1: 20% = 20/100; step 2: 20/100 x 1500 = 300; step 3: 1500 - 300 = 1200.",
+        "text": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten \u2014 use it to build twenty percent, thirty percent, any ten-multiple in seconds.",
         "file": "audio/format/s05-l00.wav",
-        "start": 78.263,
-        "duration": 13.301,
-        "end": 91.564
+        "start": 90.008,
+        "duration": 13.876,
+        "end": 103.884
       },
       {
         "id": "s06-l00",
         "scene": 6,
-        "speaker": "professor_worm",
-        "text": "Now, most learners lose marks right here. Kuku, quick question \u2014 twenty percent off one thousand five hundred. What do many learners think they pay?",
+        "speaker": "kuku",
+        "text": "So basically \u2014 percent just means per hundred. Twenty percent is twenty out of every hundred. You multiply to get the discount, then subtract it from the price. That is what you actually pay.",
         "file": "audio/format/s06-l00.wav",
-        "start": 92.464,
-        "duration": 8.532,
-        "end": 100.996
+        "start": 104.784,
+        "duration": 11.888,
+        "end": 116.672
       },
       {
         "id": "s06-l01",
         "scene": 6,
-        "speaker": "kuku",
-        "text": "Easy! Twenty percent of one thousand five hundred is three hundred. So they pay three hundred shillings?",
-        "file": "audio/format/s06-l01.wav",
-        "start": 101.446,
-        "duration": 6.297,
-        "end": 107.743
-      },
-      {
-        "id": "s06-l02",
-        "scene": 6,
         "speaker": "professor_worm",
-        "text": "And that is exactly the trap! Three hundred is the discount \u2014 the amount you save, not what you pay. You subtract it from the price: you pay one thousand two hundred.",
-        "file": "audio/format/s06-l02.wav",
-        "start": 108.193,
-        "duration": 8.809,
-        "end": 117.001
+        "text": "Exactly. You just taught it better than I did \u2014 that is how you know it has stuck.",
+        "file": "audio/format/s06-l01.wav",
+        "start": 117.122,
+        "duration": 4.402,
+        "end": 121.524
       },
       {
         "id": "s07-l00",
         "scene": 7,
         "speaker": "professor_worm",
-        "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out.",
-        "file": "audio/format/s07-l00.wav",
-        "start": 117.901,
-        "duration": 8.264,
-        "end": 126.165
-      },
-      {
-        "id": "s07-l01",
-        "scene": 7,
-        "speaker": "professor_worm",
-        "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it.",
-        "file": "audio/format/s07-l01.wav",
-        "start": 132.465,
-        "duration": 8.433,
-        "end": 140.898
-      },
-      {
-        "id": "s08-l00",
-        "scene": 8,
-        "speaker": "kuku",
-        "text": "So basically \u2014 percent just means per hundred. Twenty percent is twenty out of every hundred. You multiply to get the discount, then subtract it from the price. That is what you actually pay.",
-        "file": "audio/format/s08-l00.wav",
-        "start": 141.798,
-        "duration": 11.888,
-        "end": 153.686
-      },
-      {
-        "id": "s08-l01",
-        "scene": 8,
-        "speaker": "professor_worm",
-        "text": "Exactly. You just taught it better than I did \u2014 that is how you know it has stuck.",
-        "file": "audio/format/s08-l01.wav",
-        "start": 154.136,
-        "duration": 4.402,
-        "end": 158.538
-      },
-      {
-        "id": "s09-l00",
-        "scene": 9,
-        "speaker": "professor_worm",
         "text": "Remember: percent means per hundred. Write it over one hundred, multiply by the quantity, and for discounts, subtract what you save. That small percentage just saved you three hundred shillings \u2014 never ignore it again.",
-        "file": "audio/format/s09-l00.wav",
-        "start": 159.438,
+        "file": "audio/format/s07-l00.wav",
+        "start": 122.424,
         "duration": 11.983,
-        "end": 171.422
+        "end": 134.407
       }
     ]
+  },
+  "direction": {
+    "production": "percentages shopping",
+    "layout": "quiz_first",
+    "cast": {
+      "teacher": "professor_worm",
+      "learner": "chick"
+    },
+    "principles": [
+      "continuous visual action, not slides",
+      "characters react and acknowledge each other",
+      "math is visual before it is textual",
+      "transitions are a consistent language, not random variety",
+      "sound reinforces every important event",
+      "mobile-first: big characters, big numbers, minimal small text"
+    ],
+    "scenes": [
+      {
+        "scene_index": 0,
+        "type": "hook",
+        "characters": {
+          "teacher": {
+            "action": "explaining",
+            "expression": "confident",
+            "gaze": "question_card"
+          },
+          "learner": {
+            "action": "listening",
+            "expression": "curious",
+            "gaze": "question_card"
+          }
+        },
+        "transition_in": null,
+        "transition_implemented": null,
+        "sfx": [
+          {
+            "event": "object_pop",
+            "at": "scene_start",
+            "implemented": false
+          }
+        ],
+        "composition": "full_board",
+        "composition_implemented": true
+      },
+      {
+        "scene_index": 1,
+        "type": "knowledge_check",
+        "characters": {
+          "teacher": {
+            "action": "listening",
+            "expression": "encouraging",
+            "gaze": "partner"
+          },
+          "learner": {
+            "action": "thinking",
+            "expression": "puzzled",
+            "gaze": "quiz"
+          }
+        },
+        "transition_in": "page_turn",
+        "transition_implemented": false,
+        "sfx": [
+          {
+            "event": "correct_answer",
+            "at": "reveal",
+            "implemented": false
+          }
+        ],
+        "composition": "full_board",
+        "composition_implemented": true
+      },
+      {
+        "scene_index": 2,
+        "type": "challenge",
+        "characters": {
+          "teacher": {
+            "action": "explaining",
+            "expression": "confident",
+            "gaze": "question_card"
+          },
+          "learner": {
+            "action": "listening",
+            "expression": "curious",
+            "gaze": "question_card"
+          }
+        },
+        "transition_in": "pop_burst",
+        "transition_implemented": true,
+        "sfx": [
+          {
+            "event": "object_pop",
+            "at": "scene_start",
+            "implemented": false
+          }
+        ],
+        "composition": "center_card",
+        "composition_implemented": true
+      },
+      {
+        "scene_index": 3,
+        "type": "thinking_pause",
+        "characters": {
+          "teacher": {
+            "action": "listening",
+            "expression": "encouraging",
+            "gaze": "partner"
+          },
+          "learner": {
+            "action": "thinking",
+            "expression": "puzzled",
+            "gaze": "countdown"
+          }
+        },
+        "transition_in": "spotlight",
+        "transition_implemented": true,
+        "sfx": [],
+        "composition": "split_demo",
+        "composition_implemented": false
+      },
+      {
+        "scene_index": 4,
+        "type": "progressive_solution",
+        "characters": {
+          "teacher": {
+            "action": "explaining",
+            "expression": "confident",
+            "gaze": "board"
+          },
+          "learner": {
+            "action": "listening",
+            "expression": "attentive",
+            "gaze": "board"
+          }
+        },
+        "transition_in": "environment_transform",
+        "transition_implemented": false,
+        "sfx": [
+          {
+            "event": "pencil_writing",
+            "at": "during_writing",
+            "implemented": false
+          },
+          {
+            "event": "discovery_chime",
+            "at": "answer",
+            "implemented": false
+          }
+        ],
+        "composition": "full_board",
+        "composition_implemented": true
+      },
+      {
+        "scene_index": 5,
+        "type": "exam_tip",
+        "characters": {
+          "teacher": {
+            "action": "explaining",
+            "expression": "confident",
+            "gaze": "question_card"
+          },
+          "learner": {
+            "action": "listening",
+            "expression": "attentive",
+            "gaze": "question_card"
+          }
+        },
+        "transition_in": "page_turn",
+        "transition_implemented": false,
+        "sfx": [],
+        "composition": "center_card",
+        "composition_implemented": true
+      },
+      {
+        "scene_index": 6,
+        "type": "learner_explains",
+        "characters": {
+          "teacher": {
+            "action": "listening",
+            "expression": "proud",
+            "gaze": "partner"
+          },
+          "learner": {
+            "action": "explaining",
+            "expression": "confident",
+            "gaze": "board"
+          }
+        },
+        "transition_in": "character_wipe",
+        "transition_implemented": false,
+        "sfx": [],
+        "composition": "split_demo",
+        "composition_implemented": false
+      },
+      {
+        "scene_index": 7,
+        "type": "recap",
+        "characters": {
+          "teacher": {
+            "action": "explaining",
+            "expression": "warm",
+            "gaze": "question_card"
+          },
+          "learner": {
+            "action": "celebrating",
+            "expression": "happy",
+            "gaze": "question_card"
+          }
+        },
+        "transition_in": "character_wipe",
+        "transition_implemented": false,
+        "sfx": [
+          {
+            "event": "celebration_boing",
+            "at": "scene_start",
+            "implemented": false
+          }
+        ],
+        "composition": "full_board",
+        "composition_implemented": true
+      }
+    ],
+    "reactions": [
+      {
+        "scene_type": "knowledge_check",
+        "character": "learner",
+        "action": "celebrating",
+        "expression": "happy",
+        "gaze": "answer",
+        "implemented": false
+      },
+      {
+        "scene_type": "progressive_solution",
+        "character": "learner",
+        "action": "celebrating",
+        "expression": "happy",
+        "gaze": "answer",
+        "implemented": true
+      }
+    ],
+    "math_visuals": [
+      {
+        "visual": "percentage_grid",
+        "rationale": "100-square grid filling to the target percent \u2014 concrete before abstract",
+        "implemented": true
+      },
+      {
+        "visual": "fraction_bar",
+        "rationale": "bar split into equal parts with numerator highlighted",
+        "implemented": false
+      },
+      {
+        "visual": "money_visual",
+        "rationale": "price tags and money amounts as physical objects",
+        "implemented": false
+      }
+    ],
+    "sfx_registry": {
+      "countdown_tick": {
+        "file": "tick.wav",
+        "implemented": true
+      },
+      "countdown_go": {
+        "file": "ding.wav",
+        "implemented": true
+      },
+      "pencil_writing": {
+        "file": "pencil-writing.wav",
+        "implemented": false
+      },
+      "object_pop": {
+        "file": "pop.wav",
+        "implemented": false
+      },
+      "correct_answer": {
+        "file": "success.wav",
+        "implemented": false
+      },
+      "celebration_boing": {
+        "file": "boing.wav",
+        "implemented": false
+      },
+      "transition_whoosh": {
+        "file": "whoosh.wav",
+        "implemented": false
+      },
+      "discovery_chime": {
+        "file": "chime.wav",
+        "implemented": false
+      }
+    }
   }
 } as const;

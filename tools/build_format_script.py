@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from revision_engine.creative import build_script, load_curriculum, load_topic_record, write_script  # noqa: E402
+from revision_engine.direction_agent import direct, summarize, write_direction  # noqa: E402
 from revision_engine.scene_director import plan_layout, select_cast  # noqa: E402
 
 
@@ -40,6 +41,11 @@ def main() -> None:
         plan.extra["solution_style"] = args.solution_style
     script = build_script(record, content, plan)
     write_script(script, Path(args.out))
+    # pre-render creative direction — the animation director's brief
+    brief = direct(record, content, script)
+    direction_path = Path(args.out).parent / "direction.json"
+    write_direction(brief, direction_path)
+    print(summarize(brief))
     print(f"wrote {args.out}: {len(script['scenes'])} scenes, format={script['meta']['format']}, layout={plan.layout}")
     print(f"director rationale: {plan.rationale}")
 

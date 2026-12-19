@@ -382,10 +382,32 @@ const Stage: React.FC = () => {
   const learnerInScene = sceneSpeakers.includes(learner);
   const teacherOpacity = teacherInScene ? 1 : 0.4;
   const learnerOpacity = learnerInScene ? 1 : 0.4;
+
+  // celebration hop — the directed reaction when an answer lands or a quiz is revealed:
+  // quick squash-stretch jump on the learner for ~0.9s. Transform-only, works on any sprite.
+  let hop = 0;
+  const celebrateWindows: number[] = [];
+  for (const s of scriptData.timing.scenes) {
+    const stype = scriptData.scenes[s.index].type;
+    if (stype === "knowledge_check" && s.countdown_start != null) {
+      celebrateWindows.push((s.countdown_start ?? 0) + s.countdown_seconds + 0.3);
+    }
+    if (stype === "progressive_solution") {
+      const sl = allLines.filter((l) => l.scene === s.index);
+      if (sl.length) celebrateWindows.push(sl[sl.length - 1].end - 0.2);
+    }
+  }
+  for (const start of celebrateWindows) {
+    const t = now - start;
+    if (t >= 0 && t < 0.9) {
+      hop = Math.abs(Math.sin(t * Math.PI * 2.2)) * 46 * (1 - t / 0.9);
+      break;
+    }
+  }
   return (
     <>
       <CharacterSprite character={teacher} seconds={now} lines={allLines} x={teacherPose.x} y={teacherPose.y} scale={teacherPose.scale} width={310} height={310} opacity={teacherOpacity} />
-      <CharacterSprite character={learner} seconds={now} lines={allLines} x={learnerPose.x} y={learnerPose.y} scale={learnerPose.scale} width={300} height={300} flip opacity={learnerOpacity} />
+      <CharacterSprite character={learner} seconds={now} lines={allLines} x={learnerPose.x} y={learnerPose.y - hop} scale={learnerPose.scale} width={300} height={300} flip opacity={learnerOpacity} />
     </>
   );
 };
@@ -439,10 +461,13 @@ export const FormatVideo: React.FC = () => {
         const scene = scriptData.scenes[timing.index];
         const from = Math.round(timing.start * fps);
         const duration = Math.max(1, Math.round((timing.end - timing.start) * fps));
+        const sd = direction?.scenes?.[timing.index];
         return (
           <Sequence key={timing.index} from={from} durationInFrames={duration}>
             <Backdrop variant={backdropFor(timing.type)} />
             <SceneVisual scene={scene} timing={timing} />
+            {sd?.transition_in === "pop_burst" ? <PopBurst /> : null}
+            {sd?.transition_in === "spotlight" ? <Spotlight /> : null}
           </Sequence>
         );
       })}
@@ -455,12 +480,139 @@ export const FormatVideo: React.FC = () => {
         </Sequence>
       ))}
       <CountdownAudio />
+      <DirectionalAudio />
     </AbsoluteFill>
   );
 };
 
 
 
+
+// --- animation-direction consumption -------------------------------------------------
+// The direction brief is embedded by generate_format_audio when direction.json exists.
+// Older modules lack it — every consumer must tolerate undefined.
+
+type Direction = {
+  scenes?: { scene_index: number; type: string; transition_in: string | null; sfx: { event: string; at: string }[] }[];
+  reactions?: { scene_type: string; character: string; action: string }[];
+};
+
+const direction: Direction | undefined = (scriptData as { direction?: Direction }).direction;
+
+/** Pop-burst: geometric burst when a question/concept enters — 400ms, consistent language. */
+const PopBurst: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  if (t > 0.45) return null;
+  const rays = 10;
+  const items = [];
+  for (let i = 0; i < rays; i++) {
+    const angle = (i / rays) * Math.PI * 2;
+    const dist = 40 + t * 560;
+    const size = Math.max(0, 26 - t * 55);
+    items.push(
+      <div
+        key={i}
+        style={{
+          position: "absolute",
+          left: `calc(50% + ${Math.cos(angle) * dist}px)`,
+          top: `calc(50% + ${Math.sin(angle) * dist}px)`,
+          width: size,
+          height: size,
+          borderRadius: i % 2 ? size / 2 : 3,
+          background: i % 3 === 0 ? "#f5b139" : i % 3 === 1 ? "#4ade80" : "#ffffff",
+          opacity: Math.max(0, 1 - t * 2.4),
+          transform: `translate(-50%,-50%) rotate(${angle}rad)`,
+        }}
+      />,
+    );
+  }
+  return <div style={{ position: "absolute", inset: 0, zIndex: 45, pointerEvents: "none" }}>{items}</div>;
+};
+
+/** Spotlight: darken everything but the center when a critical moment starts. */
+const Spotlight: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  if (t > 0.8) return null;
+  const opacity = t < 0.25 ? t * 1.6 : Math.max(0, 0.4 - (t - 0.25) * 1.2);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        zIndex: 24,
+        pointerEvents: "none",
+        background: `radial-gradient(circle at 50% 42%, transparent 26%, rgba(3,10,20,${opacity}) 60%)`,
+      }}
+    />
+  );
+};
+
+/** Sound events directed per scene — positioned audio, layered under narration. */
+const DirectionalAudio: React.FC = () => {
+  const { fps } = useVideoConfig();
+  if (!direction?.scenes) return null;
+  const events: React.ReactNode[] = [];
+  for (const sd of direction.scenes) {
+    const timing = scriptData.timing.scenes[sd.scene_index];
+    if (!timing) continue;
+    for (const sfx of sd.sfx) {
+      if (sfx.at === "scene_start") {
+        events.push(
+          <Sequence key={`sfx-${sd.scene_index}-${sfx.event}`} from={Math.round((timing.start + 0.05) * fps)} durationInFrames={Math.round(0.5 * fps)}>
+            <Audio src={staticFile("audio/format/pop.wav")} volume={0.45} />
+          </Sequence>,
+        );
+      }
+      if (sfx.event === "correct_answer" && timing.countdown_start != null) {
+        const reveal = (timing.countdown_start ?? 0) + timing.countdown_seconds + 0.3;
+        events.push(
+          <Sequence key={`sfx-reveal-${sd.scene_index}`} from={Math.round(reveal * fps)} durationInFrames={Math.round(0.9 * fps)}>
+            <Audio src={staticFile("audio/format/success.wav")} volume={0.55} />
+          </Sequence>,
+        );
+      }
+      if (sfx.event === "celebration_boing" && sfx.at === "scene_start") {
+        events.push(
+          <Sequence key={`sfx-boing-${sd.scene_index}`} from={Math.round((timing.start + 0.1) * fps)} durationInFrames={Math.round(0.5 * fps)}>
+            <Audio src={staticFile("audio/format/boing.wav")} volume={0.4} />
+          </Sequence>,
+        );
+      }
+      if (sfx.event === "discovery_chime") {
+        // chime when the scene's final line ends — the answer/correction moment
+        const sceneLines = allLines.filter((l) => l.scene === sd.scene_index);
+        const lastLine = sceneLines[sceneLines.length - 1];
+        if (lastLine) {
+          events.push(
+            <Sequence key={`sfx-chime-${sd.scene_index}`} from={Math.round((lastLine.end - 0.4) * fps)} durationInFrames={Math.round(0.8 * fps)}>
+              <Audio src={staticFile("audio/format/chime.wav")} volume={0.45} />
+            </Sequence>,
+          );
+        }
+      }
+      if (sfx.event === "pencil_writing") {
+        // loop pencil sound over each step's writing window (mirrors SketchSteps timing)
+        const sceneLines = allLines.filter((l) => l.scene === sd.scene_index);
+        sceneLines.forEach((line, li) => {
+          const writeStart = line.start + 0.15;
+          const writeDur = Math.min((line.end - line.start) * 0.8, 2.8);
+          if (writeDur > 0.4) {
+            events.push(
+              <Sequence key={`sfx-pencil-${sd.scene_index}-${li}`} from={Math.round(writeStart * fps)} durationInFrames={Math.round(writeDur * fps)}>
+                <Audio src={staticFile("audio/format/pencil-loop.wav")} volume={0.35} loop />
+              </Sequence>,
+            );
+          }
+        });
+      }
+    }
+  }
+  return <>{events}</>;
+};
 
 const CountdownAudio: React.FC = () => {
   const { fps } = useVideoConfig();
