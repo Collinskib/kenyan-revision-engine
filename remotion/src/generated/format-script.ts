@@ -577,7 +577,12 @@ export const scriptData = {
           }
         ],
         "composition": "full_board",
-        "composition_implemented": true
+        "composition_implemented": true,
+        "math_overlay": {
+          "visual": "percentage_grid",
+          "percent": 20,
+          "window": "first_line"
+        }
       },
       {
         "scene_index": 5,

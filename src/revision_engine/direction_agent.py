@@ -178,6 +178,19 @@ def direct(record: dict, content: dict, script: dict) -> dict:
 
     math_visuals = detect_math_visuals(content)
 
+    # attach the percentage grid to the teaching scene as a timed overlay:
+    # it appears during the first step line — the conceptual "X% means X out of 100" beat —
+    # so the math is physical before it is symbolic. percent parsed from content.
+    import re as _re
+    # most-frequent explicit percentage wins — avoids stray numbers like "014" in dates/ids
+    pct_hits = _re.findall(r"(?<!\d)(\d{1,2})\s*%", json.dumps(content))
+    if pct_hits and any(m["visual"] == "percentage_grid" for m in math_visuals):
+        from collections import Counter as _Counter
+        pct = max(1, min(100, int(_Counter(pct_hits).most_common(1)[0][0])))
+        for sd in scene_directions:
+            if sd["type"] == "progressive_solution":
+                sd["math_overlay"] = {"visual": "percentage_grid", "percent": pct, "window": "first_line"}
+
     return {
         "production": meta.get("topic_key"),
         "layout": meta.get("layout"),

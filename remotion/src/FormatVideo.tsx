@@ -145,14 +145,21 @@ const SceneVisual: React.FC<{
   if (v.kind === "sketch_steps" && v.steps) {
     // whiteboard style: a hand scribbles each step synced to its narration line
     const sceneLines = allLines.filter((l) => l.scene === timing.index);
+    const overlay = direction?.scenes?.[timing.index]?.math_overlay;
+    const first = sceneLines[0];
     return (
-      <SketchSteps
-        steps={v.steps}
-        answer={v.answer}
-        lineTimes={sceneLines}
-        now={nowAbs}
-        sceneStart={timing.start}
-      />
+      <>
+        <SketchSteps
+          steps={v.steps}
+          answer={v.answer}
+          lineTimes={sceneLines}
+          now={nowAbs}
+          sceneStart={timing.start}
+        />
+        {overlay?.visual === "percentage_grid" && first ? (
+          <PercentGrid percent={overlay.percent} now={nowAbs} windowStart={first.start} windowEnd={first.end} />
+        ) : null}
+      </>
     );
   }
 
@@ -161,7 +168,14 @@ const SceneVisual: React.FC<{
     const sceneLines = allLines.filter((l) => l.scene === timing.index);
     const now = nowAbs;
     const zoom = cameraPush(frame, fps, 0, timing.end - timing.start, 1, 1.05);
+    const overlay = direction?.scenes?.[timing.index]?.math_overlay;
+    const firstLine = sceneLines[0];
+    const gridEl = overlay?.visual === "percentage_grid" && firstLine ? (
+      <PercentGrid percent={overlay.percent} now={nowAbs} windowStart={firstLine.start} windowEnd={firstLine.end} />
+    ) : null;
     return (
+      <>
+      {gridEl}
       <div
         style={{
           position: "absolute",
@@ -184,6 +198,7 @@ const SceneVisual: React.FC<{
           </div>
         ) : null}
       </div>
+      </>
     );
   }
 
@@ -493,11 +508,75 @@ export const FormatVideo: React.FC = () => {
 // Older modules lack it — every consumer must tolerate undefined.
 
 type Direction = {
-  scenes?: { scene_index: number; type: string; transition_in: string | null; sfx: { event: string; at: string }[] }[];
+  scenes?: {
+    scene_index: number;
+    type: string;
+    transition_in: string | null;
+    sfx: { event: string; at: string }[];
+    math_overlay?: { visual: string; percent: number; window: string };
+  }[];
   reactions?: { scene_type: string; character: string; action: string }[];
 };
 
-const direction: Direction | undefined = (scriptData as { direction?: Direction }).direction;
+const direction: Direction | undefined = (scriptData as unknown as { direction?: Direction }).direction;
+
+/** 10x10 percentage grid — math made physical: squares fill one-by-one during the
+ *  conceptual step line, counter tracks "N out of 100". Per the direction brief's
+ *  math_overlay on progressive_solution scenes. */
+const PercentGrid: React.FC<{ percent: number; now: number; windowStart: number; windowEnd: number }> = ({ percent, now, windowStart, windowEnd }) => {
+  const t = now - windowStart;
+  if (t < -0.2 || now > windowEnd + 1.6) return null;
+  const fillDuration = Math.min((windowEnd - windowStart) * 0.85, 3.2);
+  const per = fillDuration / percent;
+  const filled = Math.max(0, Math.min(percent, Math.floor((t - 0.3) / per)));
+  const enter = t < 0.3 ? t / 0.3 : 1;
+  const exit = now > windowEnd + 1.0 ? Math.max(0, 1 - (now - windowEnd - 1.0) / 0.6) : 1;
+  const squares = [];
+  for (let i = 0; i < 100; i++) {
+    const isFilled = i < filled;
+    // newest square pops slightly larger
+    const isNewest = i === filled - 1;
+    squares.push(
+      <div
+        key={i}
+        style={{
+          width: 24,
+          height: 24,
+          borderRadius: 4,
+          background: isFilled ? "#f5b139" : "rgba(255,255,255,0.09)",
+          border: isFilled ? "1.5px solid #ffd97a" : "1.5px solid rgba(255,255,255,0.18)",
+          transform: isNewest ? "scale(1.25)" : "scale(1)",
+          transition: "none",
+        }}
+      />,
+    );
+  }
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 30,
+        top: 150,
+        zIndex: 40,
+        background: "rgba(8,15,26,0.92)",
+        borderRadius: 18,
+        border: "2px solid rgba(245,177,57,0.5)",
+        padding: "18px 20px 14px",
+        opacity: enter * exit,
+        transform: `translateY(${(1 - enter) * 30}px) scale(${0.9 + enter * 0.1})`,
+        width: 300,
+      }}
+    >
+      <div style={{ fontFamily: "'Oswald',sans-serif", fontSize: 15, letterSpacing: 2, color: "#9db4c8", marginBottom: 10 }}>
+        WHAT {percent}% MEANS
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(10, 24px)", gap: 3 }}>{squares}</div>
+      <div style={{ fontFamily: "'Anton',sans-serif", fontSize: 30, color: "#ffffff", marginTop: 10 }}>
+        {filled} <span style={{ color: "#9db4c8", fontSize: 22 }}>out of 100</span>
+      </div>
+    </div>
+  );
+};
 
 /** Pop-burst: geometric burst when a question/concept enters — 400ms, consistent language. */
 const PopBurst: React.FC = () => {

@@ -342,3 +342,7 @@ Key rendering rules learned:
   ring sits beside the options grid, never on top of it (lesson: overlap defect in
   the first production shipped to public).
 - User's internet is slow: all heavy rendering/uploads run on GitHub Actions, never locally.
+
+## Format-video samples: YouTube upload paused — user-directed 2026-12-19
+
+While the format pipeline is being sharpened, do NOT upload format videos to YouTube. Dispatch `format-video-production.yml` with `upload_youtube=false`; the workflow uploads the MP4 + thumbnail + QA contact sheet + direction.json as run artifacts instead (14-day retention). Download locally with `gh run download <run-id> -n <artifact-name>`. Re-enable uploads only when the user explicitly says to continue. This user direction overrides the older no-artifacts media policy for format-video samples only (not the longform encrypted pipeline).

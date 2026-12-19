@@ -220,6 +220,19 @@ jobs:
             fh.write('\n'.join(lines)+'\n')
           PY
 
+      - name: Upload review artifacts (video + thumbnail + QA sheet)
+        if: inputs.upload_youtube == false
+        uses: actions/upload-artifact@v4
+        with:
+          name: format-video-${{ inputs.production_key }}-${{ github.run_number }}
+          path: |
+            data/${{ inputs.production_key }}/format-video.mp4
+            data/${{ inputs.production_key }}/thumbnail.png
+            data/${{ inputs.production_key }}/qa-contact-sheet.jpg
+            data/${{ inputs.production_key }}/scenes-script.json
+            data/${{ inputs.production_key }}/direction.json
+          retention-days: 14
+
       - name: Configure YouTube credentials
         if: inputs.upload_youtube == true
         env:
