@@ -32,8 +32,9 @@ type SceneTiming = {
   countdown_seconds: number;
 };
 
-const teacher = scriptData.characters.teacher;
-const learner = scriptData.characters.learner;
+// cast is dynamic per production (forged roster) — widen past the generated literals
+const teacher: string = scriptData.characters.teacher;
+const learner: string = scriptData.characters.learner;
 const allLines = scriptData.timing.lines;
 
 /** Warm classroom-style gradient backdrop that never sits fully still. */
@@ -361,7 +362,7 @@ const Stage: React.FC = () => {
   const t = ease(Math.min(1, intoScene / TRANSITION_SEC));
   const teacherPose = lerpPose(prev.teacher, target.teacher, t);
   const learnerPose = lerpPose(prev.learner, target.learner, t);
-  const sceneSpeakers = scriptData.scenes[scene.index].lines.map((l) => l.speaker);
+  const sceneSpeakers: string[] = scriptData.scenes[scene.index].lines.map((l) => l.speaker);
   const teacherInScene = sceneSpeakers.includes(teacher);
   const learnerInScene = sceneSpeakers.includes(learner);
   const teacherOpacity = teacherInScene ? 1 : 0.4;
