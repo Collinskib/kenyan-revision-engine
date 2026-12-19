@@ -6,6 +6,12 @@ export const speakerColors: Record<string, string> = {
   professor_worm: "#ef7d94",
   kuku: "#f5d35b",
   beka: "#5ccf85",
+  turtle: "#8bc34a",
+  lion: "#f0a030",
+  goat: "#c9a86a",
+  rabbit: "#b8b0a8",
+  owl: "#a084ca",
+  chick: "#f7d354",
 };
 
 export const speakerLabels: Record<string, string> = {
@@ -13,6 +19,12 @@ export const speakerLabels: Record<string, string> = {
   professor_worm: "PROFESSOR WORM",
   kuku: "KUKU",
   beka: "BEKA",
+  turtle: "MWALIMU TURTLE",
+  lion: "MWALIMU SIMBA",
+  goat: "MBUZI",
+  rabbit: "SUNGURA",
+  owl: "MWALIMU BUNDI",
+  chick: "KIFARANGA",
 };
 
 type TimedLine = { speaker: string; start: number; end: number };
@@ -46,6 +58,9 @@ export const CharacterSprite: React.FC<{
   const imageName = character === "kuku" ? `kuku-body-${variant}` : `${character}-${variant}`;
   // idle bob so characters never feel frozen
   const bob = Math.sin(frame / 16) * 3;
+  // talking pulse — visible speech animation for EVERY character, including the
+  // SVG-forged ones whose small faces make mouth overlays subtle at render size
+  const talkPulse = talking ? 1 + Math.abs(Math.sin(frame / 4.5)) * 0.045 : 1;
 
   return (
     <div
@@ -56,7 +71,7 @@ export const CharacterSprite: React.FC<{
         width,
         height,
         translate: `${x}px ${y + bob}px`,
-        scale: `${scale} ${scale}`,
+        scale: `${scale * talkPulse} ${scale * talkPulse}`,
         transformOrigin: "50% 100%",
         opacity,
         zIndex,

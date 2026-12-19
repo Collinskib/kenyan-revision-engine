@@ -320,6 +320,21 @@ pass guarantees recap/trap scenes never precede the solution they compress — l
 reordering can move their anchors ahead of the teaching. Curriculum content authoring
 for new topics MUST include `misconception_scene` and `learner_summary` to unlock all three.
 
+**Character casting + forge** — characters rotate per video like layouts do.
+`tools/character_forge.py` builds sprites from OpenMoji SVG art (CC-BY-SA 4.0 —
+attribution goes in video descriptions) because pure PIL-drawn characters look
+amateurish: downloads the SVG, converts with inkscape, trims/centers, and generates
+neutral/talk/blink variants using per-character mouth/eye anchors measured on the
+TRIMMED 300px sprite grid (never measure pre-trim — recentering shifts everything).
+`face_right: true` mirrors directional animals so they face center stage. Roster:
+teachers professor_worm/mama_soil/turtle/lion/owl, learners kuku/beka/goat/rabbit/chick.
+The director's `select_cast` seeds a pairing per topic+layout; `--teacher`/`--learner`
+CLI flags and workflow inputs override. Authored lines mentioning the default learner's
+name are rewritten to the cast learner automatically (Kuku -> Mbuzi etc). Voices are
+per-character in CHARACTER_VOICES — same voice may recur across characters of the same
+role (they never share a video) but never within one cast. When adding a new character:
+register sprite variants + voice + color/label in Characters.tsx + roster entry.
+
 Key rendering rules learned:
 - Characters must NOT freeze in one position — `STAGE_DIRECTIONS` in FormatVideo.tsx
   moves them per scene type with eased transitions (user feedback 2026-12-21).

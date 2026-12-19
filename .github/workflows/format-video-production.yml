@@ -28,6 +28,14 @@ on:
         description: Scene layout override (classic, cold_open, quiz_first, tip_early, long_pause); empty = director picks
         required: false
         default: ""
+      teacher:
+        description: Cast override for teacher character (professor_worm, mama_soil, turtle, lion, owl); empty = director picks
+        required: false
+        default: ""
+      learner:
+        description: Cast override for learner character (kuku, beka, goat, rabbit, chick); empty = director picks
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -72,10 +80,13 @@ jobs:
               "data/${{ inputs.production_key }}/scenes-script.json" \
               --layout "$LAYOUT"
           else
+            CAST_ARGS=""
+            [ -n "${{ inputs.teacher }}" ] && CAST_ARGS="$CAST_ARGS --teacher ${{ inputs.teacher }}"
+            [ -n "${{ inputs.learner }}" ] && CAST_ARGS="$CAST_ARGS --learner ${{ inputs.learner }}"
             python tools/build_format_script.py \
               "${{ inputs.topic_record }}" \
               "${{ inputs.curriculum }}" \
-              "data/${{ inputs.production_key }}/scenes-script.json"
+              "data/${{ inputs.production_key }}/scenes-script.json" $CAST_ARGS
           fi
 
       - name: Generate character sprites
@@ -176,7 +187,8 @@ jobs:
             'description':(
               f"{topic} explained for Kenyan {grade} learners ({subject}, CBC).\n\n"
               f"Learning objectives:\n" + ''.join(f"- {o}\n" for o in script.get('learning_objectives',[])) +
-              "\nProduced by the automated CBC education-hub pipeline (format: " + str(meta.get('format')) + "). Private review copy — do not publish before human review."
+              "\nProduced by the automated CBC education-hub pipeline (format: " + str(meta.get('format')) + "). Private review copy — do not publish before human review." +
+              "\nCharacter art: OpenMoji (CC-BY-SA 4.0, openmoji.org)."
             ),
             'tags':['CBC Kenya', grade, subject, topic, 'revision', 'education'],
             'category_id':'27',

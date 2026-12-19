@@ -379,6 +379,12 @@ CHARACTER_VOICES = {
     "mama_soil": {"voice":"en-KE-AsiliaNeural", "pitch":"+0Hz", "rate":"+11%"},
     "professor_worm": {"voice":"en-TZ-ElimuNeural", "pitch":"-4Hz", "rate":"+13%"},
     "kuku": {"voice":"en-NG-EzinneNeural", "pitch":"+10Hz", "rate":"+16%"},
+    "turtle": {"voice":"en-NG-AbeoNeural", "pitch":"-2Hz", "rate":"+5%"},
+    "lion": {"voice":"en-KE-AsiliaNeural", "pitch":"-6Hz", "rate":"+6%"},
+    "goat": {"voice":"en-KE-ChilembaNeural", "pitch":"+14Hz", "rate":"+15%"},
+    "rabbit": {"voice":"en-TZ-DaudiNeural", "pitch":"+8Hz", "rate":"+16%"},
+    "owl": {"voice":"en-TZ-ElimuNeural", "pitch":"-8Hz", "rate":"+4%"},
+    "chick": {"voice":"en-NG-EzinneNeural", "pitch":"+16Hz", "rate":"+18%"},
 }
 
 

@@ -222,3 +222,29 @@ def select_anchors(enrichment: list[str], record: dict, layout: str) -> dict[str
         if options:
             anchors[name] = options[(seed + i) % len(options)]
     return anchors
+
+
+# --- casting ------------------------------------------------------------------------
+# Characters rotate per video just like layouts do — same topic re-renders with the
+# same cast, different topics diverge. Roles matter: teachers are wise/calm voices,
+# learners are curious/energetic. Sprite art comes from tools/character_forge.py
+# (OpenMoji CC-BY-SA) or the legacy PIL drawers.
+
+CAST_TEACHERS = ["professor_worm", "mama_soil", "turtle", "lion", "owl"]
+CAST_LEARNERS = ["kuku", "beka", "goat", "rabbit", "chick"]
+
+# how characters are addressed in dialogue — used to rewrite name mentions in lines
+CAST_DISPLAY_NAMES = {
+    "kuku": "Kuku", "beka": "Beka", "goat": "Mbuzi", "rabbit": "Sungura", "chick": "Kifaranga",
+    "professor_worm": "Professor", "mama_soil": "Mama Soil", "turtle": "Mwalimu",
+    "lion": "Mwalimu Simba", "owl": "Mwalimu Bundi",
+}
+
+
+def select_cast(record: dict, seed_layout: str = "") -> dict[str, str]:
+    """Seeded teacher/learner pairing for this production."""
+    key = (record.get("topic_key") or record.get("topic") or "") + "|cast|" + seed_layout
+    seed = int(hashlib.sha256(key.encode()).hexdigest()[:8], 16)
+    teacher = CAST_TEACHERS[seed % len(CAST_TEACHERS)]
+    learner = CAST_LEARNERS[(seed // len(CAST_TEACHERS)) % len(CAST_LEARNERS)]
+    return {"teacher": teacher, "learner": learner}

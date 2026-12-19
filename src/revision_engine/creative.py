@@ -60,7 +60,7 @@ class Scene:
     countdown_seconds: int = 0  # >0 renders a visible timed attempt with ticks
 
 
-from revision_engine.scene_director import ScenePlan, plan_layout, select_anchors, select_enrichment
+from revision_engine.scene_director import CAST_DISPLAY_NAMES, ScenePlan, plan_layout, select_anchors, select_cast, select_enrichment
 
 
 def load_topic_record(path: Path) -> dict:
@@ -474,6 +474,20 @@ def build_script(record: dict, content: dict, plan: ScenePlan | None = None) -> 
     if errors:
         raise ValueError("script validation failed: " + "; ".join(errors))
 
+    # casting: the director's seeded cast overrides the curriculum default, and any
+    # learner-name mentions in authored lines are rewritten to the cast learner
+    cast = plan.extra.get("cast") or select_cast(record, seed_layout=plan.layout)
+    characters = dict(content["characters"])
+    default_learner = characters.get("learner")
+    characters.update(cast)
+    if cast.get("learner") != default_learner:
+        old_name = CAST_DISPLAY_NAMES.get(default_learner, "")
+        new_name = CAST_DISPLAY_NAMES.get(cast["learner"], "")
+        if old_name and new_name:
+            for scene in scenes:
+                for line in scene.lines:
+                    line.text = line.text.replace(old_name, new_name)
+
     return {
         "meta": {
             "topic": record.get("topic"),
@@ -486,9 +500,10 @@ def build_script(record: dict, content: dict, plan: ScenePlan | None = None) -> 
             "layout": plan.layout,
             "layout_rationale": plan.rationale,
             "enrichment": plan.enrichment,
+            "cast": cast,
         },
         "learning_objectives": content["learning_objectives"],
-        "characters": content["characters"],
+        "characters": characters,
         "progress_items": content.get("progress_items", content["learning_objectives"]),
         "scenes": [
             {
