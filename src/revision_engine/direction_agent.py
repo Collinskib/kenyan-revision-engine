@@ -199,7 +199,25 @@ def direct(record: dict, content: dict, script: dict) -> dict:
     reactions = []
     for stype, key in (("knowledge_check", "knowledge_check_reveal"), ("misconception_trap", "misconception_correction"), ("progressive_solution", "solution_answer")):
         if any(s["type"] == stype for s in scenes):
-            reactions.append({"scene_type": stype, **REACTION_EVENTS[key], "implemented": key == "solution_answer"})
+            reactions.append({"scene_type": stype, **REACTION_EVENTS[key], "implemented": True})
+
+    # closeup camera moments — the camera pushes in on the reacting character at
+    # emotional beats, like real cartoons. renderer maps these to zoom windows.
+    closeups = []
+    for stype, focus in (("knowledge_check", "learner"), ("misconception_trap", "learner"), ("progressive_solution", "learner"), ("learner_explains", "learner")):
+        if any(s["type"] == stype for s in scenes):
+            closeups.append({"scene_type": stype, "focus": focus, "when": "reaction"})
+
+    # dramatized shopkeeper — market worlds get a third cast member behind the
+    # counter during hook/challenge, so the shopping context is acted, not just told
+    shopkeeper = None
+    if environment == "market":
+        cast = meta.get("cast") or {}
+        pool = [c for c in ("lion", "goat", "turtle", "owl", "rabbit", "chick") if c not in (cast.get("teacher"), cast.get("learner"))]
+        if pool:
+            shopkeeper = {"character": pool[_seed(seed_key, "shopkeeper") % len(pool)], "scenes": ["hook", "challenge"]}
+
+    # recompute closeups for leaner_explains regardless of reactions
 
     math_visuals = detect_math_visuals(content)
 
@@ -231,6 +249,8 @@ def direct(record: dict, content: dict, script: dict) -> dict:
         ],
         "scenes": scene_directions,
         "reactions": reactions,
+        "closeups": closeups,
+        "shopkeeper": shopkeeper,
         "math_visuals": math_visuals,
         "sfx_registry": SFX_REGISTRY,
     }

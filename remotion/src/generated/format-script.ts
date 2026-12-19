@@ -670,7 +670,7 @@ export const scriptData = {
         "action": "celebrating",
         "expression": "happy",
         "gaze": "answer",
-        "implemented": false
+        "implemented": true
       },
       {
         "scene_type": "progressive_solution",
@@ -681,6 +681,30 @@ export const scriptData = {
         "implemented": true
       }
     ],
+    "closeups": [
+      {
+        "scene_type": "knowledge_check",
+        "focus": "learner",
+        "when": "reaction"
+      },
+      {
+        "scene_type": "progressive_solution",
+        "focus": "learner",
+        "when": "reaction"
+      },
+      {
+        "scene_type": "learner_explains",
+        "focus": "learner",
+        "when": "reaction"
+      }
+    ],
+    "shopkeeper": {
+      "character": "lion",
+      "scenes": [
+        "hook",
+        "challenge"
+      ]
+    },
     "math_visuals": [
       {
         "visual": "percentage_grid",

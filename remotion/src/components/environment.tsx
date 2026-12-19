@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { Img, staticFile, useCurrentFrame } from "remotion";
 
 /**
  * Illustrated flat-vector environments — the anti-void. Each environment is a
@@ -147,10 +147,12 @@ export const Environment: React.FC<{
   env: string; // "market" | "outdoor" | "void"
   palette?: string; // key into PALETTES
   foreground?: boolean; // render only foreground depth layer
-}> = ({ env, palette = "day", foreground = false }) => {
+  shopkeeper?: string | null; // character name — stands behind the market counter
+}> = ({ env, palette = "day", foreground = false, shopkeeper = null }) => {
   const frame = useCurrentFrame();
   const p = PALETTES[palette] ?? PALETTES.day;
   const drift = Math.sin(frame / 90) * 14;
+  const bob = Math.sin(frame / 18) * 2.5;
 
   // foreground depth layer — rendered separately above characters
   if (foreground) {
@@ -234,6 +236,34 @@ export const Environment: React.FC<{
         {/* ambient palette tint */}
         {p.tintOpacity > 0 ? <rect x="0" y="0" width="1280" height="720" fill={p.tint} /> : null}
       </svg>
+      {/* shopkeeper behind the counter: the kiosk's open band (between awning bottom
+          and counter top) is an overflow-hidden window — the counter edge clips the
+          sprite for free, so they genuinely read as standing inside the stall */}
+      {env === "market" && shopkeeper ? (
+        <div
+          style={{
+            position: "absolute",
+            left: 320,
+            top: 404,
+            width: 170,
+            height: 114,
+            overflow: "hidden",
+            zIndex: 4,
+          }}
+        >
+          <Img
+            src={staticFile(`characters/${shopkeeper}-neutral.png`)}
+            style={{
+              position: "absolute",
+              left: -12,
+              top: -6 + bob,
+              width: 190,
+              height: 190,
+              objectFit: "cover",
+            }}
+          />
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

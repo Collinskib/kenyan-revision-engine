@@ -472,6 +472,7 @@ export const FormatVideo: React.FC = () => {
   const { fps } = useVideoConfig();
   return (
     <AbsoluteFill style={{ background: "#081c33" }}>
+      <CameraRig>
       <FontFaces />
       {scriptData.timing.scenes.map((timing) => {
         const scene = scriptData.scenes[timing.index];
@@ -479,10 +480,18 @@ export const FormatVideo: React.FC = () => {
         const duration = Math.max(1, Math.round((timing.end - timing.start) * fps));
         const sd = direction?.scenes?.[timing.index];
         const env = direction?.environment;
-        return (
-          <Sequence key={timing.index} from={from} durationInFrames={duration}>
+        const inner = (
+          <>
             {env && env !== "void" ? (
-              <Environment env={env} palette={sd?.palette ?? "day"} />
+              <Environment
+                env={env}
+                palette={sd?.palette ?? "day"}
+                shopkeeper={
+                  direction?.shopkeeper && direction.shopkeeper.scenes.includes(scriptData.scenes[timing.index].type)
+                    ? direction.shopkeeper.character
+                    : null
+                }
+              />
             ) : (
               <Backdrop variant={backdropFor(timing.type)} />
             )}
@@ -498,6 +507,11 @@ export const FormatVideo: React.FC = () => {
             {env && env !== "void" ? <Environment env={env} foreground /> : null}
             {sd?.transition_in === "environment_transform" ? <EnvironmentFlash /> : null}
             {sd?.transition_in === "character_wipe" ? <CharacterWipe /> : null}
+          </>
+        );
+        return (
+          <Sequence key={timing.index} from={from} durationInFrames={duration}>
+            {inner}
           </Sequence>
         );
       })}
@@ -511,7 +525,64 @@ export const FormatVideo: React.FC = () => {
       ))}
       <CountdownAudio />
       <DirectionalAudio />
+      </CameraRig>
     </AbsoluteFill>
+  );
+};
+
+/** Global camera: zooms the ENTIRE stage toward the reacting character at directed
+ *  emotional beats — quiz reveals, answer moments — like a real camera push-in. */
+const CameraRig: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const now = frame / fps;
+
+  type Win = { start: number; ox: number; oy: number };
+  const windows: Win[] = [];
+  if (direction?.closeups) {
+    for (const c of direction.closeups) {
+      for (const s of scriptData.timing.scenes) {
+        const stype = scriptData.scenes[s.index].type;
+        if (stype !== c.scene_type) continue;
+        let start: number | null = null;
+        if (stype === "knowledge_check" && s.countdown_start != null) {
+          start = (s.countdown_start ?? 0) + s.countdown_seconds + 0.3;
+        } else {
+          const sl = allLines.filter((l) => l.scene === s.index);
+          if (sl.length) start = sl[sl.length - 1].end - 0.4;
+        }
+        if (start != null) {
+          const pose = (STAGE_DIRECTIONS[stype as keyof typeof STAGE_DIRECTIONS] ?? STAGE_DIRECTIONS.default).learner;
+          // pull the zoom origin toward center stage — raw character positions sit too
+          // close to frame edges, and a full zoom there crops the character out
+          const ox = pose.x + 170;
+          windows.push({ start, ox: ox * 0.72 + 640 * 0.28, oy: (pose.y + 140) * 0.8 + 360 * 0.2 });
+        }
+      }
+    }
+  }
+
+  let scale = 1;
+  let ox = 640;
+  let oy = 500;
+  for (const w of windows) {
+    const t = now - w.start;
+    let z = 0;
+    if (t >= 0 && t < 0.45) z = t / 0.45;
+    else if (t >= 0.45 && t < 2.2) z = 1;
+    else if (t >= 2.2 && t < 2.8) z = 1 - (t - 2.2) / 0.6;
+    if (z > 0) {
+      const eased = z * z * (3 - 2 * z);
+      scale = 1 + eased * 0.26;
+      ox = w.ox;
+      oy = w.oy;
+      break;
+    }
+  }
+  return (
+    <div style={{ position: "absolute", inset: 0, transform: `scale(${scale})`, transformOrigin: `${ox}px ${oy}px` }}>
+      {children}
+    </div>
   );
 };
 
@@ -533,6 +604,8 @@ type Direction = {
     palette?: string;
   }[];
   reactions?: { scene_type: string; character: string; action: string }[];
+  closeups?: { scene_type: string; focus: string; when: string }[];
+  shopkeeper?: { character: string; scenes: string[] } | null;
 };
 
 const direction: Direction | undefined = (scriptData as unknown as { direction?: Direction }).direction;
