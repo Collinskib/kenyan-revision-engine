@@ -149,6 +149,30 @@ def direct(record: dict, content: dict, script: dict) -> dict:
     seed_key = meta.get("topic_key") or meta.get("topic") or ""
     scenes = script["scenes"]
 
+    # environment: pick a world for the production from topic-context keywords —
+    # the anti-void upgrade. scenes take place SOMEWHERE, like real cartoons.
+    corpus = json.dumps(content).lower() + json.dumps(record.get("topic", "")).lower()
+    if any(k in corpus for k in ("shop", "market", "price", "discount", "money", "shilling", "cost")):
+        environment = "market"
+    elif any(k in corpus for k in ("farm", "soil", "crop", "plant", "agriculture", "animal")):
+        environment = "outdoor"
+    else:
+        environment = "outdoor"
+
+    # per-scene palette worlds — time-of-day shifts mark the emotional beats
+    SCENE_PALETTES = {
+        "hook": "morning",
+        "knowledge_check": "evening",
+        "challenge": "day",
+        "thinking_pause": "dusk",
+        "progressive_solution": "day",
+        "exam_tip": "gold",
+        "misconception_trap": "alert",
+        "rapid_recap": "morning",
+        "learner_explains": "gold",
+        "recap": "dusk",
+    }
+
     scene_directions = []
     for i, scene in enumerate(scenes):
         stype = scene["type"]
@@ -169,6 +193,7 @@ def direct(record: dict, content: dict, script: dict) -> dict:
             "sfx": [{**s, "implemented": SFX_REGISTRY[s["event"]]["implemented"]} for s in sfx],
             "composition": composition,
             "composition_implemented": composition in ("center_card", "full_board"),
+            "palette": SCENE_PALETTES.get(stype, "day"),
         })
 
     reactions = []
@@ -195,6 +220,7 @@ def direct(record: dict, content: dict, script: dict) -> dict:
         "production": meta.get("topic_key"),
         "layout": meta.get("layout"),
         "cast": meta.get("cast"),
+        "environment": environment,
         "principles": [
             "continuous visual action, not slides",
             "characters react and acknowledge each other",

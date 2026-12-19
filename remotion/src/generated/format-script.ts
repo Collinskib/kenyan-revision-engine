@@ -436,6 +436,7 @@ export const scriptData = {
       "teacher": "professor_worm",
       "learner": "chick"
     },
+    "environment": "market",
     "principles": [
       "continuous visual action, not slides",
       "characters react and acknowledge each other",
@@ -470,7 +471,8 @@ export const scriptData = {
           }
         ],
         "composition": "full_board",
-        "composition_implemented": true
+        "composition_implemented": true,
+        "palette": "morning"
       },
       {
         "scene_index": 1,
@@ -488,7 +490,7 @@ export const scriptData = {
           }
         },
         "transition_in": "page_turn",
-        "transition_implemented": false,
+        "transition_implemented": true,
         "sfx": [
           {
             "event": "correct_answer",
@@ -497,7 +499,8 @@ export const scriptData = {
           }
         ],
         "composition": "full_board",
-        "composition_implemented": true
+        "composition_implemented": true,
+        "palette": "evening"
       },
       {
         "scene_index": 2,
@@ -524,7 +527,8 @@ export const scriptData = {
           }
         ],
         "composition": "center_card",
-        "composition_implemented": true
+        "composition_implemented": true,
+        "palette": "day"
       },
       {
         "scene_index": 3,
@@ -545,7 +549,8 @@ export const scriptData = {
         "transition_implemented": true,
         "sfx": [],
         "composition": "split_demo",
-        "composition_implemented": false
+        "composition_implemented": false,
+        "palette": "dusk"
       },
       {
         "scene_index": 4,
@@ -563,7 +568,7 @@ export const scriptData = {
           }
         },
         "transition_in": "environment_transform",
-        "transition_implemented": false,
+        "transition_implemented": true,
         "sfx": [
           {
             "event": "pencil_writing",
@@ -578,6 +583,7 @@ export const scriptData = {
         ],
         "composition": "full_board",
         "composition_implemented": true,
+        "palette": "day",
         "math_overlay": {
           "visual": "percentage_grid",
           "percent": 20,
@@ -600,10 +606,11 @@ export const scriptData = {
           }
         },
         "transition_in": "page_turn",
-        "transition_implemented": false,
+        "transition_implemented": true,
         "sfx": [],
         "composition": "center_card",
-        "composition_implemented": true
+        "composition_implemented": true,
+        "palette": "gold"
       },
       {
         "scene_index": 6,
@@ -621,10 +628,11 @@ export const scriptData = {
           }
         },
         "transition_in": "character_wipe",
-        "transition_implemented": false,
+        "transition_implemented": true,
         "sfx": [],
         "composition": "split_demo",
-        "composition_implemented": false
+        "composition_implemented": false,
+        "palette": "gold"
       },
       {
         "scene_index": 7,
@@ -642,7 +650,7 @@ export const scriptData = {
           }
         },
         "transition_in": "character_wipe",
-        "transition_implemented": false,
+        "transition_implemented": true,
         "sfx": [
           {
             "event": "celebration_boing",
@@ -651,7 +659,8 @@ export const scriptData = {
           }
         ],
         "composition": "full_board",
-        "composition_implemented": true
+        "composition_implemented": true,
+        "palette": "dusk"
       }
     ],
     "reactions": [

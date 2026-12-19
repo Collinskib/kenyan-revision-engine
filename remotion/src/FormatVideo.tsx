@@ -20,6 +20,7 @@ import {
   TipCard,
 } from "./components/cards";
 import { SketchSteps } from "./components/sketch";
+import { Environment } from "./components/environment";
 import { cameraPush, riseIn, slowDrift, useSpringIn } from "./components/motion";
 
 const FontFaces = () => <style>{FONT_CSS(staticFile)}</style>;
@@ -126,7 +127,7 @@ const SceneVisual: React.FC<{
   }
 
   if (v.kind === "problem_card" && v.problem) {
-    return <ProblemCard problem={v.problem} context={v.context} />;
+    return <ProblemCard problem={v.problem} context={v.context} tag={direction?.environment === "market"} />;
   }
 
   if (v.kind === "countdown" && v.problem) {
@@ -421,8 +422,8 @@ const Stage: React.FC = () => {
   }
   return (
     <>
-      <CharacterSprite character={teacher} seconds={now} lines={allLines} x={teacherPose.x} y={teacherPose.y} scale={teacherPose.scale} width={310} height={310} opacity={teacherOpacity} />
-      <CharacterSprite character={learner} seconds={now} lines={allLines} x={learnerPose.x} y={learnerPose.y - hop} scale={learnerPose.scale} width={300} height={300} flip opacity={learnerOpacity} />
+      <CharacterSprite character={teacher} seconds={now} lines={allLines} x={teacherPose.x} y={teacherPose.y} scale={teacherPose.scale} width={360} height={360} opacity={teacherOpacity} />
+      <CharacterSprite character={learner} seconds={now} lines={allLines} x={learnerPose.x} y={learnerPose.y - hop} scale={learnerPose.scale} width={350} height={350} flip opacity={learnerOpacity} />
     </>
   );
 };
@@ -477,9 +478,14 @@ export const FormatVideo: React.FC = () => {
         const from = Math.round(timing.start * fps);
         const duration = Math.max(1, Math.round((timing.end - timing.start) * fps));
         const sd = direction?.scenes?.[timing.index];
+        const env = direction?.environment;
         return (
           <Sequence key={timing.index} from={from} durationInFrames={duration}>
-            <Backdrop variant={backdropFor(timing.type)} />
+            {env && env !== "void" ? (
+              <Environment env={env} palette={sd?.palette ?? "day"} />
+            ) : (
+              <Backdrop variant={backdropFor(timing.type)} />
+            )}
             {sd?.transition_in === "page_turn" ? (
               <PageTurnWrap>
                 <SceneVisual scene={scene} timing={timing} />
@@ -489,6 +495,7 @@ export const FormatVideo: React.FC = () => {
             )}
             {sd?.transition_in === "pop_burst" ? <PopBurst /> : null}
             {sd?.transition_in === "spotlight" ? <Spotlight /> : null}
+            {env && env !== "void" ? <Environment env={env} foreground /> : null}
             {sd?.transition_in === "environment_transform" ? <EnvironmentFlash /> : null}
             {sd?.transition_in === "character_wipe" ? <CharacterWipe /> : null}
           </Sequence>
@@ -516,12 +523,14 @@ export const FormatVideo: React.FC = () => {
 // Older modules lack it — every consumer must tolerate undefined.
 
 type Direction = {
+  environment?: string;
   scenes?: {
     scene_index: number;
     type: string;
     transition_in: string | null;
     sfx: { event: string; at: string }[];
     math_overlay?: { visual: string; percent: number; window: string };
+    palette?: string;
   }[];
   reactions?: { scene_type: string; character: string; action: string }[];
 };
@@ -564,7 +573,7 @@ const PercentGrid: React.FC<{ percent: number; now: number; windowStart: number;
       style={{
         position: "absolute",
         left: 30,
-        top: 150,
+        top: 185,
         zIndex: 40,
         background: "rgba(8,15,26,0.92)",
         borderRadius: 18,

@@ -59,7 +59,8 @@ export const ProblemCard: React.FC<{
   readonly context?: string;
   readonly delay?: number;
   readonly compact?: boolean;
-}> = ({ problem, context, delay = 0.1, compact = false }) => {
+  readonly tag?: boolean;
+}> = ({ problem, context, delay = 0.1, compact = false, tag = false }) => {
   const progress = useSpringIn(delay);
   return (
     <div
@@ -72,6 +73,45 @@ export const ProblemCard: React.FC<{
         ...riseIn(progress),
       }}
     >
+      {tag ? (
+        /* in-world price tag: hangs from a string, swings gently — prop, not panel */
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", transformOrigin: "top center" }}>
+          <div style={{ width: 4, height: 90, background: "#8a5a30", marginBottom: -4 }} />
+          <div
+            style={{
+              position: "relative",
+              background: "#fdf6e3",
+              border: "4px solid #c96a1d",
+              borderRadius: 18,
+              padding: compact ? "24px 40px" : "34px 48px",
+              boxShadow: "0 18px 55px rgba(0,0,0,0.35)",
+              maxWidth: 920,
+            }}
+          >
+            {/* punched hole where the string threads */}
+            <div
+              style={{
+                position: "absolute",
+                top: 12,
+                left: "50%",
+                transform: "translateX(-50%)",
+                width: 20,
+                height: 20,
+                borderRadius: "50%",
+                background: "#7ab5d6",
+                border: "3px solid #c96a1d",
+              }}
+            />
+            <div style={{ height: 22 }} />
+            {context ? (
+              <div style={{ fontFamily: BODY, color: "#8a6d1d", fontSize: 19, letterSpacing: 3, marginBottom: 10, textAlign: "center" }}>
+                {context.toUpperCase()}
+              </div>
+            ) : null}
+            <div style={{ fontFamily: BODY, color: "#12263f", fontSize: compact ? 30 : 38, lineHeight: 1.28, textAlign: "center" }}>{problem}</div>
+          </div>
+        </div>
+      ) : (
       <div
         style={{
           background: "#fdf6e3",
@@ -89,6 +129,7 @@ export const ProblemCard: React.FC<{
         ) : null}
         <div style={{ fontFamily: BODY, color: "#12263f", fontSize: compact ? 30 : 38, lineHeight: 1.28 }}>{problem}</div>
       </div>
+      )}
     </div>
   );
 };
