@@ -60,7 +60,7 @@ class Scene:
     countdown_seconds: int = 0  # >0 renders a visible timed attempt with ticks
 
 
-from revision_engine.scene_director import CAST_DISPLAY_NAMES, ScenePlan, plan_layout, select_anchors, select_cast, select_enrichment
+from revision_engine.scene_director import CAST_DISPLAY_NAMES, ScenePlan, plan_layout, select_anchors, select_cast, select_enrichment, select_solution_style
 
 
 def load_topic_record(path: Path) -> dict:
@@ -201,6 +201,12 @@ def build_solve_with_me(content: dict, plan: ScenePlan | None = None) -> list[Sc
         anchors = plan.extra.get("anchors") or select_anchors(plan.enrichment, {"topic_key": content.get("topic", "")}, plan.layout)
         assembled = inject_enrichment(assembled, content, plan.enrichment, anchors)
         assembled = repair_enrichment_order(assembled)
+    # solution presentation style — whiteboard sketch vs pop-in cards
+    style = plan.extra.get("solution_style", "cards")
+    if style == "sketch":
+        for s in assembled:
+            if s.type == "progressive_solution" and s.visual.get("kind") == "solution_steps":
+                s.visual = dict(s.visual, kind="sketch_steps")
     return assembled
 
 
@@ -448,6 +454,8 @@ def build_script(record: dict, content: dict, plan: ScenePlan | None = None) -> 
         chosen, why = select_enrichment(record, content, estimate_seconds(base), seed_layout=plan.layout)
         plan.enrichment = chosen
         plan.rationale += "; " + why
+    if fmt == "solve_with_me" and "solution_style" not in plan.extra:
+        plan.extra["solution_style"] = select_solution_style(record, seed_layout=plan.layout)
     if fmt == "solve_with_me":
         scenes = build_solve_with_me(content, plan)
     elif fmt == "visual_explainer":
@@ -501,6 +509,7 @@ def build_script(record: dict, content: dict, plan: ScenePlan | None = None) -> 
             "layout_rationale": plan.rationale,
             "enrichment": plan.enrichment,
             "cast": cast,
+            "solution_style": plan.extra.get("solution_style", "cards"),
         },
         "learning_objectives": content["learning_objectives"],
         "characters": characters,

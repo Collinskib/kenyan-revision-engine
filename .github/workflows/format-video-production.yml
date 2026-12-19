@@ -36,6 +36,10 @@ on:
         description: Cast override for learner character (kuku, beka, goat, rabbit, chick); empty = director picks
         required: false
         default: ""
+      solution_style:
+        description: Solution presentation (cards or sketch); empty = director picks
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -76,6 +80,7 @@ jobs:
           CAST_ARGS=""
           [ -n "${{ inputs.teacher }}" ] && CAST_ARGS="$CAST_ARGS --teacher ${{ inputs.teacher }}"
           [ -n "${{ inputs.learner }}" ] && CAST_ARGS="$CAST_ARGS --learner ${{ inputs.learner }}"
+          [ -n "${{ inputs.solution_style }}" ] && CAST_ARGS="$CAST_ARGS --solution-style ${{ inputs.solution_style }}"
           if [ -n "$LAYOUT" ]; then
             CAST_ARGS="$CAST_ARGS --layout $LAYOUT"
           fi
@@ -182,7 +187,6 @@ jobs:
             'description':(
               f"{topic} explained for Kenyan {grade} learners ({subject}, CBC).\n\n"
               f"Learning objectives:\n" + ''.join(f"- {o}\n" for o in script.get('learning_objectives',[])) +
-              "\nProduced by the automated CBC education-hub pipeline (format: " + str(meta.get('format')) + "). Private review copy — do not publish before human review." +
               "\nCharacter art: OpenMoji (CC-BY-SA 4.0, openmoji.org)."
             ),
             'tags':['CBC Kenya', grade, subject, topic, 'revision', 'education'],

@@ -11,6 +11,10 @@ export const FONT_CSS = (staticFile: (p: string) => string) => `
   font-family: 'RevisionBody';
   src: url(${staticFile("fonts/Oswald-Bold.ttf")}) format('truetype');
 }
+@font-face {
+  font-family: 'RevisionHand';
+  src: url(${staticFile("fonts/ShadowsIntoLight.woff2")}) format('woff2');
+}
 `;
 
 export const DISPLAY = "'RevisionDisplay', 'Arial Black', sans-serif";

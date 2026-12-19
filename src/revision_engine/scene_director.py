@@ -248,3 +248,11 @@ def select_cast(record: dict, seed_layout: str = "") -> dict[str, str]:
     teacher = CAST_TEACHERS[seed % len(CAST_TEACHERS)]
     learner = CAST_LEARNERS[(seed // len(CAST_TEACHERS)) % len(CAST_LEARNERS)]
     return {"teacher": teacher, "learner": learner}
+
+
+def select_solution_style(record: dict, seed_layout: str = "") -> str:
+    """How the worked solution is presented: pop-in step cards vs whiteboard sketching.
+    Seeded per topic+layout — another axis of per-video variety."""
+    key = (record.get("topic_key") or "") + "|solstyle|" + seed_layout
+    seed = int(hashlib.sha256(key.encode()).hexdigest()[:8], 16)
+    return "sketch" if seed % 2 == 0 else "cards"

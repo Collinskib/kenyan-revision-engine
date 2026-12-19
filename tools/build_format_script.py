@@ -24,6 +24,7 @@ def main() -> None:
     ap.add_argument("--avoid", nargs="*", default=[], help="layouts of recent productions to avoid repeating")
     ap.add_argument("--teacher", default=None, help="cast override: teacher character id")
     ap.add_argument("--learner", default=None, help="cast override: learner character id")
+    ap.add_argument("--solution-style", default=None, choices=["cards", "sketch"], help="solution presentation override")
     args = ap.parse_args()
     record = load_topic_record(Path(args.topic_record))
     content = load_curriculum(Path(args.curriculum))
@@ -35,6 +36,8 @@ def main() -> None:
         if args.learner:
             cast["learner"] = args.learner
         plan.extra["cast"] = cast
+    if args.solution_style:
+        plan.extra["solution_style"] = args.solution_style
     script = build_script(record, content, plan)
     write_script(script, Path(args.out))
     print(f"wrote {args.out}: {len(script['scenes'])} scenes, format={script['meta']['format']}, layout={plan.layout}")

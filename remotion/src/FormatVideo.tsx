@@ -19,6 +19,7 @@ import {
   StepCard,
   TipCard,
 } from "./components/cards";
+import { SketchSteps } from "./components/sketch";
 import { cameraPush, riseIn, slowDrift, useSpringIn } from "./components/motion";
 
 const FontFaces = () => <style>{FONT_CSS(staticFile)}</style>;
@@ -138,6 +139,20 @@ const SceneVisual: React.FC<{
           </div>
         ) : null}
       </>
+    );
+  }
+
+  if (v.kind === "sketch_steps" && v.steps) {
+    // whiteboard style: a hand scribbles each step synced to its narration line
+    const sceneLines = allLines.filter((l) => l.scene === timing.index);
+    return (
+      <SketchSteps
+        steps={v.steps}
+        answer={v.answer}
+        lineTimes={sceneLines}
+        now={nowAbs}
+        sceneStart={timing.start}
+      />
     );
   }
 
