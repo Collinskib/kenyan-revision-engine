@@ -240,6 +240,12 @@ def init(conn):
     ideas_existing = {r[1] for r in conn.execute("PRAGMA table_info(improvement_ideas)")}
     if ideas_existing and "integration_level" not in ideas_existing:
         conn.execute("ALTER TABLE improvement_ideas ADD COLUMN integration_level TEXT")
+    # Format-metadata columns for the CBC-hub feedback engine (2026-12-19): associate
+    # performance with video format/pillar/audience so formats can be compared.
+    videos_existing = {r[1] for r in conn.execute("PRAGMA table_info(videos)")}
+    for name, ddl in {"video_format": "TEXT", "pillar": "TEXT", "audience": "TEXT", "topic_key": "TEXT"}.items():
+        if name not in videos_existing:
+            conn.execute(f"ALTER TABLE videos ADD COLUMN {name} {ddl}")
     conn.commit()
 
 
@@ -253,11 +259,12 @@ def upsert_video(conn, row):
     row.setdefault("created_at", ts)
     row["updated_at"] = ts
     cols = ["video_id", "production_key", "title", "description", "subject", "grade", "topic",
-            "duration_s", "published_at", "video_type", "thumbnail_path", "created_at", "updated_at"]
+            "duration_s", "published_at", "video_type", "thumbnail_path", "created_at", "updated_at",
+            "video_format", "pillar", "audience", "topic_key"]
     values = [row.get(c) for c in cols]
     conn.execute("""
-      INSERT INTO videos (video_id,production_key,title,description,subject,grade,topic,duration_s,published_at,video_type,thumbnail_path,created_at,updated_at)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+      INSERT INTO videos (video_id,production_key,title,description,subject,grade,topic,duration_s,published_at,video_type,thumbnail_path,created_at,updated_at,video_format,pillar,audience,topic_key)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
       ON CONFLICT(video_id) DO UPDATE SET
         production_key=COALESCE(excluded.production_key,videos.production_key),
         title=COALESCE(excluded.title,videos.title),
@@ -269,6 +276,10 @@ def upsert_video(conn, row):
         published_at=COALESCE(excluded.published_at,videos.published_at),
         video_type=COALESCE(excluded.video_type,videos.video_type),
         thumbnail_path=COALESCE(excluded.thumbnail_path,videos.thumbnail_path),
+        video_format=COALESCE(excluded.video_format,videos.video_format),
+        pillar=COALESCE(excluded.pillar,videos.pillar),
+        audience=COALESCE(excluded.audience,videos.audience),
+        topic_key=COALESCE(excluded.topic_key,videos.topic_key),
         updated_at=excluded.updated_at
     """, values)
 
