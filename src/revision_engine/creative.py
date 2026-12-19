@@ -60,6 +60,9 @@ class Scene:
     countdown_seconds: int = 0  # >0 renders a visible timed attempt with ticks
 
 
+from revision_engine.scene_director import ScenePlan, plan_layout
+
+
 def load_topic_record(path: Path) -> dict:
     return json.loads(Path(path).read_text())
 
@@ -85,8 +88,9 @@ def _lines(speaker_lines: list[tuple[str, str]]) -> list[Line]:
     return [Line(speaker=s, text=t) for s, t in speaker_lines]
 
 
-def build_solve_with_me(content: dict) -> list[Scene]:
-    """challenge -> thinking pause -> progressive solution -> exam tip -> recap."""
+def build_solve_with_me(content: dict, plan: ScenePlan | None = None) -> list[Scene]:
+    """Scenes assembled according to the director's plan — order, openings and pacing
+    vary per layout so consecutive videos never share the identical template."""
     teacher, learner = content["characters"]["teacher"], content["characters"]["learner"]
     ex = content["examples"]["worked"][0]
     scenes = [
@@ -154,7 +158,46 @@ def build_solve_with_me(content: dict) -> list[Scene]:
             progress_label="Recap",
         )
     )
-    return scenes
+
+    if plan is None:
+        return scenes
+
+    # --- director-driven assembly -------------------------------------------------
+    # Scenes are keyed by type and arranged per the plan. Reordering is safe only
+    # because the director adjusts position-dependent framing below — never reorder
+    # raw scenes without this layer.
+    by_type = {}
+    for s in scenes:
+        by_type.setdefault(s.type, s)
+
+    # pacing variation from the plan
+    for s in by_type.values():
+        if s.countdown_seconds > 0:
+            s.countdown_seconds = plan.countdown_seconds
+
+    # position-aware framing: lines written for one position get a director-written
+    # connective when the layout moves them, so narration never contradicts the order
+    if plan.quiz_position == "before_teaching" and "knowledge_check" in by_type:
+        quiz = by_type["knowledge_check"]
+        quiz.lines.insert(0, *(_lines([(teacher, "Before I teach you anything, test yourself. No pressure — I just want to see what you already know.")])))
+
+    if plan.exam_tip_position == "before_solution" and "exam_tip" in by_type:
+        tip = by_type["exam_tip"]
+        tip.lines.insert(0, *(_lines([(teacher, "Before we solve it, here is the examiner's secret weapon. Watch how it makes everything easier.")])))
+
+    assembled = []
+    for stype in plan.scene_order:
+        scene = by_type.get(stype)
+        if scene is not None:
+            assembled.append(scene)
+    # safety: content-bearing scenes the plan does not mention still go in (never drop
+    # teaching content) — but structural scenes the director deliberately excluded
+    # (e.g. the hook in a cold open) stay out
+    intentional_drops = {"hook"} if plan.cold_open else set()
+    for s in scenes:
+        if s not in assembled and s.type not in intentional_drops:
+            assembled.append(s)
+    return assembled
 
 
 def build_visual_explainer(content: dict) -> list[Scene]:
@@ -253,10 +296,12 @@ def build_generic(content: dict, fmt: str) -> list[Scene]:
     return scenes
 
 
-def build_script(record: dict, content: dict) -> dict:
+def build_script(record: dict, content: dict, plan: ScenePlan | None = None) -> dict:
     fmt = record.get("video_format", "visual_explainer")
+    if plan is None:
+        plan = plan_layout(record, content)
     if fmt == "solve_with_me":
-        scenes = build_solve_with_me(content)
+        scenes = build_solve_with_me(content, plan)
     elif fmt == "visual_explainer":
         scenes = build_visual_explainer(content)
     elif fmt == "character_debate":
@@ -290,6 +335,8 @@ def build_script(record: dict, content: dict) -> dict:
             "format": fmt,
             "audience": record.get("audience"),
             "pillar": record.get("pillar", "subject_explainer"),
+            "layout": plan.layout,
+            "layout_rationale": plan.rationale,
         },
         "learning_objectives": content["learning_objectives"],
         "characters": content["characters"],

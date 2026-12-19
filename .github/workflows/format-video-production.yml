@@ -24,6 +24,10 @@ on:
         description: Short curiosity text for the thumbnail price-tag (e.g. "20% OFF!"); empty for none
         required: false
         default: ""
+      layout:
+        description: Scene layout override (classic, cold_open, quiz_first, tip_early, long_pause); empty = director picks
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -60,10 +64,19 @@ jobs:
 
       - name: Build scene script from topic record + curriculum
         run: |
-          python tools/build_format_script.py \
-            "${{ inputs.topic_record }}" \
-            "${{ inputs.curriculum }}" \
-            "data/${{ inputs.production_key }}/scenes-script.json"
+          LAYOUT="${{ inputs.layout }}"
+          if [ -n "$LAYOUT" ]; then
+            python tools/build_format_script.py \
+              "${{ inputs.topic_record }}" \
+              "${{ inputs.curriculum }}" \
+              "data/${{ inputs.production_key }}/scenes-script.json" \
+              --layout "$LAYOUT"
+          else
+            python tools/build_format_script.py \
+              "${{ inputs.topic_record }}" \
+              "${{ inputs.curriculum }}" \
+              "data/${{ inputs.production_key }}/scenes-script.json"
+          fi
 
       - name: Generate character sprites
         run: python tools/export_character_sprites.py

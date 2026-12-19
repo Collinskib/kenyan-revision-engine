@@ -292,6 +292,18 @@ The channel pivots from pure revision to a CBC curriculum education hub. Archite
 4. **Feedback**: `tools/register_format_video.py` registers videos in learning.sqlite
    with format/pillar/audience/topic metadata so analytics can compare formats.
 
+**Scene director** (`src/revision_engine/scene_director.py`) — decides each video's
+structural plan so uploads never share one static template. Per-format layout libraries
+(solve_with_me: classic / cold_open / quiz_first / tip_early / long_pause) vary scene
+ordering, opening style, participation placement and countdown pacing. Selection is
+deterministic per topic_key (same topic re-renders identically); pass `--avoid` with
+recent productions' layouts so back-to-back uploads diverge, or `--layout` to force one.
+The director writes position-aware connective lines when scenes move (e.g. quiz-first
+gets a diagnostic framing line) — never reorder raw scenes outside this layer, narration
+references position. Layout + rationale are recorded in script meta for the feedback loop;
+once analytics accumulate, compare retention/CTR per layout and promote winners.
+Tests: `tests/test_scene_director.py`.
+
 Key rendering rules learned:
 - Characters must NOT freeze in one position — `STAGE_DIRECTIONS` in FormatVideo.tsx
   moves them per scene type with eased transitions (user feedback 2026-12-21).
