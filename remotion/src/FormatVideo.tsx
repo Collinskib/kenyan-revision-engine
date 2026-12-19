@@ -546,7 +546,8 @@ const CameraRig: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         if (stype !== c.scene_type) continue;
         let start: number | null = null;
         if (stype === "knowledge_check" && s.countdown_start != null) {
-          start = (s.countdown_start ?? 0) + s.countdown_seconds + 0.3;
+          // zoom AFTER the viewer has read the revealed answer, not during the reveal
+          start = (s.countdown_start ?? 0) + s.countdown_seconds + 2.0;
         } else {
           const sl = allLines.filter((l) => l.scene === s.index);
           if (sl.length) start = sl[sl.length - 1].end - 0.4;
