@@ -480,9 +480,17 @@ export const FormatVideo: React.FC = () => {
         return (
           <Sequence key={timing.index} from={from} durationInFrames={duration}>
             <Backdrop variant={backdropFor(timing.type)} />
-            <SceneVisual scene={scene} timing={timing} />
+            {sd?.transition_in === "page_turn" ? (
+              <PageTurnWrap>
+                <SceneVisual scene={scene} timing={timing} />
+              </PageTurnWrap>
+            ) : (
+              <SceneVisual scene={scene} timing={timing} />
+            )}
             {sd?.transition_in === "pop_burst" ? <PopBurst /> : null}
             {sd?.transition_in === "spotlight" ? <Spotlight /> : null}
+            {sd?.transition_in === "environment_transform" ? <EnvironmentFlash /> : null}
+            {sd?.transition_in === "character_wipe" ? <CharacterWipe /> : null}
           </Sequence>
         );
       })}
@@ -627,6 +635,86 @@ const Spotlight: React.FC = () => {
         background: `radial-gradient(circle at 50% 42%, transparent 26%, rgba(3,10,20,${opacity}) 60%)`,
       }}
     />
+  );
+};
+
+/** Page-turn: scene content swings in from the right like a turned page. */
+const PageTurnWrap: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const dur = 0.45;
+  const p = Math.min(1, t / dur);
+  const eased = 1 - Math.pow(1 - p, 3);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        transform: `translateX(${(1 - eased) * 100}%) perspective(1200px) rotateY(${(1 - eased) * -18}deg)`,
+        transformOrigin: "right center",
+        opacity: 0.3 + eased * 0.7,
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
+/** Environment transform: the world flashes and re-palettes — a warm flash that
+ *  fades as the new scene's environment asserts itself. */
+const EnvironmentFlash: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  if (t > 0.55) return null;
+  const opacity = t < 0.12 ? t / 0.12 : Math.max(0, 1 - (t - 0.12) / 0.43);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        zIndex: 44,
+        pointerEvents: "none",
+        background: `linear-gradient(135deg, rgba(245,177,57,${0.85 * opacity}), rgba(74,222,128,${0.5 * opacity}))`,
+      }}
+    />
+  );
+};
+
+/** Character-led wipe: a dark panel sweeps across the screen once, as if a
+ *  character crossed the stage pulling the new scene behind them. */
+const CharacterWipe: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const dur = 0.5;
+  if (t > dur) return null;
+  const p = t / dur;
+  const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+  const x = -30 + eased * 160; // percent across
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        zIndex: 44,
+        pointerEvents: "none",
+        overflow: "hidden",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          left: `${x - 60}%`,
+          width: "60%",
+          background: "linear-gradient(90deg, transparent, rgba(6,12,22,0.96) 35%, rgba(6,12,22,0.96) 65%, transparent)",
+          transform: "skewX(-8deg)",
+        }}
+      />
+    </div>
   );
 };
 

@@ -165,7 +165,7 @@ def direct(record: dict, content: dict, script: dict) -> dict:
             "type": stype,
             "characters": characters,
             "transition_in": transition_in,
-            "transition_implemented": transition_in in ("pop_burst", "spotlight") if transition_in else None,
+            "transition_implemented": transition_in in ("pop_burst", "spotlight", "page_turn", "environment_transform", "character_wipe") if transition_in else None,
             "sfx": [{**s, "implemented": SFX_REGISTRY[s["event"]]["implemented"]} for s in sfx],
             "composition": composition,
             "composition_implemented": composition in ("center_card", "full_board"),
