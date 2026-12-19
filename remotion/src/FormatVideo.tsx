@@ -239,7 +239,7 @@ const SceneVisual: React.FC<{
           <QuizCard question={v.question} options={v.options ?? []} answer={v.answer ?? ""} reveal={reveal} />
         </div>
         {timing.countdown_start != null ? (
-          <div style={{ position: "absolute", right: 70, top: "50%", transform: "translateY(-50%)", zIndex: 34, width: 190 }}>
+          <div style={{ position: "absolute", right: 90, top: "30%", transform: "translateY(-50%)", zIndex: 34, width: 190 }}>
             <CountdownRing secondsTotal={timing.countdown_seconds} startSec={(timing.countdown_start ?? 0) - timing.start} size={190} />
           </div>
         ) : null}
