@@ -384,7 +384,9 @@ const Stage: React.FC = () => {
   const idx = scenes.findIndex((s) => now >= s.start && now < s.end);
   const scene = idx >= 0 ? scenes[idx] : null;
   if (!scene) return null;
-  const type = scriptData.scenes[scene.index].type;
+  // widened to string: the generated module types scene types as literals of whatever
+  // happens to be in THIS video, so literal comparisons break typecheck for other layouts
+  const type: string = scriptData.scenes[scene.index].type;
   const baseTarget = STAGE_DIRECTIONS[type] ?? STAGE_DIRECTIONS.default;
   // viewer-experience adjustments nudge poses clear of captions — applied as deltas
   const ov = layoutOverrides[type] ?? {};
