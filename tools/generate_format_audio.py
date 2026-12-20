@@ -41,7 +41,7 @@ async def synthesize_one(line_id: str, speaker: str, text: str, audio_dir: Path)
     mp3 = audio_dir / f"{line_id}-{key}.mp3"
     wav = audio_dir / f"{line_id}.wav"
     if not mp3.exists() or mp3.stat().st_size <= 1000:
-        for attempt in range(4):
+        for attempt in range(5):
             try:
                 await asyncio.wait_for(
                     edge_tts.Communicate(text=text, voice=cfg["voice"], rate=cfg["rate"], pitch=cfg["pitch"]).save(str(mp3)),
@@ -50,9 +50,11 @@ async def synthesize_one(line_id: str, speaker: str, text: str, audio_dir: Path)
                 if mp3.exists() and mp3.stat().st_size > 1000:
                     break
             except Exception:
-                if attempt == 3:
+                if attempt == 4:
                     raise
-                await asyncio.sleep(1 + attempt)
+                # edge-tts IP throttling is sticky — short backoff never outlasts it.
+                # 8/20/40/80s exponential + jitter gives the throttle window time to reset
+                await asyncio.sleep(8 * (2 ** attempt) + (attempt * 3) % 7)
     trim = (
         "aresample=48000,"
         "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,"
