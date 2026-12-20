@@ -7,7 +7,9 @@ dist
 # before local or CI renders; character PNGs are committed source assets (the forged
 # OpenMoji sprites cannot be regenerated without their network sources).
 out
-public/audio/
+public/audio/*
+!public/audio/format/
+public/audio/format/*
 # SFX are committed source assets (synthesized once, cannot regenerate without the recipe)
 !public/audio/format/pop.wav
 !public/audio/format/boing.wav
