@@ -18,3 +18,4 @@ public/audio/
 !public/audio/format/pencil-writing.wav
 !public/audio/format/tick.wav
 !public/audio/format/ding.wav
+!public/audio/format/*.mp3

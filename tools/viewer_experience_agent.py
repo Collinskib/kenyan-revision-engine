@@ -103,6 +103,13 @@ def geometric_checks(script: dict, direction: dict | None) -> list[dict]:
         poses = POSES.get(stype, POSES["default"])
         for role, char in (("teacher", teacher), ("learner", learner)):
             rect = character_rect(char, poses[role], role)
+            # model the renderer's crop clamp: poses are lifted so at most 30px of
+            # sprite sinks below the frame — measuring pre-clamp rects false-positives
+            sprite_h = rect["y1"] - rect["y0"]
+            overflow = rect["y1"] - H
+            if overflow > 30:
+                lift = overflow - 30
+                rect = {**rect, "y0": rect["y0"] - lift, "y1": rect["y1"] - lift}
             # occlusion by caption band — split face vs body. feet behind captions
             # is normal broadcast staging; a covered FACE is the defect viewers feel.
             cap_overlap = overlap(rect, CAPTION)
@@ -225,6 +232,13 @@ def pixel_checks(video: Path, timing: dict, script: dict, workdir: Path) -> list
         poses = POSES.get(stype, POSES["default"])
         for role, char in (("teacher", teacher), ("learner", learner)):
             rect = character_rect(char, poses[role], role)
+            # model the renderer's crop clamp: poses are lifted so at most 30px of
+            # sprite sinks below the frame — measuring pre-clamp rects false-positives
+            sprite_h = rect["y1"] - rect["y0"]
+            overflow = rect["y1"] - H
+            if overflow > 30:
+                lift = overflow - 30
+                rect = {**rect, "y0": rect["y0"] - lift, "y1": rect["y1"] - lift}
             x0, x1 = max(0, int(rect["x0"])), min(W, int(rect["x1"]))
             y0, y1 = max(0, int(rect["y0"])), min(H, int(rect["y1"]))
             if x1 - x0 < 20 or y1 - y0 < 20:

@@ -94,7 +94,7 @@ async def main(script_path: Path) -> None:
             line_id = f"s{si:02d}-l{li:02d}"
             jobs.append((line_id, line["speaker"], line["text"]))
     wavs = {}
-    sem = asyncio.Semaphore(3)
+    sem = asyncio.Semaphore(1)
 
     async def one(line_id, speaker, text):
         async with sem:
