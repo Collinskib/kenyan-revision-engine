@@ -97,6 +97,11 @@ jobs:
       - name: Generate character sprites
         run: python tools/export_character_sprites.py
 
+      - name: Viewer-experience preflight (geometric pass)
+        run: |
+          pip install numpy --quiet
+          python tools/viewer_experience_agent.py "data/${{ inputs.production_key }}" || echo "preflight findings recorded"
+
       - name: Generate narration audio + timing module
         run: python tools/generate_format_audio.py "data/${{ inputs.production_key }}/scenes-script.json"
 
@@ -111,6 +116,10 @@ jobs:
       - name: Render FormatVideo composition
         working-directory: remotion
         run: npx remotion render FormatVideo out/format-video.mp4 --license-key=free-license
+
+      - name: Viewer-experience verification (pixel pass on rendered video)
+        run: |
+          python tools/viewer_experience_agent.py "data/${{ inputs.production_key }}" --video "data/${{ inputs.production_key }}/format-video.mp4" --no-fix | tee "data/${{ inputs.production_key }}/vx-summary.txt" || echo "::warning::viewer-experience agent found unfixable issues — see viewer-experience-report.json"
 
       - name: Validate rendered video
         working-directory: remotion
@@ -246,6 +255,7 @@ jobs:
             data/${{ inputs.production_key }}/scenes-script.json
             data/${{ inputs.production_key }}/direction.json
             data/${{ inputs.production_key }}/policy-report.json
+            data/${{ inputs.production_key }}/viewer-experience-report.json
           retention-days: 14
 
       - name: Configure YouTube credentials

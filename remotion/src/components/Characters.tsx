@@ -56,8 +56,15 @@ export const CharacterSprite: React.FC<{
   const blink = !talking && (frame + character.length * 7) % 112 < 5;
   const variant = mouthOpen ? "talk" : blink ? "blink" : "neutral";
   const imageName = character === "kuku" ? `kuku-body-${variant}` : `${character}-${variant}`;
-  // idle bob so characters never feel frozen
-  const bob = Math.sin(frame / 16) * 3;
+  // idle motion so characters never feel frozen — three independent layers, each
+  // phase-offset per character so the cast doesn't move in lockstep:
+  // bob scales with character size (a fixed 3px is imperceptible on a shrunk sprite),
+  // breathing scale and a gentle rotation sway read at ANY size, which is what keeps
+  // a small edge-parked listener visibly alive
+  const phase = character.length * 11;
+  const bob = Math.sin((frame + phase) / 16) * (4 + scale * 5);
+  const breathe = 1 + Math.sin((frame + phase) / 26) * 0.012;
+  const sway = Math.sin((frame + phase) / 34) * 1.4;
   // talking pulse — visible speech animation for EVERY character, including the
   // SVG-forged ones whose small faces make mouth overlays subtle at render size
   const talkPulse = talking ? 1 + Math.abs(Math.sin(frame / 4.5)) * 0.045 : 1;
@@ -71,7 +78,8 @@ export const CharacterSprite: React.FC<{
         width,
         height,
         translate: `${x}px ${y + bob}px`,
-        scale: `${scale * talkPulse} ${scale * talkPulse}`,
+        scale: `${scale * talkPulse * breathe} ${scale * talkPulse * breathe}`,
+        rotate: `${sway}deg`,
         transformOrigin: "50% 100%",
         opacity,
         zIndex,

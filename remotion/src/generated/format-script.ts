@@ -785,5 +785,6 @@ export const scriptData = {
         "implemented": false
       }
     }
-  }
+  },
+  "layout_overrides": {}
 } as const;

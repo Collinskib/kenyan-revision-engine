@@ -385,19 +385,43 @@ const Stage: React.FC = () => {
   const scene = idx >= 0 ? scenes[idx] : null;
   if (!scene) return null;
   const type = scriptData.scenes[scene.index].type;
-  const target = STAGE_DIRECTIONS[type] ?? STAGE_DIRECTIONS.default;
+  const baseTarget = STAGE_DIRECTIONS[type] ?? STAGE_DIRECTIONS.default;
+  // viewer-experience adjustments nudge poses clear of captions — applied as deltas
+  const ov = layoutOverrides[type] ?? {};
+  const target = {
+    teacher: { ...baseTarget.teacher, x: baseTarget.teacher.x + (ov.teacher?.dx ?? 0), y: baseTarget.teacher.y + (ov.teacher?.dy ?? 0) },
+    learner: { ...baseTarget.learner, x: baseTarget.learner.x + (ov.learner?.dx ?? 0), y: baseTarget.learner.y + (ov.learner?.dy ?? 0) },
+  };
   // pose of the previous scene (or initial) to glide from
   const prevType = idx > 0 ? scriptData.scenes[scenes[idx - 1].index].type : "default";
-  const prev = STAGE_DIRECTIONS[prevType] ?? STAGE_DIRECTIONS.default;
+  const prevBase = STAGE_DIRECTIONS[prevType] ?? STAGE_DIRECTIONS.default;
+  const ovPrev = layoutOverrides[prevType] ?? {};
+  const prev = {
+    teacher: { ...prevBase.teacher, x: prevBase.teacher.x + (ovPrev.teacher?.dx ?? 0), y: prevBase.teacher.y + (ovPrev.teacher?.dy ?? 0) },
+    learner: { ...prevBase.learner, x: prevBase.learner.x + (ovPrev.learner?.dx ?? 0), y: prevBase.learner.y + (ovPrev.learner?.dy ?? 0) },
+  };
   const intoScene = now - scene.start;
   const t = ease(Math.min(1, intoScene / TRANSITION_SEC));
-  const teacherPose = lerpPose(prev.teacher, target.teacher, t);
-  const learnerPose = lerpPose(prev.learner, target.learner, t);
+  // crop clamp — a character may sink at most ~30px below the frame bottom (reads as
+  // grounded); anything deeper reads as accidentally decapitated-at-the-knees. Lift
+  // the pose just enough. Sprite heights: teacher 360, learner 350.
+  const clampCrop = (p: Pose, spriteH: number): Pose => {
+    const bottom = p.y + spriteH * p.scale;
+    const overflow = bottom - 720;
+    return overflow > 30 ? { ...p, y: p.y - (overflow - 30) } : p;
+  };
+  const teacherPose = clampCrop(lerpPose(prev.teacher, target.teacher, t), 360);
+  const learnerPose = clampCrop(lerpPose(prev.learner, target.learner, t), 350);
   const sceneSpeakers: string[] = scriptData.scenes[scene.index].lines.map((l) => l.speaker);
   const teacherInScene = sceneSpeakers.includes(teacher);
   const learnerInScene = sceneSpeakers.includes(learner);
-  const teacherOpacity = teacherInScene ? 1 : 0.4;
-  const learnerOpacity = learnerInScene ? 1 : 0.4;
+  // dimming non-speakers helps focus, but never dim the character the scene is
+  // staged around: thinking_pause spotlights the learner's silent struggle and
+  // learner_explains IS the learner — dimming them there reads as a rendering bug.
+  // Base dim raised to 0.55 so silent listeners stay present rather than ghosting.
+  const focusLearner = type === "thinking_pause" || type === "learner_explains" || type === "misconception_trap" || type === "knowledge_check";
+  const teacherOpacity = teacherInScene ? 1 : 0.55;
+  const learnerOpacity = learnerInScene || focusLearner ? 1 : 0.55;
 
   // celebration hop — the directed reaction when an answer lands or a quiz is revealed:
   // quick squash-stretch jump on the learner for ~0.9s. Transform-only, works on any sprite.
@@ -602,6 +626,8 @@ const CameraRig: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 // The direction brief is embedded by generate_format_audio when direction.json exists.
 // Older modules lack it — every consumer must tolerate undefined.
 
+type LayoutOverrides = Record<string, Record<string, { dx?: number; dy?: number; reason?: string }>>;
+
 type Direction = {
   environment?: string;
   scenes?: {
@@ -618,6 +644,8 @@ type Direction = {
 };
 
 const direction: Direction | undefined = (scriptData as unknown as { direction?: Direction }).direction;
+// pose adjustments written by the viewer-experience agent — embedded at audio-gen time
+const layoutOverrides: LayoutOverrides = (scriptData as unknown as { layout_overrides?: LayoutOverrides }).layout_overrides ?? {};
 
 /** 10x10 percentage grid — math made physical: squares fill one-by-one during the
  *  conceptual step line, counter tracks "N out of 100". Per the direction brief's

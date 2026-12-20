@@ -451,7 +451,7 @@ export const Caption: React.FC<{
         bottom: 34,
         transform: "translateX(-50%)",
         zIndex: 50,
-        maxWidth: 1080,
+        maxWidth: 700,
         background: "rgba(4,14,26,0.86)",
         borderRadius: 14,
         padding: "10px 22px",
