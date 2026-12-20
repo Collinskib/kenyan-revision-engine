@@ -190,7 +190,17 @@ async def main(script_path: Path) -> None:
         async with sem:
             wavs[line_id] = await synthesize_one(line_id, speaker, text, audio_dir)
 
-    await asyncio.gather(*(one(*j) for j in jobs))
+    try:
+        await asyncio.gather(*(one(*j) for j in jobs))
+    except Exception as exc:
+        if ENGINE != "edge":
+            raise
+        # probe passing but bulk synthesis failing is the common edge-tts throttle
+        # pattern — don't die: drop the whole run to piper so voices stay consistent
+        print(f"edge-tts failed mid-run ({type(exc).__name__}) — falling back to piper for the entire video")
+        ENGINE = "piper"
+        wavs.clear()
+        await asyncio.gather(*(one(*j) for j in jobs))
 
     # lay out the timeline from measured durations
     clock = INTRO_PAD
