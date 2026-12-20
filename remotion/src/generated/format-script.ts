@@ -8,16 +8,17 @@ export const scriptData = {
     "format": "solve_with_me",
     "audience": "Learner",
     "pillar": "subject_explainer",
-    "layout": "quiz_first",
-    "layout_rationale": "quiz_first: prediction-first \u2014 viewers commit to an answer before the teaching \u2014 topic-seeded rotation (index 3 of 5 eligible); enrichment ['learner_explains'] (1 of 3 eligible) seeded by topic+layout; est. total ~146s vs target 210s",
+    "layout": "classic",
+    "layout_rationale": "classic: canonical teach-then-test arc \u2014 avoided recent layouts ['quiz_first', 'tip_early']; rotated to next eligible; enrichment ['misconception_trap', 'learner_explains'] (2 of 3 eligible) seeded by topic+layout; est. total ~158s vs target 210s",
     "enrichment": [
+      "misconception_trap",
       "learner_explains"
     ],
     "cast": {
-      "teacher": "professor_worm",
-      "learner": "chick"
+      "teacher": "mama_soil",
+      "learner": "rabbit"
     },
-    "solution_style": "sketch"
+    "solution_style": "cards"
   },
   "learning_objectives": [
     "Explain that percent means parts per hundred",
@@ -25,9 +26,9 @@ export const scriptData = {
     "Apply percentages to shopping discounts"
   ],
   "characters": {
-    "teacher": "professor_worm",
-    "learner": "chick",
-    "shopkeeper": "goat"
+    "teacher": "mama_soil",
+    "learner": "rabbit",
+    "shopkeeper": "turtle"
   },
   "progress_items": [
     "What percent means",
@@ -40,15 +41,15 @@ export const scriptData = {
       "type": "hook",
       "lines": [
         {
-          "speaker": "goat",
+          "speaker": "turtle",
           "text": "Selling cheap! Twenty percent off everything in my shop today \u2014 come and buy before the stock finishes!"
         },
         {
-          "speaker": "professor_worm",
-          "text": "A shop in town is shouting twenty percent off everything. Kifaranga, is that worth rushing for, or is it just noise?"
+          "speaker": "mama_soil",
+          "text": "A shop in town is shouting twenty percent off everything. Sungura, is that worth rushing for, or is it just noise?"
         },
         {
-          "speaker": "chick",
+          "speaker": "rabbit",
           "text": "Twenty percent? That sounds tiny. Why is everyone running there?"
         }
       ],
@@ -60,44 +61,14 @@ export const scriptData = {
       "countdown_seconds": 0
     },
     {
-      "type": "knowledge_check",
-      "lines": [
-        {
-          "speaker": "professor_worm",
-          "text": "Before I teach you anything, test yourself. No pressure \u2014 I just want to see what you already know."
-        },
-        {
-          "speaker": "professor_worm",
-          "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out."
-        },
-        {
-          "speaker": "professor_worm",
-          "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it."
-        }
-      ],
-      "visual": {
-        "kind": "quiz_card",
-        "question": "A bag costs KSh 800 with 10% off. What do you pay?",
-        "options": [
-          "KSh 720",
-          "KSh 790",
-          "KSh 700",
-          "KSh 880"
-        ],
-        "answer": "KSh 720"
-      },
-      "progress_label": "Check yourself",
-      "countdown_seconds": 6
-    },
-    {
       "type": "challenge",
       "lines": [
         {
-          "speaker": "professor_worm",
+          "speaker": "mama_soil",
           "text": "Here is a real one. A football costs one thousand five hundred shillings. The shop gives twenty percent off. How much do you actually pay?"
         },
         {
-          "speaker": "goat",
+          "speaker": "turtle",
           "text": "The price is fair, customer. The discount is real \u2014 but only for those who know what it means!"
         }
       ],
@@ -113,7 +84,7 @@ export const scriptData = {
       "type": "thinking_pause",
       "lines": [
         {
-          "speaker": "professor_worm",
+          "speaker": "mama_soil",
           "text": "Pause and try it yourself first. Twenty percent of one thousand five hundred \u2014 then subtract. You have five seconds."
         }
       ],
@@ -122,26 +93,26 @@ export const scriptData = {
         "problem": "A football costs KSh 1,500. The shop gives 20% off. How much do you pay?"
       },
       "progress_label": "Your turn",
-      "countdown_seconds": 6
+      "countdown_seconds": 5
     },
     {
       "type": "progressive_solution",
       "lines": [
         {
-          "speaker": "professor_worm",
+          "speaker": "mama_soil",
           "text": "Step one. Percent simply means per hundred. So twenty percent means twenty out of every hundred."
         },
         {
-          "speaker": "professor_worm",
+          "speaker": "mama_soil",
           "text": "Step two. Find the discount: twenty over one hundred, times one thousand five hundred. That is three hundred shillings off."
         },
         {
-          "speaker": "chick",
+          "speaker": "rabbit",
           "text": "So I subtract! One thousand five hundred minus three hundred \u2014 I pay one thousand two hundred!"
         }
       ],
       "visual": {
-        "kind": "sketch_steps",
+        "kind": "solution_steps",
         "problem": "A football costs KSh 1,500. The shop gives 20% off. How much do you pay?",
         "steps": [
           {
@@ -166,10 +137,42 @@ export const scriptData = {
       "countdown_seconds": 0
     },
     {
+      "type": "misconception_trap",
+      "lines": [
+        {
+          "speaker": "mama_soil",
+          "text": "Now, most learners lose marks right here. Sungura, quick question \u2014 twenty percent off one thousand five hundred. What do many learners think they pay?"
+        },
+        {
+          "speaker": "rabbit",
+          "text": "Easy! Twenty percent of one thousand five hundred is three hundred. So they pay three hundred shillings?"
+        },
+        {
+          "speaker": "mama_soil",
+          "text": "And that is exactly the trap! Three hundred is the discount \u2014 the amount you save, not what you pay. You subtract it from the price: you pay one thousand two hundred."
+        }
+      ],
+      "visual": {
+        "kind": "misconception_card",
+        "wrong": {
+          "title": "THE TRAP",
+          "body": "pay 20% x 1500 = KSh 300",
+          "note": "wrong \u2014 300 is the discount, not the price"
+        },
+        "right": {
+          "title": "THE TRUTH",
+          "body": "pay 1500 - 300 = KSh 1,200",
+          "note": "always subtract the discount"
+        }
+      },
+      "progress_label": "Avoid the trap",
+      "countdown_seconds": 0
+    },
+    {
       "type": "exam_tip",
       "lines": [
         {
-          "speaker": "professor_worm",
+          "speaker": "mama_soil",
           "text": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten \u2014 use it to build twenty percent, thirty percent, any ten-multiple in seconds."
         }
       ],
@@ -184,11 +187,11 @@ export const scriptData = {
       "type": "learner_explains",
       "lines": [
         {
-          "speaker": "chick",
+          "speaker": "rabbit",
           "text": "So basically \u2014 percent just means per hundred. Twenty percent is twenty out of every hundred. You multiply to get the discount, then subtract it from the price. That is what you actually pay."
         },
         {
-          "speaker": "professor_worm",
+          "speaker": "mama_soil",
           "text": "Exactly. You just taught it better than I did \u2014 that is how you know it has stuck."
         }
       ],
@@ -205,10 +208,36 @@ export const scriptData = {
       "countdown_seconds": 0
     },
     {
+      "type": "knowledge_check",
+      "lines": [
+        {
+          "speaker": "mama_soil",
+          "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out."
+        },
+        {
+          "speaker": "mama_soil",
+          "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it."
+        }
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "question": "A bag costs KSh 800 with 10% off. What do you pay?",
+        "options": [
+          "KSh 720",
+          "KSh 790",
+          "KSh 700",
+          "KSh 880"
+        ],
+        "answer": "KSh 720"
+      },
+      "progress_label": "Check yourself",
+      "countdown_seconds": 5
+    },
+    {
       "type": "recap",
       "lines": [
         {
-          "speaker": "professor_worm",
+          "speaker": "mama_soil",
           "text": "Remember: percent means per hundred. Write it over one hundred, multiply by the quantity, and for discounts, subtract what you save. That small percentage just saved you three hundred shillings \u2014 never ignore it again."
         }
       ],
@@ -227,70 +256,78 @@ export const scriptData = {
   ],
   "timing": {
     "fps": 30,
-    "total_seconds": 146.804,
-    "duration_frames": 4404,
+    "total_seconds": 185.996,
+    "duration_frames": 5580,
     "scenes": [
       {
         "index": 0,
         "type": "hook",
         "start": 1.2,
-        "end": 19.244,
+        "end": 21.385,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 1,
-        "type": "knowledge_check",
-        "start": 19.244,
-        "end": 50.204,
-        "countdown_start": 25.157,
-        "countdown_seconds": 6
-      },
-      {
-        "index": 2,
         "type": "challenge",
-        "start": 50.204,
-        "end": 65.348,
+        "start": 21.385,
+        "end": 37.808,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
-        "index": 3,
+        "index": 2,
         "type": "thinking_pause",
-        "start": 65.348,
-        "end": 80.202,
-        "countdown_start": 72.752,
-        "countdown_seconds": 6
+        "start": 37.808,
+        "end": 53.266,
+        "countdown_start": 46.816,
+        "countdown_seconds": 5
+      },
+      {
+        "index": 3,
+        "type": "progressive_solution",
+        "start": 53.266,
+        "end": 77.4,
+        "countdown_start": null,
+        "countdown_seconds": 0
       },
       {
         "index": 4,
-        "type": "progressive_solution",
-        "start": 80.202,
-        "end": 100.894,
+        "type": "misconception_trap",
+        "start": 77.4,
+        "end": 106.939,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 5,
         "type": "exam_tip",
-        "start": 100.894,
-        "end": 115.671,
+        "start": 106.939,
+        "end": 124.842,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 6,
         "type": "learner_explains",
-        "start": 115.671,
-        "end": 133.12,
+        "start": 124.842,
+        "end": 144.119,
         "countdown_start": null,
         "countdown_seconds": 0
       },
       {
         "index": 7,
+        "type": "knowledge_check",
+        "start": 144.119,
+        "end": 170.398,
+        "countdown_start": 153.461,
+        "countdown_seconds": 5
+      },
+      {
+        "index": 8,
         "type": "recap",
-        "start": 133.12,
-        "end": 146.004,
+        "start": 170.398,
+        "end": 185.196,
         "countdown_start": null,
         "countdown_seconds": 0
       }
@@ -299,171 +336,191 @@ export const scriptData = {
       {
         "id": "s00-l00",
         "scene": 0,
-        "speaker": "goat",
+        "speaker": "turtle",
         "text": "Selling cheap! Twenty percent off everything in my shop today \u2014 come and buy before the stock finishes!",
-        "file": "audio/format/s00-l00.wav",
+        "file": "audio/format/s00-l00-piper-594561a4909162ca.wav",
         "start": 1.2,
-        "duration": 5.2,
-        "end": 6.4
+        "duration": 6.39,
+        "end": 7.59
       },
       {
         "id": "s00-l01",
         "scene": 0,
-        "speaker": "professor_worm",
-        "text": "A shop in town is shouting twenty percent off everything. Kifaranga, is that worth rushing for, or is it just noise?",
-        "file": "audio/format/s00-l01.wav",
-        "start": 6.85,
-        "duration": 6.497,
-        "end": 13.347
+        "speaker": "mama_soil",
+        "text": "A shop in town is shouting twenty percent off everything. Sungura, is that worth rushing for, or is it just noise?",
+        "file": "audio/format/s00-l01-piper-90b846614c7bcfb4.wav",
+        "start": 8.04,
+        "duration": 7.345,
+        "end": 15.385
       },
       {
         "id": "s00-l02",
         "scene": 0,
-        "speaker": "chick",
+        "speaker": "rabbit",
         "text": "Twenty percent? That sounds tiny. Why is everyone running there?",
-        "file": "audio/format/s00-l02.wav",
-        "start": 13.797,
-        "duration": 4.547,
-        "end": 18.344
+        "file": "audio/format/s00-l02-piper-d11fb18020d80d57.wav",
+        "start": 15.835,
+        "duration": 4.65,
+        "end": 20.485
       },
       {
         "id": "s01-l00",
         "scene": 1,
-        "speaker": "professor_worm",
-        "text": "Before I teach you anything, test yourself. No pressure \u2014 I just want to see what you already know.",
-        "file": "audio/format/s01-l00.wav",
-        "start": 19.244,
-        "duration": 5.612,
-        "end": 24.857
+        "speaker": "mama_soil",
+        "text": "Here is a real one. A football costs one thousand five hundred shillings. The shop gives twenty percent off. How much do you actually pay?",
+        "file": "audio/format/s01-l00-piper-1935f18b53f5495f.wav",
+        "start": 21.385,
+        "duration": 9.383,
+        "end": 30.769
       },
       {
         "id": "s01-l01",
         "scene": 1,
-        "speaker": "professor_worm",
-        "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out.",
-        "file": "audio/format/s01-l01.wav",
-        "start": 32.157,
-        "duration": 8.264,
-        "end": 40.421
-      },
-      {
-        "id": "s01-l02",
-        "scene": 1,
-        "speaker": "professor_worm",
-        "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it.",
-        "file": "audio/format/s01-l02.wav",
-        "start": 40.871,
-        "duration": 8.433,
-        "end": 49.304
+        "speaker": "turtle",
+        "text": "The price is fair, customer. The discount is real \u2014 but only for those who know what it means!",
+        "file": "audio/format/s01-l01-piper-fb849b22f638dc37.wav",
+        "start": 31.219,
+        "duration": 5.69,
+        "end": 36.908
       },
       {
         "id": "s02-l00",
         "scene": 2,
-        "speaker": "professor_worm",
-        "text": "Here is a real one. A football costs one thousand five hundred shillings. The shop gives twenty percent off. How much do you actually pay?",
-        "file": "audio/format/s02-l00.wav",
-        "start": 50.204,
-        "duration": 8.844,
-        "end": 59.048
-      },
-      {
-        "id": "s02-l01",
-        "scene": 2,
-        "speaker": "goat",
-        "text": "The price is fair, customer. The discount is real \u2014 but only for those who know what it means!",
-        "file": "audio/format/s02-l01.wav",
-        "start": 59.498,
-        "duration": 4.95,
-        "end": 64.448
+        "speaker": "mama_soil",
+        "text": "Pause and try it yourself first. Twenty percent of one thousand five hundred \u2014 then subtract. You have five seconds.",
+        "file": "audio/format/s02-l00-piper-d7249a0bf474e2f0.wav",
+        "start": 37.808,
+        "duration": 8.707,
+        "end": 46.516
       },
       {
         "id": "s03-l00",
         "scene": 3,
-        "speaker": "professor_worm",
-        "text": "Pause and try it yourself first. Twenty percent of one thousand five hundred \u2014 then subtract. You have five seconds.",
-        "file": "audio/format/s03-l00.wav",
-        "start": 65.348,
-        "duration": 7.104,
-        "end": 72.452
+        "speaker": "mama_soil",
+        "text": "Step one. Percent simply means per hundred. So twenty percent means twenty out of every hundred.",
+        "file": "audio/format/s03-l00-piper-4c696dcf182d2b33.wav",
+        "start": 53.266,
+        "duration": 6.871,
+        "end": 60.136
+      },
+      {
+        "id": "s03-l01",
+        "scene": 3,
+        "speaker": "mama_soil",
+        "text": "Step two. Find the discount: twenty over one hundred, times one thousand five hundred. That is three hundred shillings off.",
+        "file": "audio/format/s03-l01-piper-2d292b0b1038baf9.wav",
+        "start": 60.586,
+        "duration": 8.81,
+        "end": 69.396
+      },
+      {
+        "id": "s03-l02",
+        "scene": 3,
+        "speaker": "rabbit",
+        "text": "So I subtract! One thousand five hundred minus three hundred \u2014 I pay one thousand two hundred!",
+        "file": "audio/format/s03-l02-piper-fff0ce02b764cbec.wav",
+        "start": 69.846,
+        "duration": 6.654,
+        "end": 76.5
       },
       {
         "id": "s04-l00",
         "scene": 4,
-        "speaker": "professor_worm",
-        "text": "Step one. Percent simply means per hundred. So twenty percent means twenty out of every hundred.",
-        "file": "audio/format/s04-l00.wav",
-        "start": 80.202,
-        "duration": 5.973,
-        "end": 86.175
+        "speaker": "mama_soil",
+        "text": "Now, most learners lose marks right here. Sungura, quick question \u2014 twenty percent off one thousand five hundred. What do many learners think they pay?",
+        "file": "audio/format/s04-l00-piper-3bb325f5c4dc1183.wav",
+        "start": 77.4,
+        "duration": 10.106,
+        "end": 87.506
       },
       {
         "id": "s04-l01",
         "scene": 4,
-        "speaker": "professor_worm",
-        "text": "Step two. Find the discount: twenty over one hundred, times one thousand five hundred. That is three hundred shillings off.",
-        "file": "audio/format/s04-l01.wav",
-        "start": 86.625,
-        "duration": 7.506,
-        "end": 94.13
+        "speaker": "rabbit",
+        "text": "Easy! Twenty percent of one thousand five hundred is three hundred. So they pay three hundred shillings?",
+        "file": "audio/format/s04-l01-piper-97b8765160cf9b5f.wav",
+        "start": 87.956,
+        "duration": 7.164,
+        "end": 95.119
       },
       {
         "id": "s04-l02",
         "scene": 4,
-        "speaker": "chick",
-        "text": "So I subtract! One thousand five hundred minus three hundred \u2014 I pay one thousand two hundred!",
-        "file": "audio/format/s04-l02.wav",
-        "start": 94.58,
-        "duration": 5.414,
-        "end": 99.994
+        "speaker": "mama_soil",
+        "text": "And that is exactly the trap! Three hundred is the discount \u2014 the amount you save, not what you pay. You subtract it from the price: you pay one thousand two hundred.",
+        "file": "audio/format/s04-l02-piper-4e3dbe6a9976973b.wav",
+        "start": 95.569,
+        "duration": 10.47,
+        "end": 106.039
       },
       {
         "id": "s05-l00",
         "scene": 5,
-        "speaker": "professor_worm",
+        "speaker": "mama_soil",
         "text": "Examiner's tip. Always write the percent as a fraction over one hundred first, then multiply. And here is a shortcut worth marks: ten percent is just the number divided by ten \u2014 use it to build twenty percent, thirty percent, any ten-multiple in seconds.",
-        "file": "audio/format/s05-l00.wav",
-        "start": 100.894,
-        "duration": 13.876,
-        "end": 114.771
+        "file": "audio/format/s05-l00-piper-50ef94d2f9736fc6.wav",
+        "start": 106.939,
+        "duration": 17.002,
+        "end": 123.942
       },
       {
         "id": "s06-l00",
         "scene": 6,
-        "speaker": "chick",
+        "speaker": "rabbit",
         "text": "So basically \u2014 percent just means per hundred. Twenty percent is twenty out of every hundred. You multiply to get the discount, then subtract it from the price. That is what you actually pay.",
-        "file": "audio/format/s06-l00.wav",
-        "start": 115.671,
-        "duration": 11.697,
-        "end": 127.368
+        "file": "audio/format/s06-l00-piper-a1b264b689cc55ce.wav",
+        "start": 124.842,
+        "duration": 12.83,
+        "end": 137.671
       },
       {
         "id": "s06-l01",
         "scene": 6,
-        "speaker": "professor_worm",
+        "speaker": "mama_soil",
         "text": "Exactly. You just taught it better than I did \u2014 that is how you know it has stuck.",
-        "file": "audio/format/s06-l01.wav",
-        "start": 127.818,
-        "duration": 4.402,
-        "end": 132.22
+        "file": "audio/format/s06-l01-piper-ccc2467cb03b1e7c.wav",
+        "start": 138.121,
+        "duration": 5.097,
+        "end": 143.219
       },
       {
         "id": "s07-l00",
         "scene": 7,
-        "speaker": "professor_worm",
+        "speaker": "mama_soil",
+        "text": "Quick check before we finish. A bag costs eight hundred shillings with ten percent off. What do you pay? Pause and work it out.",
+        "file": "audio/format/s07-l00-piper-d13422be18b2aeb8.wav",
+        "start": 144.119,
+        "duration": 9.042,
+        "end": 153.161
+      },
+      {
+        "id": "s07-l01",
+        "scene": 7,
+        "speaker": "mama_soil",
+        "text": "Ten percent of eight hundred is eighty \u2014 divide by ten. Eight hundred minus eighty: you pay seven hundred and twenty shillings. Well done if you got it.",
+        "file": "audio/format/s07-l01-piper-383ae0a018be76b9.wav",
+        "start": 159.461,
+        "duration": 10.038,
+        "end": 169.498
+      },
+      {
+        "id": "s08-l00",
+        "scene": 8,
+        "speaker": "mama_soil",
         "text": "Remember: percent means per hundred. Write it over one hundred, multiply by the quantity, and for discounts, subtract what you save. That small percentage just saved you three hundred shillings \u2014 never ignore it again.",
-        "file": "audio/format/s07-l00.wav",
-        "start": 133.12,
-        "duration": 11.983,
-        "end": 145.104
+        "file": "audio/format/s08-l00-piper-e964a9d17b159df1.wav",
+        "start": 170.398,
+        "duration": 13.898,
+        "end": 184.296
       }
     ]
   },
   "direction": {
     "production": "percentages shopping",
-    "layout": "quiz_first",
+    "layout": "classic",
     "cast": {
-      "teacher": "professor_worm",
-      "learner": "chick"
+      "teacher": "mama_soil",
+      "learner": "rabbit"
     },
     "environment": "market",
     "principles": [
@@ -505,34 +562,6 @@ export const scriptData = {
       },
       {
         "scene_index": 1,
-        "type": "knowledge_check",
-        "characters": {
-          "teacher": {
-            "action": "listening",
-            "expression": "encouraging",
-            "gaze": "partner"
-          },
-          "learner": {
-            "action": "thinking",
-            "expression": "puzzled",
-            "gaze": "quiz"
-          }
-        },
-        "transition_in": "page_turn",
-        "transition_implemented": true,
-        "sfx": [
-          {
-            "event": "correct_answer",
-            "at": "reveal",
-            "implemented": false
-          }
-        ],
-        "composition": "full_board",
-        "composition_implemented": true,
-        "palette": "evening"
-      },
-      {
-        "scene_index": 2,
         "type": "challenge",
         "characters": {
           "teacher": {
@@ -555,12 +584,12 @@ export const scriptData = {
             "implemented": false
           }
         ],
-        "composition": "center_card",
+        "composition": "full_board",
         "composition_implemented": true,
         "palette": "day"
       },
       {
-        "scene_index": 3,
+        "scene_index": 2,
         "type": "thinking_pause",
         "characters": {
           "teacher": {
@@ -577,12 +606,12 @@ export const scriptData = {
         "transition_in": "spotlight",
         "transition_implemented": true,
         "sfx": [],
-        "composition": "split_demo",
+        "composition": "wide_characters",
         "composition_implemented": false,
         "palette": "dusk"
       },
       {
-        "scene_index": 4,
+        "scene_index": 3,
         "type": "progressive_solution",
         "characters": {
           "teacher": {
@@ -618,6 +647,34 @@ export const scriptData = {
           "percent": 20,
           "window": "first_line"
         }
+      },
+      {
+        "scene_index": 4,
+        "type": "misconception_trap",
+        "characters": {
+          "teacher": {
+            "action": "explaining",
+            "expression": "knowing",
+            "gaze": "partner"
+          },
+          "learner": {
+            "action": "confused",
+            "expression": "puzzled",
+            "gaze": "question_card"
+          }
+        },
+        "transition_in": "spotlight",
+        "transition_implemented": true,
+        "sfx": [
+          {
+            "event": "discovery_chime",
+            "at": "correction",
+            "implemented": false
+          }
+        ],
+        "composition": "wide_characters",
+        "composition_implemented": false,
+        "palette": "alert"
       },
       {
         "scene_index": 5,
@@ -665,6 +722,34 @@ export const scriptData = {
       },
       {
         "scene_index": 7,
+        "type": "knowledge_check",
+        "characters": {
+          "teacher": {
+            "action": "listening",
+            "expression": "encouraging",
+            "gaze": "partner"
+          },
+          "learner": {
+            "action": "thinking",
+            "expression": "puzzled",
+            "gaze": "quiz"
+          }
+        },
+        "transition_in": "page_turn",
+        "transition_implemented": true,
+        "sfx": [
+          {
+            "event": "correct_answer",
+            "at": "reveal",
+            "implemented": false
+          }
+        ],
+        "composition": "full_board",
+        "composition_implemented": true,
+        "palette": "evening"
+      },
+      {
+        "scene_index": 8,
         "type": "recap",
         "characters": {
           "teacher": {
@@ -687,7 +772,7 @@ export const scriptData = {
             "implemented": false
           }
         ],
-        "composition": "full_board",
+        "composition": "center_card",
         "composition_implemented": true,
         "palette": "dusk"
       }
@@ -699,6 +784,14 @@ export const scriptData = {
         "action": "celebrating",
         "expression": "happy",
         "gaze": "answer",
+        "implemented": true
+      },
+      {
+        "scene_type": "misconception_trap",
+        "character": "learner",
+        "action": "surprised",
+        "expression": "shocked",
+        "gaze": "board",
         "implemented": true
       },
       {
@@ -717,6 +810,11 @@ export const scriptData = {
         "when": "reaction"
       },
       {
+        "scene_type": "misconception_trap",
+        "focus": "learner",
+        "when": "reaction"
+      },
+      {
         "scene_type": "progressive_solution",
         "focus": "learner",
         "when": "reaction"
@@ -728,7 +826,7 @@ export const scriptData = {
       }
     ],
     "shopkeeper": {
-      "character": "goat",
+      "character": "turtle",
       "scenes": [
         "hook",
         "challenge"

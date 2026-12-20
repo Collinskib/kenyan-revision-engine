@@ -65,6 +65,12 @@ jobs:
           cache: npm
           cache-dependency-path: remotion/package-lock.json
 
+      - name: Cache piper TTS voice model
+        uses: actions/cache@v4
+        with:
+          path: data/tts-models
+          key: piper-voice-en_GB-alan-medium-v1
+
       - name: Install Python dependencies
         run: pip install -e ".[dev]"
 

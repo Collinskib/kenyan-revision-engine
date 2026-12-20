@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import os
 import json
 import subprocess
 import sys
@@ -35,12 +36,79 @@ def run(cmd: list[str]) -> None:
     subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 
 
+# --- TTS engine resilience -----------------------------------------------------
+# edge-tts is the preferred engine (real Kenyan/Tanzanian voices) but Microsoft
+# aggressively throttles/blocks IPs — sometimes for hours. When a probe fails, the
+# whole run falls back to offline piper TTS so production is never blocked on a
+# flaky external service. Within a video the engine is consistent (mixed edge/piper
+# lines in one video would be jarring). Force with TTS_ENGINE=edge|piper.
+ENGINE = "edge"
+
+# piper voice model — en_GB reads closer to Kenyan English cadence than en_US.
+# Downloaded once into data/tts-models/ (gitignored); CI caches it.
+PIPER_MODEL = "en_GB-alan-medium"
+PIPER_MODEL_DIR = ROOT / "data" / "tts-models"
+
+# per-character piper differentiation: one base voice, pitch/tempo shifted per
+# character so the cast still reads as distinct speakers
+PIPER_CHARACTER_SHIFT = {
+    "professor_worm": 0.88, "mama_soil": 0.95, "turtle": 0.82, "lion": 0.8, "owl": 0.9,
+    "kuku": 1.12, "beka": 1.06, "goat": 1.08, "rabbit": 1.14, "chick": 1.18,
+}
+
+
+def piper_model_paths() -> tuple[Path, Path]:
+    onnx = PIPER_MODEL_DIR / f"{PIPER_MODEL}.onnx"
+    cfg = PIPER_MODEL_DIR / f"{PIPER_MODEL}.onnx.json"
+    return onnx, cfg
+
+
+def ensure_piper_model() -> None:
+    onnx, cfg = piper_model_paths()
+    if onnx.exists() and cfg.exists():
+        return
+    PIPER_MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    base = f"https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/alan/medium/{PIPER_MODEL}.onnx"
+    for url, dest in ((base, onnx), (base + ".json", cfg)):
+        print(f"downloading piper voice {dest.name}...")
+        run(["curl", "-sL", "--fail", "-o", str(dest), url])
+
+
+def synthesize_piper(text: str, speaker: str, out_wav: Path) -> None:
+    """Offline synthesis: piper base voice + per-character pitch shift via ffmpeg."""
+    ensure_piper_model()
+    onnx, cfg = piper_model_paths()
+    raw = out_wav.with_suffix(".raw.wav")
+    txt = raw.with_suffix(".txt")
+    txt.write_text(text)
+    proc = subprocess.run(
+        [sys.executable, "-m", "piper", "-m", str(onnx), "-c", str(cfg), "-i", str(txt), "-f", str(raw)],
+        capture_output=True, text=True, timeout=180,
+    )
+    txt.unlink(missing_ok=True)
+    if proc.returncode != 0 or not raw.exists():
+        raise RuntimeError(f"piper failed: {proc.stderr[-200:]}")
+    shift = PIPER_CHARACTER_SHIFT.get(speaker, 1.0)
+    # asetrate shifts pitch+speed together; atempo restores duration so pacing survives
+    run([ffmpeg_bin(), "-y", "-nostats", "-loglevel", "error", "-i", str(raw),
+         "-af", f"asetrate=22050*{shift:.3f},aresample=22050,atempo={1/shift:.3f}",
+         "-c:a", "pcm_s16le", str(out_wav)])
+    raw.unlink(missing_ok=True)
+
+
 async def synthesize_one(line_id: str, speaker: str, text: str, audio_dir: Path) -> Path:
     cfg = CHARACTER_VOICES[speaker]
     key = hashlib.sha256(f"{text}|{cfg['voice']}|{cfg['rate']}|{cfg['pitch']}".encode()).hexdigest()[:16]
     mp3 = audio_dir / f"{line_id}-{key}.mp3"
-    wav = audio_dir / f"{line_id}.wav"
-    if not mp3.exists() or mp3.stat().st_size <= 1000:
+    wav = audio_dir / f"{line_id}-{ENGINE}-{key}.wav"
+    if wav.exists() and wav.stat().st_size > 1000:
+        return wav  # full cache hit — no synthesis, no conversion
+    if ENGINE == "piper":
+        raw_wav = audio_dir / f"{line_id}-piper-{key}.raw.wav"
+        if not raw_wav.exists():
+            synthesize_piper(text, speaker, raw_wav)
+        mp3 = raw_wav  # trim-convert from the piper wav below
+    if ENGINE == "edge" and (not mp3.exists() or mp3.stat().st_size <= 1000):
         for attempt in range(5):
             try:
                 await asyncio.wait_for(
@@ -80,11 +148,33 @@ def synthesize_tick_sounds(audio_dir: Path) -> None:
              "-af", "volume=0.55,afade=t=out:st=0.08:d=0.42", "-c:a", "pcm_s16le", str(ding)])
 
 
+async def probe_edge() -> bool:
+    """One quick edge-tts probe decides the run's engine — mixed voices in one
+    video would be jarring, so the fallback is all-or-nothing."""
+    try:
+        probe = Path("/tmp/edge-probe.mp3")
+        probe.unlink(missing_ok=True)
+        await asyncio.wait_for(
+            edge_tts.Communicate(text="probe", voice="en-KE-ChilembaNeural").save(str(probe)),
+            timeout=20,
+        )
+        return probe.exists() and probe.stat().st_size > 500
+    except Exception:
+        return False
+
+
 async def main(script_path: Path) -> None:
+    global ENGINE
     script = json.loads(script_path.read_text())
     production_dir = script_path.parent
     audio_dir = ROOT / "remotion" / "public" / "audio" / "format"
     audio_dir.mkdir(parents=True, exist_ok=True)
+    forced = os.environ.get("TTS_ENGINE", "").strip().lower()
+    if forced in ("edge", "piper"):
+        ENGINE = forced
+    elif not await probe_edge():
+        ENGINE = "piper"
+    print(f"tts engine: {ENGINE}")
     synthesize_tick_sounds(audio_dir)
 
     # synthesize every line first
@@ -123,7 +213,7 @@ async def main(script_path: Path) -> None:
                 "scene": si,
                 "speaker": line["speaker"],
                 "text": line["text"],
-                "file": f"audio/format/{line_id}.wav",
+                "file": f"audio/format/{wavs[line_id].name}",
                 "start": round(clock, 3),
                 "duration": round(dur, 3),
                 "end": round(clock + dur, 3),
