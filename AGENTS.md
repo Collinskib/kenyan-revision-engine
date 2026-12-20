@@ -362,6 +362,26 @@ Shopping-context content (shop/market/discount/price keywords) automatically get
 
 Never bypass the gate to mass-produce. If a build FAILs, the correct response is more variation (different topic, cast, layout), not overriding.
 
+## Show-don't-tell demo system — installed 2026-12-20
+
+Objects mentioned in narration must be ANIMATED into view, not just talked about (user-directed, Dr. Binocs standard). Curriculum worked examples may carry a `demo` spec:
+
+```json
+"demo": {"type": "float_sink", "actors": [
+  {"prop": "stone", "cue_step": 1, "behavior": "sink", "x": 0.32, "size": 90},
+  {"prop": "log", "cue_step": 2, "behavior": "float", "x": 0.66, "size": 110}
+]}
+```
+
+- `cue_step` is the 0-based index into the example's steps — the actor enters when that step's narration line starts
+- props are committed OpenMoji PNGs in `remotion/public/props/<prop>.png` (stone, log, ship, metal so far)
+- `remotion/src/components/floatdemo.tsx` renders the water tank: sinkers splash/plunge/dim into depth with bubbles, floaters bob at the surface; step cards compress to the left rail automatically
+- when authoring science curriculum, ALWAYS consider what physical objects the narration references and demo them — new demo types beyond float_sink need a new renderer component
+
+## Policy-gate dev iteration — added 2026-12-20
+
+Re-rendering the same topic during development WILL fail the policy similarity gate (~84% similar to itself) — correct behavior for real uploads. Use workflow input `force_policy_override=true` for dev iterations; violations are recorded but don't block. Never use force for real uploads.
+
 ## Character forge: original four reforged — updated 2026-12-20
 
 All characters now use professional OpenMoji art. `tools/character_forge.py` owns ALL sprite generation for: professor_worm (worm 1FAB1 + drawn face + graduation cap), mama_soil (potted plant 1FAB4), kuku (chicken head 1F414), beka (boy 1F466-1F3FF), turtle, lion, owl, goat, rabbit, chick. Rules:
