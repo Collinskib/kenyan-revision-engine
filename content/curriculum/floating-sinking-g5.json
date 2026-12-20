@@ -1,0 +1,123 @@
+{
+  "topic": "Floating and Sinking",
+  "grade": "Grade 5",
+  "subject": "Science and Technology",
+  "strand": "Force and Energy",
+  "sub_strand": "Floating and Sinking",
+  "verified_against": "CBC Grade 5 Science and Technology curriculum design — floating and sinking of objects in water; materials, shape and trapped air",
+  "learning_objectives": [
+    "Explain what determines whether an object floats or sinks",
+    "Use the idea of heavy-for-its-size versus light-for-its-size",
+    "Apply floating and sinking to everyday objects and boats"
+  ],
+  "facts": [
+    "What matters is how heavy something is for its size, not just its weight",
+    "Objects heavy for their size sink; objects light for their size float",
+    "A hollow shape traps air, and trapped air makes even metal float",
+    "A tiny stone sinks but a huge dry log floats"
+  ],
+  "misconception": "Heavy things always sink and light things always float — in fact a tiny stone sinks while a huge log or a heavy ship floats, because what matters is weight for size, not weight alone",
+  "characters": {
+    "teacher": "professor_worm",
+    "learner": "kuku"
+  },
+  "hook": {
+    "teacher_line": "Kuku, look at this mystery. Throw a small stone into the river — it sinks instantly. But the ferry at Likoni carries hundreds of people and cars across the ocean. How is that possible?",
+    "learner_line": "Wait — that makes no sense! The ferry is much heavier than the stone. It should sink even faster!",
+    "question_card": "Why does a heavy ship float?"
+  },
+  "examples": {
+    "worked": [
+      {
+        "context": "At the river",
+        "problem": "A small stone and a big dry log fall into a river. What happens to each one?",
+        "setup_line": "Here is a real one. A small stone and a big dry log fall into a river. The log is far heavier than the stone. Which one sinks, and which one floats?",
+        "attempt_prompt": "Pause and try it yourself first. Think about weight for size, not just weight. You have five seconds.",
+        "steps": [
+          {
+            "speaker": "teacher",
+            "line": "Step one. Here is the secret rule: what matters is how heavy something is for its size — not just its weight. Scientists call this density, but you can simply say heavy-for-its-size.",
+            "card": {
+              "title": "STEP 1",
+              "body": "weight for size decides",
+              "note": "not just weight alone"
+            }
+          },
+          {
+            "speaker": "teacher",
+            "line": "Step two. The stone is small, but it is very heavy for its size — much heavier than the water it pushes aside. So the stone sinks.",
+            "card": {
+              "title": "STEP 2",
+              "body": "stone = heavy for its size",
+              "note": "it sinks"
+            }
+          },
+          {
+            "speaker": "learner",
+            "line": "And the log is huge, but it is light for its size! So the log floats — even though it is much heavier than the stone. My brain is upside down!",
+            "card": {
+              "title": "STEP 3",
+              "body": "log = light for its size",
+              "note": "it floats"
+            }
+          }
+        ],
+        "answer": "The stone sinks, the log floats"
+      }
+    ]
+  },
+  "exam_tip": {
+    "line": "Examiner's tip. When a question asks whether something floats, do not ask — is it heavy? Ask — is it heavy for its size? And watch for trick shapes: a hollow shape traps air, and trapped air floats.",
+    "card": "Ask: is it heavy FOR ITS SIZE? Hollow shapes trap air — trapped air floats."
+  },
+  "knowledge_check": {
+    "prompt_line": "Quick check before we finish. A steel nail sinks in water. But a steel ship floats. Both are metal! Why does the ship float? Pause and think.",
+    "answer_line": "The ship's hollow body traps a huge amount of air inside, so overall it is light for its size. The nail has no air inside — solid metal, heavy for its size, so it sinks. Well done if you got it.",
+    "question": "A steel nail sinks, but a steel ship floats. Why?",
+    "options": [
+      "The ship's hollow body traps air",
+      "The ship is lighter than the nail",
+      "Ship metal is special",
+      "The sea pushes ships up"
+    ],
+    "answer": "The ship's hollow body traps air"
+  },
+  "recap_line": "Remember: it is never just about weight. Heavy for its size sinks, light for its size floats. And hollow shapes trap air — that is why a steel ship can carry cars across the ocean while a tiny nail drops straight to the bottom.",
+  "recap_points": [
+    "Weight for size decides, not weight alone",
+    "Heavy for its size sinks",
+    "Light for its size floats",
+    "Hollow shapes trap air — air floats"
+  ],
+  "progress_items": [
+    "Weight for size",
+    "Stone versus log",
+    "Hollow shapes and air",
+    "Exam shortcut"
+  ],
+  "misconception_scene": {
+    "setup_line": "Now, most learners lose marks right here. Kuku, quick question — a huge heavy log and a tiny light stone. Which one floats?",
+    "trap_line": "Easy! The tiny stone floats — because it is light! Heavy things always sink!",
+    "correction_line": "And that is exactly the trap! Weight alone does not decide anything. The tiny stone is heavy for its size, so it sinks. The huge log is light for its size, so it floats. Never answer from weight alone again.",
+    "wrong_card": {
+      "title": "THE TRAP",
+      "body": "light things float, heavy things sink",
+      "note": "wrong — size matters too"
+    },
+    "right_card": {
+      "title": "THE TRUTH",
+      "body": "weight for size decides",
+      "note": "heavy-for-size sinks, light-for-size floats"
+    }
+  },
+  "learner_summary": {
+    "line": "So basically — it is not just about weight. It is about weight for size. A tiny stone sinks because it is heavy for its size, and a big ship floats because trapped air makes it light for its size.",
+    "affirmation_line": "Exactly. You just taught it better than I did — that is how you know it has stuck.",
+    "points": [
+      "not just weight",
+      "heavy for its size sinks",
+      "light for its size floats",
+      "hollow shapes trap air"
+    ]
+  }
+}

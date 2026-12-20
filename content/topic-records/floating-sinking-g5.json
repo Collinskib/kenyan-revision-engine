@@ -1,0 +1,14 @@
+{
+  "topic": "Floating and Sinking",
+  "topic_key": "floating sinking",
+  "grade": "Grade 5",
+  "subject": "Science and Technology",
+  "strand": "Force and Energy",
+  "sub_strand": "Floating and Sinking",
+  "audience": "Learner",
+  "video_format": "solve_with_me",
+  "pillar": "subject_explainer",
+  "target_duration_seconds": 210,
+  "scores": {"total_opportunity": 58, "search_demand": 50, "youtube_outlier": 66},
+  "status": "approved_for_scripting"
+}
