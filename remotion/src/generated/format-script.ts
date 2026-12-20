@@ -122,7 +122,26 @@ export const scriptData = {
             "note": "it floats"
           }
         ],
-        "answer": "The stone sinks, the log floats"
+        "answer": "The stone sinks, the log floats",
+        "demo": {
+          "type": "float_sink",
+          "actors": [
+            {
+              "prop": "stone",
+              "cue_step": 1,
+              "behavior": "sink",
+              "x": 0.32,
+              "size": 90
+            },
+            {
+              "prop": "log",
+              "cue_step": 2,
+              "behavior": "float",
+              "x": 0.66,
+              "size": 110
+            }
+          ]
+        }
       },
       "progress_label": "Solve it together",
       "countdown_seconds": 0

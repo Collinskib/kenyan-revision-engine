@@ -207,7 +207,8 @@ export const StepCard: React.FC<{
   readonly note?: string;
   readonly index: number;
   readonly delay?: number;
-}> = ({ title, body, note, index, delay = 0 }) => {
+  readonly compact?: boolean;
+}> = ({ title, body, note, index, delay = 0, compact = false }) => {
   const progress = useSpringIn(delay);
   return (
     <div
@@ -215,10 +216,11 @@ export const StepCard: React.FC<{
         ...riseIn(progress, 46),
         background: "rgba(8,31,52,0.94)",
         border: "3px solid #3f7fc4",
-        borderRadius: 20,
-        padding: "20px 30px",
-        marginBottom: 18,
+        borderRadius: compact ? 14 : 20,
+        padding: compact ? "10px 18px" : "20px 30px",
+        marginBottom: compact ? 10 : 18,
         boxShadow: "0 14px 40px rgba(0,0,0,0.35)",
+        fontSize: compact ? 15 : undefined,
       }}
     >
       <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
@@ -234,9 +236,9 @@ export const StepCard: React.FC<{
         >
           {title}
         </div>
-        <div style={{ fontFamily: DISPLAY, color: "#ffffff", fontSize: 44 }}>{body}</div>
+        <div style={{ fontFamily: DISPLAY, color: "#ffffff", fontSize: compact ? 27 : 44 }}>{body}</div>
       </div>
-      {note ? <div style={{ fontFamily: BODY, color: "#9fc7ef", fontSize: 23, marginTop: 6 }}>{note}</div> : null}
+      {note ? <div style={{ fontFamily: BODY, color: "#9fc7ef", fontSize: compact ? 15 : 23, marginTop: 4 }}>{note}</div> : null}
     </div>
   );
 };

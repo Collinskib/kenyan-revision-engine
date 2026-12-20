@@ -21,6 +21,7 @@ import {
 } from "./components/cards";
 import { SketchSteps } from "./components/sketch";
 import { Environment } from "./components/environment";
+import { FloatDemo } from "./components/floatdemo";
 import { cameraPush, riseIn, slowDrift, useSpringIn } from "./components/motion";
 
 const FontFaces = () => <style>{FONT_CSS(staticFile)}</style>;
@@ -120,6 +121,7 @@ const SceneVisual: React.FC<{
     wrong?: { title: string; body: string; note?: string };
     right?: { title: string; body: string; note?: string };
     header?: string;
+    demo?: { type: string; actors: readonly { prop: string; cue_step: number; behavior: "sink" | "float"; x: number; size?: number }[] };
   };
 
   if (v.kind === "big_question" && v.question) {
@@ -174,6 +176,37 @@ const SceneVisual: React.FC<{
     const gridEl = overlay?.visual === "percentage_grid" && firstLine ? (
       <PercentGrid percent={overlay.percent} now={nowAbs} windowStart={firstLine.start} windowEnd={firstLine.end} />
     ) : null;
+    // show-don't-tell: curriculum demo spec animates the actual objects into a
+    // water tank beside compressed step cards — the narration acts out visually
+    const demoActors = (v.demo?.type === "float_sink" ? v.demo.actors : []).map((a) => {
+      const line = sceneLines[a.cue_step];
+      return { ...a, enterAt: line ? line.start : 9999 };
+    });
+    if (demoActors.length > 0) {
+      return (
+        <>
+          {gridEl}
+          <div style={{ position: "absolute", left: 36, top: 168, width: 430, zIndex: 30, transform: `scale(${zoom})`, transformOrigin: "0 0" }}>
+            {v.steps.map((step, i) => {
+              const line = sceneLines[i];
+              const visible = line ? now >= line.start - 0.15 : false;
+              if (!visible) return null;
+              return <StepCard key={step.title} title={step.title} body={step.body} note={step.note} index={i} compact />;
+            })}
+          </div>
+          <div style={{ position: "absolute", right: 36, top: 96, zIndex: 29 }}>
+            <FloatDemo actors={demoActors} now={now} width={560} height={430} />
+          </div>
+          {v.answer && sceneLines.length > 0 && now >= sceneLines[sceneLines.length - 1].end + 0.15 ? (
+            <div style={{ position: "absolute", left: 36, bottom: 150, zIndex: 31 }}>
+              <div style={{ display: "inline-block", background: "#1d7a4f", color: "#fff", fontWeight: 800, fontSize: 26, padding: "10px 26px", borderRadius: 14, fontFamily: "Oswald, sans-serif", boxShadow: "0 6px 18px rgba(0,0,0,0.4)" }}>
+                {v.answer}
+              </div>
+            </div>
+          ) : null}
+        </>
+      );
+    }
     return (
       <>
       {gridEl}

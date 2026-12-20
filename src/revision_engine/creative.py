@@ -126,7 +126,8 @@ def build_solve_with_me(content: dict, plan: ScenePlan | None = None) -> list[Sc
             type="progressive_solution",
             lines=_lines(step_lines),
             visual={"kind": "solution_steps", "problem": ex["problem"],
-                    "steps": [s["card"] for s in ex["steps"]], "answer": ex["answer"]},
+                    "steps": [s["card"] for s in ex["steps"]], "answer": ex["answer"],
+                    **({"demo": ex["demo"]} if ex.get("demo") else {})},
             progress_label="Solve it together",
         )
     )
