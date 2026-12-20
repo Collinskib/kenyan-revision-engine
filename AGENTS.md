@@ -361,3 +361,18 @@ Shopping-context content (shop/market/discount/price keywords) automatically get
 - **record**: workflow appends each production's signature to `content/production-history.json` and commits it back ([skip ci]) — the feedback loop that makes consecutive uploads materially varied, which is exactly what the policy demands ("substance of each video should be materially varied"; no "characters in the same situation over and over"; no "appearance of being produced using a template").
 
 Never bypass the gate to mass-produce. If a build FAILs, the correct response is more variation (different topic, cast, layout), not overriding.
+
+## Viewer-experience agent — installed 2026-12-20
+
+`tools/viewer_experience_agent.py` guards viewer satisfaction so humans don't have to catch visual defects:
+
+1. **Pre-render geometry pass** (runs in CI before rendering): analyzes stage poses vs caption-band geometry for every scene. Detects `caption_occlusion` (character body inside caption zone) and `bottom_crop` (sprite sinking below frame). Writes `layout-overrides.json` — per-scene-type dx/dy pose deltas the renderer applies automatically (embedded in the format payload at audio-gen time). Verdicts: PASS / FIXABLE (auto-fixed) / NEEDS-HUMAN.
+2. **Post-render pixel pass** (`--video <mp4>`): samples real frames with ffmpeg+numpy. Detects `frozen_character` (region diff ~0 across a scene — no bob/pulse/talk motion) and `stagnant_scene` (whole-scene diff below threshold — reads as a static image). Report ships as `viewer-experience-report.json` in the artifact bundle.
+
+Systemic renderer rules the agent's findings produced — do not regress these:
+- captions must NOT span the character zone horizontally (narrowed bar)
+- idle motion is scale-proportional bob + breathing + rotation sway, phase-offset per character
+- crop clamp: max 30px of sprite may sink below frame bottom
+- spotlight scenes (thinking_pause, learner_explains, misconception_trap, knowledge_check) never dim the learner
+
+Usage: `python3 tools/viewer_experience_agent.py data/<production-dir>` (pre-render, writes fixes) or add `--video` + `--no-fix` for verification only.
