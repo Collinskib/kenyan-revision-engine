@@ -61,21 +61,25 @@ VARIANTS = {
 }
 
 
+# characters owned by tools/character_forge.py (professional OpenMoji art) — the
+# PIL drawers must never overwrite them. Their legacy files stay committed for the
+# older compositions that reference them.
+FORGE_OWNED = {"professor_worm", "mama_soil", "kuku", "beka"}
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     count = 0
     for character, variants in VARIANTS.items():
+        if character in FORGE_OWNED:
+            continue
         drawer = CHARACTER_DRAWERS[character]
         for label, mouth, blink, emotion in variants:
             target = OUT / f"{character}-{label}.png"
             drawer(mouth=mouth, blink=blink, emotion=emotion).save(target)
             count += 1
-    draw_kuku_wing().save(OUT / "kuku-wing.png")
-    count += 1
-    for label, mouth, blink, emotion in VARIANTS["kuku"]:
-        target = OUT / f"kuku-body-{label}.png"
-        draw_kuku_body(mouth=mouth, blink=blink, emotion=emotion).save(target)
-        count += 1
+    # legacy kuku wing/body sprites are committed source files — not regenerated
+    # (the format renderer uses the forged standard kuku sprites now)
     print(f"exported {count} character sprites to {OUT}")
 
 

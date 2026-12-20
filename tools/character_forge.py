@@ -84,6 +84,47 @@ ROSTER = {
         "color": "#f7d354",
         "voice": {"voice": "en-NG-EzinneNeural", "pitch": "+16Hz", "rate": "+18%"},
     },
+    # --- reforged originals: professional base art replaces the PIL-drawn sprites ---
+    "professor_worm": {
+        "code": "1FAB1",
+        # the worm art has no face — draw one on the head curl (upper-left end)
+        "drawn_face": {"eyes": [(52, 75, 5), (74, 82, 5)], "mouth": (63, 97)},
+        "mouth": (63, 97, 11, 8),
+        "eyes": [(52, 75, 7), (74, 82, 7)],
+        "cap": True,  # graduation mortarboard — what makes him a professor
+        "role": "teacher",
+        "label": "PROFESSOR WORM",
+        "color": "#ef7d94",
+        "voice": {"voice": "en-TZ-ElimuNeural", "pitch": "+6Hz", "rate": "+8%"},
+    },
+    "mama_soil": {
+        "code": "1FAB4",
+        # the potted-plant art has a face in the soil — white patch eyes
+        "mouth": (152, 162, 13, 9),
+        "eyes": [(118, 150, 9), (172, 150, 9)],
+        "role": "teacher",
+        "label": "MAMA SOIL",
+        "color": "#d89a53",
+        "voice": {"voice": "en-KE-AsiliaNeural", "pitch": "+4Hz", "rate": "+6%"},
+    },
+    "kuku": {
+        "code": "1F414",
+        "mouth": (145, 200, 15, 10),
+        "eyes": [(105, 158, 8), (185, 158, 8)],
+        "role": "learner",
+        "label": "KUKU",
+        "color": "#f5d35b",
+        "voice": {"voice": "en-KE-ChilembaNeural", "pitch": "+10Hz", "rate": "+14%"},
+    },
+    "beka": {
+        "code": "1F466-1F3FF",
+        "mouth": (145, 158, 12, 8),
+        "eyes": [(125, 128, 8), (165, 128, 8)],
+        "role": "learner",
+        "label": "BEKA",
+        "color": "#5ccf85",
+        "voice": {"voice": "en-KE-ChilembaNeural", "pitch": "+18Hz", "rate": "+12%"},
+    },
 }
 
 MOUTH_FILL = (127, 48, 34, 255)
@@ -130,6 +171,24 @@ def forge(name: str, spec: dict, out_dir: Path = OUT) -> list[Path]:
     written = []
     # NOTE: anchors in ROSTER are for the trimmed/centred sprite if trim is uniform.
     # For v1 we treat anchors as approximate and verify visually per character.
+    # characters whose art has no face get one drawn onto the base BEFORE variants —
+    # small black-dot features on professional art read far better than fully
+    # hand-drawn sprites (eyes always visible; blink covers them with lids)
+    face = spec.get("drawn_face")
+    if face:
+        d = ImageDraw.Draw(base)
+        for ex, ey, er in face["eyes"]:
+            d.ellipse((ex - er, ey - er, ex + er, ey + er), fill=(25, 20, 20, 255))
+        mx, my = face["mouth"]
+        d.arc((mx - 8, my - 5, mx + 8, my + 6), start=15, end=165, fill=(25, 20, 20, 255), width=3)
+    # graduation cap for the professor — small mortarboard above the head
+    if spec.get("cap"):
+        d = ImageDraw.Draw(base)
+        cx, cy = 66, 56  # sitting on the worm's head curl
+        d.polygon([(cx - 30, cy), (cx + 30, cy), (cx + 16, cy - 14), (cx - 16, cy - 14)], fill=(30, 30, 42, 255))
+        d.polygon([(cx - 9, cy - 14), (cx + 9, cy - 14), (cx + 9, cy - 30), (cx - 9, cy - 30)], fill=(30, 30, 42, 255))
+        d.ellipse((cx - 4, cy - 34, cx + 4, cy - 28), fill=(240, 200, 60, 255))  # button
+        d.line((cx + 24, cy - 4, cx + 34, cy + 16), fill=(240, 200, 60, 255), width=3)  # tassel
     neutral = base
     p = out_dir / f"{name}-neutral.png"
     neutral.save(p)
@@ -158,6 +217,16 @@ def forge(name: str, spec: dict, out_dir: Path = OUT) -> list[Path]:
         d.line((ex - er, ey, ex + er, ey), fill=LID, width=4)
     p = out_dir / f"{name}-blink.png"
     blink.save(p)
+    written.append(p)
+
+    # shocked — wide-open mouth on the neutral base (legacy compositions use it)
+    shocked = base.copy()
+    d = ImageDraw.Draw(shocked)
+    mx, my, mw, mh = spec["mouth"]
+    mx = ax(mx)
+    d.ellipse((mx - mw, my - mh, mx + mw, my + mh), fill=MOUTH_FILL, outline=MOUTH_EDGE, width=3)
+    p = out_dir / f"{name}-shocked.png"
+    shocked.save(p)
     written.append(p)
     return written
 

@@ -55,7 +55,7 @@ export const CharacterSprite: React.FC<{
   const mouthOpen = talking && frame % 9 < 5;
   const blink = !talking && (frame + character.length * 7) % 112 < 5;
   const variant = mouthOpen ? "talk" : blink ? "blink" : "neutral";
-  const imageName = character === "kuku" ? `kuku-body-${variant}` : `${character}-${variant}`;
+  const imageName = `${character}-${variant}`;
   // idle motion so characters never feel frozen — three independent layers, each
   // phase-offset per character so the cast doesn't move in lockstep:
   // bob scales with character size (a fixed 3px is imperceptible on a shrunk sprite),
@@ -97,21 +97,6 @@ export const CharacterSprite: React.FC<{
           filter: "blur(3px)",
         }}
       />
-      {character === "kuku" ? (
-        <Img
-          src={staticFile("characters/kuku-wing.png")}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
-            position: "absolute",
-            inset: 0,
-            zIndex: 3,
-            rotate: `${talking ? Math.sin(frame / 5) * 8 : 0}deg`,
-            transformOrigin: "148px 145px",
-          }}
-        />
-      ) : null}
       <Img
         src={staticFile(`characters/${imageName}.png`)}
         style={{
