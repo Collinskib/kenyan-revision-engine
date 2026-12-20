@@ -40,6 +40,11 @@ on:
         description: Solution presentation (cards or sketch); empty = director picks
         required: false
         default: ""
+      force_policy_override:
+        description: Human override of the policy gate (dev iteration / intentional re-render)
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -95,6 +100,7 @@ jobs:
           if [ -n "$LAYOUT" ]; then
             CAST_ARGS="$CAST_ARGS --layout $LAYOUT"
           fi
+          [ "${{ inputs.force_policy_override }}" = "true" ] && CAST_ARGS="$CAST_ARGS --force"
           python tools/build_format_script.py \
             "${{ inputs.topic_record }}" \
             "${{ inputs.curriculum }}" \

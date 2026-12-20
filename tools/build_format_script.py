@@ -27,6 +27,7 @@ def main() -> None:
     ap.add_argument("--teacher", default=None, help="cast override: teacher character id")
     ap.add_argument("--learner", default=None, help="cast override: learner character id")
     ap.add_argument("--solution-style", default=None, choices=["cards", "sketch"], help="solution presentation override")
+    ap.add_argument("--force", action="store_true", help="explicit human override of the policy gate (violations still recorded)")
     args = ap.parse_args()
     record = load_topic_record(Path(args.topic_record))
     content = load_curriculum(Path(args.curriculum))
@@ -82,7 +83,7 @@ def main() -> None:
     policy_path.write_text(json.dumps(report, indent=2))
     print(f"policy gate: {report['verdict']}" + ("" if not report["findings"] else " — " + "; ".join(f"{f['severity']}: {f['message'][:70]}" for f in report["findings"])))
     if report["verdict"] == "FAIL":
-        if args.layout or args.teacher or args.learner:
+        if args.layout or args.teacher or args.learner or args.force:
             print("policy gate: FAIL overridden by user-forced inputs — violation recorded in policy-report.json", file=sys.stderr)
         else:
             print("POLICY GATE FAIL — production stopped before render. vary the inputs or review tools/policy_agent.py", file=sys.stderr)
