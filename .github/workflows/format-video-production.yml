@@ -42,7 +42,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: format-video-${{ inputs.production_key }}
@@ -73,6 +73,11 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
           ffmpeg -version | head -1
+
+      - name: Refresh YouTube inauthentic-content policy snapshot
+        run: |
+          python tools/policy_agent.py refresh && echo "policy unchanged" || echo "::warning::YouTube policy text changed — RULES in tools/policy_agent.py need re-review; production continues with existing rules"
+          git diff --quiet content/policy/ || echo "::warning::policy snapshot updated in workspace (not committed)"
 
       - name: Build scene script from topic record + curriculum
         run: |
@@ -220,6 +225,15 @@ jobs:
             fh.write('\n'.join(lines)+'\n')
           PY
 
+      - name: Record production in policy history
+        run: |
+          python tools/policy_agent.py record "data/${{ inputs.production_key }}/scenes-script.json" --production-key "${{ inputs.production_key }}-$(date +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/production-history.json
+          git commit -m "policy history: record ${{ inputs.production_key }} production [skip ci]" || echo "nothing to commit"
+          git push || echo "history push failed — non-fatal"
+
       - name: Upload review artifacts (video + thumbnail + QA sheet)
         if: inputs.upload_youtube == false
         uses: actions/upload-artifact@v4
@@ -231,6 +245,7 @@ jobs:
             data/${{ inputs.production_key }}/qa-contact-sheet.jpg
             data/${{ inputs.production_key }}/scenes-script.json
             data/${{ inputs.production_key }}/direction.json
+            data/${{ inputs.production_key }}/policy-report.json
           retention-days: 14
 
       - name: Configure YouTube credentials

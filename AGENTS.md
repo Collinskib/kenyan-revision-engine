@@ -350,3 +350,14 @@ While the format pipeline is being sharpened, do NOT upload format videos to You
 ## Shopkeeper dramatization — installed 2026-12-19
 
 Shopping-context content (shop/market/discount/price keywords) automatically gets a third cast voice: the shopkeeper shouts the offer in the hook and defends the price in the challenge, rendered behind the market-kiosk counter. Curriculum may override the generated lines with `shopkeeper_hook_line` / `shopkeeper_challenge_line` keys. NOTE: cast speaker ids ARE remapped in build_script (fixed 2026-12-19) — lines carry the cast character ids, not the curriculum defaults, so voices and talk-sync follow the cast.
+
+## YouTube inauthentic-content policy agent — installed 2026-12-20, MANDATORY gate
+
+`tools/policy_agent.py` is a hard pre-render gate — every format production passes through it in `tools/build_format_script.py`:
+
+- **refresh**: fetches the live policy (support.google.com/youtube/answer/1311392), snapshots to `content/policy/inauthentic-content.json`, and loudly flags when the text changes — RULES in the agent must then be re-reviewed before trusting the gate. CI runs refresh before every build (non-blocking warning).
+- **constraints**: computes what the next video must NOT do from `content/production-history.json` — recent layouts, cast pairs, solution-style streaks. The build auto-extends the director's avoid list with these, so policy directly shapes how videos are made.
+- **check**: gates the built script. FAIL stops the render (unless user forced inputs — then recorded as override). Rules, each citing the policy text: no layout repeat within 2 uploads, no cast-pair repeat within 3, no 3x solution-style streak, script similarity vs any past production < 45%, learning objectives + participation + teaching scene required, enrichment (original-insight layer) expected.
+- **record**: workflow appends each production's signature to `content/production-history.json` and commits it back ([skip ci]) — the feedback loop that makes consecutive uploads materially varied, which is exactly what the policy demands ("substance of each video should be materially varied"; no "characters in the same situation over and over"; no "appearance of being produced using a template").
+
+Never bypass the gate to mass-produce. If a build FAILs, the correct response is more variation (different topic, cast, layout), not overriding.

@@ -128,3 +128,51 @@ def test_enrichment_count_varies_across_layouts():
         script = build_script(record, content, plan_layout(record, content, layout_override=name))
         counts.add(len(script["meta"]["enrichment"]))
     assert len(counts) > 1 or max(counts) < 3, "enrichment count never varies — static template risk"
+
+
+def test_policy_gate_blocks_repeated_layout(tmp_path):
+    """the inauthentic-content gate: repeating a recent layout must fail the check"""
+    import sys
+    sys.path.insert(0, "tools")
+    import policy_agent
+
+    script = json.loads((tmp_path / "s.json").read_text()) if (tmp_path / "s.json").exists() else None
+    # build a minimal script shape the checker understands
+    script = {
+        "meta": {"layout": "classic", "cast": {"teacher": "owl", "learner": "goat"}, "solution_style": "cards", "enrichment": ["rapid_recap"]},
+        "learning_objectives": ["x"],
+        "scenes": [
+            {"type": "progressive_solution", "countdown_seconds": 5, "lines": [{"speaker": "owl", "text": "unique teaching text here"}]},
+        ],
+    }
+    # seed history with the same layout+cast
+    backup = policy_agent.load_history()
+    rows = [{"production": "past", "layout": "classic", "cast": {"teacher": "owl", "learner": "goat"},
+             "solution_style": "cards", "enrichment": [], "script_text": "totally different words"}]
+    policy_agent.save_history(rows)
+    report = policy_agent.check_production(script)
+    assert report["verdict"] == "FAIL"
+    rules = {f["rule"] for f in report["findings"]}
+    assert "layout_cooldown" in rules and "cast_pair_cooldown" in rules
+    # restore shared state
+    policy_agent.save_history(backup)
+
+
+def _backup_history(policy_agent):
+    return policy_agent.load_history()
+
+
+def test_policy_constraints_vary_with_history():
+    import sys
+    sys.path.insert(0, "tools")
+    import policy_agent
+
+    backup = policy_agent.load_history()
+    policy_agent.save_history([
+        {"production": "p1", "layout": "classic", "cast": {"teacher": "owl", "learner": "goat"}, "solution_style": "sketch", "enrichment": [], "script_text": "a"},
+        {"production": "p2", "layout": "quiz_first", "cast": {"teacher": "lion", "learner": "chick"}, "solution_style": "sketch", "enrichment": [], "script_text": "b"},
+    ])
+    c = policy_agent.compute_constraints()
+    assert "quiz_first" in c["avoid_layouts"]
+    assert c["avoid_solution_style"] == "sketch"  # two in a row — third banned
+    policy_agent.save_history(backup)
