@@ -362,6 +362,18 @@ Shopping-context content (shop/market/discount/price keywords) automatically get
 
 Never bypass the gate to mass-produce. If a build FAILs, the correct response is more variation (different topic, cast, layout), not overriding.
 
+## Character forge: original four reforged — updated 2026-12-20
+
+All characters now use professional OpenMoji art. `tools/character_forge.py` owns ALL sprite generation for: professor_worm (worm 1FAB1 + drawn face + graduation cap), mama_soil (potted plant 1FAB4), kuku (chicken head 1F414), beka (boy 1F466-1F3FF), turtle, lion, owl, goat, rabbit, chick. Rules:
+- `tools/export_character_sprites.py` skips forge-owned characters — never re-add them to its roster
+- the format renderer uses standard `<name>-<variant>.png` for every character; kuku's wing/body special-case is gone (legacy kuku-body files remain committed only for the old agriculture composition)
+- when adding characters: measure mouth/eye anchors on the trimmed 300px grid (grid helper pattern in the forge), forge, and visually verify talk/blink zoom crops before committing
+- faceless base art is fine — small drawn black-dot features on professional art read well; anchors need zoomed-crop verification
+
+## TTS resilience — updated 2026-12-20
+
+edge-tts (Microsoft) hard-blocks both GitHub runner IPs and intermittently residential IPs for hours. The pipeline never blocks on it: `tools/generate_format_audio.py` probes edge once per run and falls back to offline piper TTS (en_GB-alan-medium + per-character pitch/tempo shifts) for the whole video if edge fails — including mid-run failure after a passing probe. Engine never mixes within one video. Force with TTS_ENGINE=edge|piper. The piper model lives in data/tts-models/ (gitignored, actions/cache'd in CI). Committed edge mp3s in remotion/public/audio/format/ are the narration cache — unchanged lines never hit the network.
+
 ## Viewer-experience agent — installed 2026-12-20
 
 `tools/viewer_experience_agent.py` guards viewer satisfaction so humans don't have to catch visual defects:
